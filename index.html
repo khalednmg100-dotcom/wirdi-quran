@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Z6A+3fNXOy6CiTM1s4kt1mUW7hMjM2iD2wBFuKNTnB8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6qPQ4eyyPz3kC7GTrHvyllMZLcP9Merhe2Wg/cIm4kI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1224,8 +1224,26 @@
   /* the tools button sits next to the search, a little smaller */
   .mq-bar .mqb-icon[data-mqb="menu"]{width:26px;}
   .mq-bar .mqb-icon[data-mqb="menu"] svg{width:17px; height:17px;}
+  /* «قيّمنا» على جوجل بلاي: a small card at the bottom, above the tab bar */
+  .rate-card{position:fixed; left:12px; right:12px; bottom:calc(96px + var(--sab)); z-index:70; background:var(--paper); color:var(--ink);
+    border:1px solid var(--line, rgba(0,0,0,.08)); border-radius:18px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:16px 16px 14px; text-align:center;
+    max-width:460px; margin:0 auto; animation:rateIn .35s ease-out;}
+  .rate-card b{font-size:1.08rem;}
+  .rate-card p{margin:6px 0 12px; font-size:.92rem; line-height:1.7; opacity:.85;}
+  .rate-stars{font-size:1.2rem; letter-spacing:2px; margin-bottom:4px;}
+  .rate-acts{display:flex; gap:8px; justify-content:center;}
+  .rate-acts .btn{flex:1; max-width:170px;}
+  @keyframes rateIn{from{transform:translateY(24px); opacity:0;} to{transform:none; opacity:1;}}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7569,7 +7587,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "c52254dd9f5b", verChecked = 0;
+  var WIRDI_BUILD = "c097d0658a95", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -11594,6 +11612,7 @@ const EVENING_ADHKAR = [
     function salawatChannel(){ return quietSalawat ? "wirdi_salawat_quiet" : "wirdi_salawat"; }
     // ---- build every notification for the next days, replacing what was scheduled before ----
     function reschedule(){
+      if (window.__wirdiFallback) return;   // the copy inside the phone app (no internet): the real schedule stays as it is
       if (!isFriday() && LN.getDeliveredNotifications) LN.getDeliveredNotifications().then(function(r){
         var k = (r.notifications || []).filter(function(n){ return n.id >= 7000 && n.id < 7100; }).map(function(n){ return { id: n.id }; });
         if (k.length) LN.removeDeliveredNotifications({ notifications: k });
@@ -11765,6 +11784,49 @@ const EVENING_ADHKAR = [
       lastBack = now;
       showToast("اضغط رجوع مرة كمان للخروج");
     });
+  })();
+
+  // ---------------- «قيّمنا» على جوجل بلاي ----------------
+  // In the phone app only: a small card asking for a rating on Google Play — not before the app has been opened
+  // 5 times over 3 days, at most once a week, and never again once the person taps «قيّم».
+  var RATE_KEY = "wirdi4-rate", RATE_PKG = "io.github.khalednmg100_dotcom.twa", RATE_NAME = "وِرْدِي";
+  (function(){
+    var C = window.Capacitor;
+    if (!(C && C.isNativePlatform && C.isNativePlatform()) || window.__wirdiFallback) return;
+    var DAY = 864e5, now = Date.now(), st = loadJSON(RATE_KEY, null) || { first: now, opens: 0, last: 0, done: false };
+    st.opens = (st.opens || 0) + 1;
+    saveJSON(RATE_KEY, st);
+    if (st.done || st.opens < 5 || now - st.first < 3 * DAY || now - (st.last || 0) < 7 * DAY) return;
+    var tries = 0;
+    // another card on the screen (the dua, a reminder…)? its turn first
+    function busy(){
+      if (document.querySelector(".modal-overlay:not([hidden]), .rate-card")) return true;
+      return [].some.call(document.querySelectorAll("body > *, body > * > *"), function(e){
+        if (e.id === "homeTabs" || /bottom-nav|home-tabs|mq-bar/.test(e.className || "")) return false;
+        var cs = getComputedStyle(e); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return false;
+        var r = e.getBoundingClientRect(); return r.height > 60 && r.width > 120 && r.top < innerHeight - 90;
+      });
+    }
+    setTimeout(function show(){
+      // only on the home screen, with nothing else open on top
+      if ((typeof currentView !== "undefined" && currentView !== "home") || busy()){ if (++tries < 6) setTimeout(show, 60000); return; }
+      st.last = Date.now(); saveJSON(RATE_KEY, st);
+      var el = document.createElement("div");
+      el.className = "rate-card"; el.setAttribute("role", "dialog");
+      el.innerHTML = '<div class="rate-stars">⭐⭐⭐⭐⭐</div>' +
+        '<b>عجبك ' + RATE_NAME + '؟</b>' +
+        '<p>قيّمنا على جوجل بلاي — تقييمك بيوصّل التطبيق لناس أكتر، وده أجر ليك إن شاء الله 🤍</p>' +
+        '<div class="rate-acts"><button class="btn primary" data-rate="yes">⭐ قيّم دلوقتي</button><button class="btn ghost" data-rate="later">بعدين</button></div>';
+      document.body.appendChild(el);
+      el.addEventListener("click", function(e){
+        var b = e.target.closest("[data-rate]"); if (!b) return;
+        if (b.getAttribute("data-rate") === "yes"){
+          st.done = true; saveJSON(RATE_KEY, st);
+          location.href = "market://details?id=" + RATE_PKG;   // the phone opens Google Play on the app's page
+        }
+        el.remove();
+      });
+    }, 15000);
   })();
 
   ///WIRDI4-JS
