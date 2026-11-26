@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6qPQ4eyyPz3kC7GTrHvyllMZLcP9Merhe2Wg/cIm4kI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yEL0TA+6SnwB2oM1wQtJYSJ+HCKPltHJ8fV+nwjERKc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1234,8 +1234,23 @@
   .rate-acts{display:flex; gap:8px; justify-content:center;}
   .rate-acts .btn{flex:1; max-width:170px;}
   @keyframes rateIn{from{transform:translateY(24px); opacity:0;} to{transform:none; opacity:1;}}
+  /* «🆕 جديد في التحديث» (the control panel's update message) */
+  .upd-sheet{position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:20px; animation:updFade .25s ease-out;}
+  .upd-box{background:var(--paper); color:var(--ink); border-radius:22px; padding:20px 18px 16px; width:100%; max-width:420px; max-height:80vh; overflow:auto; text-align:center; box-shadow:0 18px 44px rgba(0,0,0,.3);}
+  .upd-tag{display:inline-block; font-size:.8rem; font-weight:700; padding:4px 12px; border-radius:999px; background:rgba(15,118,102,.14); color:var(--accent, #0F7666); margin-bottom:10px;}
+  .upd-title{display:block; font-size:1.15rem; margin-bottom:8px;}
+  .upd-text{font-size:.95rem; line-height:1.85; opacity:.9; text-align:right; margin-bottom:14px;}
+  .upd-acts{display:flex; gap:8px; justify-content:center;}
+  .upd-acts .btn{flex:1; max-width:180px;}
+  @keyframes updFade{from{opacity:0;} to{opacity:1;}}
+  /* a newer version on Google Play */
+  .rc-card.play-upd{margin-bottom:12px;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7587,7 +7602,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "c097d0658a95", verChecked = 0;
+  var WIRDI_BUILD = "f34d2e2222d7", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -10273,8 +10288,67 @@ const EVENING_ADHKAR = [
     var n = ((remoteData && remoteData.notifications) || [])[id - 9500];
     if (n && n.link) setTimeout(function(){ remoteGo(n.link); }, 600);
   }
+  // ---- «🆕 جديد في التحديث»: the panel's update message, shown once to everyone (a new id = shown again) ----
+  var STORE_UPD = "wirdi4-upd-seen", updTries = 0;
+  function remoteUpdateBusy(){
+    if (document.querySelector(".modal-overlay:not([hidden]), .upd-sheet, .rate-card")) return true;
+    return [].some.call(document.querySelectorAll("body > *, body > * > *"), function(e){
+      if (e.id === "homeTabs" || /bottom-nav|home-tabs|mq-bar/.test(e.className || "")) return false;
+      var cs = getComputedStyle(e); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return false;
+      var r = e.getBoundingClientRect(); return r.height > 60 && r.width > 120 && r.top < innerHeight - 90;
+    });
+  }
+  function remoteUpdateShow(){
+    var u = remoteData && remoteData.update;
+    if (!u || !u.id || !(u.title || u.text) || !remoteLive(u) || loadJSON(STORE_UPD, "") === String(u.id)) return;
+    if ((typeof currentView !== "undefined" && currentView !== "home") || remoteUpdateBusy()){ if (++updTries < 8) setTimeout(remoteUpdateShow, 20000); return; }
+    var el = document.createElement("div"); el.className = "upd-sheet"; el.setAttribute("role", "dialog");
+    el.innerHTML = '<div class="upd-box"><div class="upd-tag">🆕 جديد في التحديث</div>' +
+      (u.title ? '<b class="upd-title">' + remoteEsc(u.title) + '</b>' : '') +
+      (u.text ? '<div class="upd-text">' + remoteEsc(u.text).replace(/\n/g, "<br>") + '</div>' : '') +
+      '<div class="upd-acts">' + (u.btn && remoteOk(u.link) ? '<button type="button" class="btn primary" data-upd="go">' + remoteEsc(u.btn) + '</button>' : '') +
+      '<button type="button" class="btn ' + (u.btn && remoteOk(u.link) ? 'ghost' : 'primary') + '" data-upd="ok">تمام 🤍</button></div></div>';
+    document.body.appendChild(el);
+    saveJSON(STORE_UPD, String(u.id));   // once: even if the app is closed with the message open
+    el.addEventListener("click", function(e){
+      var b = e.target.closest("[data-upd]");
+      if (!b && e.target !== el) return;
+      el.remove();
+      if (b && b.getAttribute("data-upd") === "go") remoteGo(u.link);
+    });
+  }
+  // ---- a newer version of the phone app on Google Play (the panel's play.build) → a card until it is installed ----
+  var STORE_PLAY_HIDE = "wirdi4-play-hide", playBuild = null;
+  function remotePlayCard(){
+    var C = window.Capacitor, p = remoteData && remoteData.play, home = document.getElementById("view-home");
+    var old = document.getElementById("playUpdCard");
+    if (!home || !(C && C.isNativePlatform && C.isNativePlatform()) || window.__wirdiFallback || !p || !(+p.build > 0)){ if (old) old.remove(); return; }
+    if (playBuild == null){
+      var App = C.Plugins && C.Plugins.App;
+      if (!App || !App.getInfo){ return; }
+      App.getInfo().then(function(i){ playBuild = +i.build || 0; remotePlayCard(); }).catch(function(){ playBuild = 0; });
+      return;
+    }
+    var hide = loadJSON(STORE_PLAY_HIDE, null);
+    var show = playBuild > 0 && playBuild < +p.build && !(hide && hide.build === +p.build && Date.now() - hide.at < 3 * 864e5);
+    if (!show){ if (old) old.remove(); return; }
+    if (old) return;
+    var el = document.createElement("div"); el.id = "playUpdCard"; el.className = "rc-card rc-gold play-upd";
+    var name = typeof RATE_NAME === "string" ? RATE_NAME : "التطبيق";
+    el.innerHTML = '<button type="button" class="rc-x" data-pu="x" aria-label="إخفاء">✕</button>' +
+      '<div class="rc-head"><span class="rc-ic">📲</span><b>فيه نسخة جديدة من ' + name + ' على جوجل بلاي</b></div>' +
+      '<div class="rc-text">' + (p.text ? remoteEsc(p.text).replace(/\n/g, "<br>") : 'حدّث التطبيق عشان توصلك آخر الإصلاحات والمميزات 🤍') + '</div>' +
+      '<button type="button" class="btn primary rc-btn" data-pu="go">حدّث دلوقتي</button>';
+    el.addEventListener("click", function(e){
+      var b = e.target.closest("[data-pu]"); if (!b) return;
+      if (b.getAttribute("data-pu") === "x"){ saveJSON(STORE_PLAY_HIDE, { build: +p.build, at: Date.now() }); el.remove(); return; }   // back in 3 days
+      if (typeof RATE_PKG === "string") location.href = "market://details?id=" + RATE_PKG;
+    });
+    home.insertBefore(el, home.firstChild);
+  }
   function remoteApply(){
-    remoteCardsRender(); remoteHello();
+    remoteCardsRender(); remoteHello(); remotePlayCard();
+    clearTimeout(remoteApply.t); remoteApply.t = setTimeout(remoteUpdateShow, 5000);
     if (typeof rmHomeRender === "function") rmHomeRender();
   }
   function remoteFetch(){
@@ -10291,7 +10365,7 @@ const EVENING_ADHKAR = [
     var last = Date.now();
     document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible" && Date.now() - last > 60000){ last = Date.now(); remoteFetch(); } });
     var prev = renderHome;
-    renderHome = function(){ prev.apply(this, arguments); remoteCardsRender(); remoteHello(); };
+    renderHome = function(){ prev.apply(this, arguments); remoteCardsRender(); remoteHello(); remotePlayCard(); };
   })();
 
   // ---------------- Share mushaf pages: a page, two pages open like the mushaf, a whole juz, or a page reel ----------------
