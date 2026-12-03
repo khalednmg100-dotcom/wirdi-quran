@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MJcUHkdQChuNZ37L723lJWsSehUH9dN5ZBXd9WBIx2M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5IEfvSvE2H7je/OxhDIoZDaQPP/Nk8+4kHFI43IIz8M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1325,7 +1325,19 @@
   .rajab-card .rj-title{font-weight:800; font-size:1.05rem; color:var(--teal-deep); margin-bottom:4px;}
   .rajab-card .rj-text{font-family:"Amiri", serif; font-size:1.08rem; line-height:2;}
 
+  /* ---- a small card to pray for Fatima Ahmed and Hamed Abdel-Fattah (Wirdi only) ---- */
+  .rahma-card{margin:0 0 14px; padding:10px 14px; border-radius:16px; background:var(--paper-2); border:1px solid var(--paper-3); font-size:.9rem;}
+  .rahma-card .rh-names{display:flex; flex-wrap:wrap; gap:4px 14px; font-weight:700; color:var(--teal-deep); font-size:.92rem;}
+  .rahma-card .rh-names i{font-style:normal; font-weight:400; font-size:.78rem; color:var(--ink-soft);}
+  .rahma-card .rh-dua{margin:6px 0; line-height:1.8; font-family:"Amiri", serif; font-size:1rem; transition:opacity .2s;}
+  .rahma-card .rh-dua.swap{opacity:0;}
+  .rahma-card .rh-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .rahma-card .rh-count{font-size:.78rem; color:var(--ink-soft);}
+  .rahma-card .rh-amen{border:0; border-radius:99px; padding:5px 14px; background:var(--teal); color:#fff; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer;}
+
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7712,7 +7724,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "9d38f8683287", verChecked = 0;
+  var WIRDI_BUILD = "c29d1f22802d", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -9671,6 +9683,43 @@ const EVENING_ADHKAR = [
     document.getElementById("suggestBtn").addEventListener("click", function(){
       shOpen("https://api.whatsapp.com/send?phone=201090170289&text=" + encodeURIComponent("السلام عليكم، عندي اقتراح لتطبيق وِرْدِي:\n"));
     });
+  })();
+
+  // ---------------- «وِرْدِي»: a small card to pray for Fatima Ahmed and Hamed Abdel-Fattah (may Allah have mercy on them) ----------------
+  // Kept small on purpose (under Amira's card): both names, one short dua for them (it changes with each «آمين»),
+  // and how many times it was said on this phone. The first duas are the Prophet's ﷺ dua for the dead
+  // (Sahih Muslim 963), said for the two of them.
+  (function(){
+    var home = document.getElementById("view-home");
+    if (!home || document.getElementById("rahmaCard")) return;
+    var STORE = "wirdi4-rahma-prayed";
+    var DUAS = [
+      "اللهم اغفر لهما وارحمهما، وعافهما واعفُ عنهما، وأكرم نُزُلهما، ووسّع مُدخلهما",
+      "اللهم اغسلهما بالماء والثلج والبَرَد، ونقِّهما من الخطايا كما يُنقّى الثوب الأبيض من الدنس",
+      "اللهم أبدلهما دارًا خيرًا من دارهما، وأدخلهما الجنة، وأعذهما من عذاب القبر ومن عذاب النار",
+      "اللهم اجعل قبريهما روضةً من رياض الجنة، ونوّر لهما فيهما",
+      "اللهم ارحمهما رحمةً واسعة، واجمعنا بهما في جنات النعيم",
+      "اللهم اجعل كل خير قدّماه في ميزان حسناتهما، وتجاوز عن سيئاتهما"
+    ];
+    var i = Math.floor(Date.now() / 3600000) % DUAS.length;
+    var count = function(){ try { return +localStorage.getItem(STORE) || 0; } catch(e){ return 0; } };
+    var countText = function(n){ return n ? "دعوتَ لهما " + toArabicIndic(n) + (n === 1 ? " مرة" : n <= 10 ? " مرات" : " مرة") : "ادعُ لهما بالرحمة 🤍"; };
+    var card = document.createElement("div");
+    card.className = "rahma-card"; card.id = "rahmaCard";
+    card.innerHTML = '<div class="rh-names"><span>فاطمة أحمد <i>رحمها الله</i></span><span>حامد عبد الفتاح <i>رحمه الله</i></span></div>' +
+      '<div class="rh-dua" id="rhDua">' + DUAS[i] + '</div>' +
+      '<div class="rh-row"><span class="rh-count" id="rhCount">' + countText(count()) + '</span><button class="rh-amen" id="rhPray" type="button">🤲 آمين</button></div>';
+    card.querySelector("#rhPray").addEventListener("click", function(){
+      var n = count() + 1;
+      try { localStorage.setItem(STORE, String(n)); } catch(e){}
+      document.getElementById("rhCount").textContent = countText(n);
+      var el = document.getElementById("rhDua");
+      el.classList.add("swap");
+      setTimeout(function(){ i = (i + 1) % DUAS.length; el.textContent = DUAS[i]; el.classList.remove("swap"); }, 220);
+      showToast("تقبّل الله دعاءك، ورحمهما 🤍");
+    });
+    var after = document.getElementById("momCard") || document.getElementById("helloCard");
+    if (after) after.insertAdjacentElement("afterend", card); else home.insertBefore(card, home.firstChild);
   })();
 
   // ---------------- the home in tabs: a bar at the bottom (الرئيسية • المصحف • الأذكار • الدروس) ----------------
