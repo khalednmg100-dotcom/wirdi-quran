@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yEL0TA+6SnwB2oM1wQtJYSJ+HCKPltHJ8fV+nwjERKc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MJcUHkdQChuNZ37L723lJWsSehUH9dN5ZBXd9WBIx2M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1245,8 +1245,121 @@
   @keyframes updFade{from{opacity:0;} to{opacity:1;}}
   /* a newer version on Google Play */
   .rc-card.play-upd{margin-bottom:12px;}
+  /* أ+ : the same 15-line page, bigger; it scrolls down and sideways like a printed page looked at closely */
+  #view-mushaf .mushaf-page.m15.ml-zoomed{display:block; overflow:auto !important; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y;}
+  #view-mushaf .mushaf-page.m15.ml-zoomed .ml-wrap{margin:0 auto; max-width:none !important;}
+
+  /* settings: the switch knob stays inside its track (off at the right, on at the left, as Arabic reads) */
+  .switch .slider:before{left:auto; right:3px;}
+  /* settings: rows that are not needed any more (the run log, the old Quran size slider — the mushaf has أ+ / أ−,
+     and the bare «today's times» line — the times are on the home card) */
+  .settings-row:has(#diagShowBtn), .settings-row:has(#quranSizeRange), #prayerTimesRow{display:none !important;}
+
+  /* ---- أسماء الله الحسنى ---- */
+  .asma-intro{text-align:center;}
+  .asma-hadith{font-family:"Amiri", serif; font-size:1.15rem; line-height:2; margin-bottom:4px;}
+  .asma-intro .btn{margin-top:12px;}
+  .asma-list{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;}
+  .asma-card{position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 10px 12px; border-radius:18px;
+    border:1px solid var(--line, rgba(255,255,255,.1)); background:var(--paper-2, rgba(255,255,255,.04)); color:inherit; font:inherit; text-align:center; cursor:pointer;}
+  .asma-card .asma-n{position:absolute; top:8px; right:10px; font-size:.75rem; opacity:.55;}
+  .asma-card .asma-play{position:absolute; top:7px; left:9px; font-size:.8rem; opacity:.45;}
+  .asma-card .asma-name{font-family:"Amiri", serif; font-size:1.65rem; font-weight:700; color:var(--gold, #E6C76A); line-height:1.6;}
+  .asma-card .asma-mean{font-size:.82rem; line-height:1.6; opacity:.85;}
+  .asma-card.on{border-color:var(--gold, #E6C76A); box-shadow:0 0 0 2px rgba(230,199,106,.35) inset;}
+  .asma-card.on .asma-play{opacity:1;}
+  .asma-note{font-size:.75rem; text-align:center; line-height:1.8; margin:6px 8px 18px;}
+
+  /* ---- first launch: what the app has ---- */
+  .wl{position:fixed; inset:0; z-index:9000; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;
+    padding:calc(24px + env(safe-area-inset-top)) 20px calc(28px + var(--sab));
+    background:radial-gradient(120% 80% at 50% 0%, #13695B 0%, #082E28 60%, #051C18 100%); color:#fff; opacity:0; transition:opacity .35s;}
+  .wl.in{opacity:1;} .wl.out{opacity:0;}
+  .wl-skip{position:absolute; top:calc(14px + env(safe-area-inset-top)); left:14px; background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:99px; padding:8px 16px; font:inherit; font-size:.9rem;}
+  .wl-track{display:flex; width:100%; flex:1; transition:transform .35s ease; direction:rtl;}
+  .wl-slide{flex:0 0 100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 18px; box-sizing:border-box;}
+  .wl-ic{font-size:4.2rem; width:130px; height:130px; display:flex; align-items:center; justify-content:center; border-radius:36px; background:rgba(255,255,255,.08); margin-bottom:26px;}
+  .wl-slide h2{font-size:1.6rem; margin:0 0 12px; color:#E6C76A;}
+  .wl-slide p{font-size:1.05rem; line-height:1.9; margin:0; opacity:.92; max-width:340px;}
+  .wl-dots{display:flex; gap:8px; margin:18px 0;}
+  .wl-dots i{width:8px; height:8px; border-radius:99px; background:rgba(255,255,255,.3); transition:width .25s, background .25s; cursor:pointer;}
+  .wl-dots i.on{width:24px; background:#E6C76A;}
+  .wl .wl-next{width:100%; max-width:360px; padding:14px; font-size:1.05rem;}
+
+  /* ---- the mushaf page like the printed one ---- */
+  /* the 15 lines sit together in the middle of the screen, inside a thin gold-and-green frame */
+  .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow){justify-content:center; padding-left:16px !important; padding-right:16px !important;}
+  .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow) .ml-wrap{box-shadow:0 0 0 9px #FDF8EC, 0 0 0 11px #C9A24E, 0 0 0 13px #FDF8EC, 0 0 0 14px #0E6E5F; border-radius:2px;}
+  .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow){padding-left:18px !important; padding-right:18px !important;}
+  /* the basmala: the printed calligraphy, large, «الله» in red */
+  .mushaf-page.m15 .ml-bsq{font-family:qcf1; font-size:calc(var(--ml-row, 2.2em) * 0.58); justify-content:center; gap:0.12em; color:#140F06; -webkit-text-stroke:0.018em currentColor; overflow:hidden;}
+  .mushaf-page.m15 .ml-bsq .bsq-allah{color:#C0392B;}
+  /* the surah title: a framed band with ornaments, like the printed mushaf */
+  .mushaf-page.m15 .ml-head{justify-content:center;}
+  .mushaf-page.m15 .ml-head span{position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:86%; box-sizing:border-box;
+    font-family:"Amiri", serif; font-weight:700; font-size:0.95em; color:#0B4A40; padding:0 2.4em; border-radius:6px;
+    background:linear-gradient(90deg, #E9D9A8 0%, #FBF4DE 18%, #FFFDF5 50%, #FBF4DE 82%, #E9D9A8 100%);
+    border:2px solid #B08A2E; box-shadow:inset 0 0 0 2px #FFFDF5, inset 0 0 0 3px #0E6E5F;}
+  .mushaf-page.m15 .ml-head span::before, .mushaf-page.m15 .ml-head span::after{content:"۞"; position:absolute; top:50%; transform:translateY(-50%); color:#B08A2E; font-size:1.05em;}
+  .mushaf-page.m15 .ml-head span::before{right:0.7em;} .mushaf-page.m15 .ml-head span::after{left:0.7em;}
+
+  /*WIRDI-LIGHT*/
+  /* ---- the light look: clean and easy on the eyes (the default from this version) ---- */
+  :root[data-theme="light"]{
+    --paper:#F5F7F4; --paper-2:#FFFFFF; --paper-3:#E1E7E2;
+    --ink:#1B2925; --ink-soft:#5B6C66;
+    --teal:#0E7A69; --teal-deep:#0A5A4D; --teal-tint:#E0F0EB;
+    --gold:#A57C26; --gold-tint:#F6EDD2;
+    --shadow: rgba(20,45,38,0.10);
+  }
+  :root[data-theme="light"] body{background:var(--paper);}
+  /*/WIRDI-LIGHT*/
+
+  .asma-by{font-size:.9rem; margin:6px 0 2px; color:var(--teal-deep, #0A5A4D); font-weight:700;}
+
+  /* ---- Rajab: the benefit of the day on the home screen ---- */
+  .rajab-card{border:1px solid rgba(176,138,46,.35); background:linear-gradient(135deg, rgba(246,237,210,.55), rgba(255,255,255,0) 70%), var(--paper-2);}
+  .rajab-card .rj-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+  .rajab-card .rj-badge{font-size:.8rem; font-weight:700; color:var(--gold, #A57C26); background:var(--gold-tint, #F6EDD2); border-radius:99px; padding:3px 10px;}
+  .rajab-card .rj-share{border:0; background:none; font-size:1.05rem; cursor:pointer;}
+  .rajab-card .rj-title{font-weight:800; font-size:1.05rem; color:var(--teal-deep); margin-bottom:4px;}
+  .rajab-card .rj-text{font-family:"Amiri", serif; font-size:1.08rem; line-height:2;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -1532,7 +1645,7 @@
         <button class="mushaf-tool-item" id="toolZoomInBtn"><span>+</span>تكبير</button>
         <button class="mushaf-tool-item" id="toolZoomOutBtn"><span>−</span>تصغير</button>
       </div>
-      <div class="ml-style-row"><button data-mlstyle="red">✒️ تقيل + تشكيل أحمر</button><button data-mlstyle="tajweed">🎨 مصحف التجويد</button><button data-mlstyle="plain">⚫ أسود</button></div>
+      <div class="ml-style-row"><button data-mlstyle="red">✒️ الخط الأساسي</button><button data-mlstyle="plain">⚫ الخط العادي</button></div>
       <div class="goto-page-row"><label style="font-weight:700; flex:none;">🎧 القارئ</label><select id="mushafReciterSelect" style="flex:1; min-width:0;"></select></div>
       <div class="goto-page-row">
         <input type="number" min="1" max="604" id="gotoPageInput" placeholder="١ - ٦٠٤">
@@ -1821,15 +1934,15 @@
       <div class="settings-row">
         <div><label>🎨 شكل التطبيق</label></div>
         <select id="darkModeSelect">
-          <option value="aurora">🌌 أورورا (الشكل الجديد)</option>
+          <option value="light">☀️ فاتح مريح</option>
+          <option value="aurora">🌌 أورورا (داكن)</option>
+          <option value="dark">داكن</option>
           <option value="system">حسب النظام</option>
-          <option value="light">فاتح دائمًا</option>
-          <option value="dark">داكن دائمًا</option>
         </select>
       </div>
       <div class="settings-row">
-        <div><label>📖 شكل المصحف</label><span class="hint">نفس الصفحة في الحالتين — وتقدر تغيّره من أدوات المصحف</span></div>
-        <select id="mushafStyleSelect"><option value="red">خط تقيل + تشكيل أحمر</option><option value="tajweed">مصحف التجويد الملوّن</option><option value="plain">خط المصحف بالأسود</option></select>
+        <div><label>📖 شكل المصحف</label><span class="hint">الأساسي: تقيل بتشكيل أحمر • العادي: خط المصحف بالأسود</span></div>
+        <select id="mushafStyleSelect"><option value="red">الخط الأساسي</option><option value="plain">الخط العادي</option></select>
       </div>
       <div class="settings-row">
         <div><label>📱 ملء الشاشة</label><span class="hint">إخفاء الساعة وشريط الإشعارات أثناء استخدام التطبيق</span></div>
@@ -3903,16 +4016,12 @@ const EVENING_ADHKAR = [
   var STORE_TAFSIR_RES = "wirdi2-tafsir-res";
   var TafsirRepository = {
     resources: [
-      { id: 16, name: "التفسير الميسر" },
-      { id: 91, name: "تفسير السعدي" },
-      { id: 14, name: "تفسير ابن كثير" },
-      { id: 15, name: "تفسير الطبري" },
-      { id: 90, name: "تفسير القرطبي" },
-      { id: 93, name: "التفسير الوسيط" },
-      { id: 94, name: "تفسير البغوي" }
+      { id: "mukhtasar", name: "المختصر في التفسير", src: "مركز تفسير للدراسات القرآنية" },
+      { id: 16, name: "التفسير الميسر", src: "مجمع الملك فهد" },
+      { id: 91, name: "تفسير السعدي", src: "عبر Quran.com" }
     ],
-    current: loadJSON(STORE_TAFSIR_RES, 16),
-    url: function(resId, key){ return QURAN_API + "/tafsirs/" + resId + "/by_ayah/" + key; },
+    current: (function(){ var c = loadJSON(STORE_TAFSIR_RES, "mukhtasar"); if (!loadJSON("wirdi4-tafsir-v2", false)){ saveJSON("wirdi4-tafsir-v2", true); c = "mukhtasar"; saveJSON(STORE_TAFSIR_RES, c); } return ["mukhtasar", 16, 91].indexOf(c) >= 0 ? c : "mukhtasar"; })(),
+    url: function(resId, key){ if (resId === "mukhtasar") return "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-al-mukhtasar/" + key.replace(":", "/") + ".json"; return QURAN_API + "/tafsirs/" + resId + "/by_ayah/" + key; },
     plain: function(html){
       var doc = new DOMParser().parseFromString(String(html).replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n"), "text/html");
       return (doc.body.textContent || "").replace(/\n{3,}/g, "\n\n").trim();
@@ -3930,6 +4039,7 @@ const EVENING_ADHKAR = [
         if (!cache) return net(null);
         return cache.match(url).then(function(hit){ return hit ? hit.json() : net(cache); });
       }, function(){ return net(null); }).then(function(j){
+        if (j && j.text && !j.tafsir) return self.plain(j.text);   // المختصر
         if (!j || !j.tafsir || !j.tafsir.text) throw new Error("empty");
         return self.plain(j.tafsir.text);
       });
@@ -3970,7 +4080,7 @@ const EVENING_ADHKAR = [
     box.textContent = "جاري تحميل التفسير…";
     TafsirRepository.get(resId, ctx.verseKey).then(function(text){
       if (ayahSheetCtx !== ctx || TafsirRepository.current !== resId) return;
-      box.textContent = text + "\n\n— المصدر: " + ((TafsirRepository.resources.filter(function(r){ return r.id === resId; })[0] || {}).name || "") + " (عبر Quran.com)";
+      var rs = TafsirRepository.resources.filter(function(r){ return r.id === resId; })[0] || {}; box.textContent = text + "\n\n— " + (rs.name || "") + (rs.src ? " • " + rs.src : "");
     }).catch(function(){
       if (ayahSheetCtx !== ctx) return;
       box.textContent = "التفسير غير متاح بدون إنترنت لهذه الآية. اتصل بالإنترنت مرة وسيُحفظ على جهازك بعدها.";
@@ -3981,7 +4091,7 @@ const EVENING_ADHKAR = [
     sel.innerHTML = TafsirRepository.resources.map(function(r){ return '<option value="' + r.id + '">' + r.name + '</option>'; }).join("");
     sel.value = String(TafsirRepository.current);
     sel.addEventListener("change", function(){
-      TafsirRepository.current = parseInt(sel.value, 10);
+      TafsirRepository.current = isNaN(+sel.value) ? sel.value : +sel.value;
       saveJSON(STORE_TAFSIR_RES, TafsirRepository.current);
       loadTafsir();
     });
@@ -7602,7 +7712,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "f34d2e2222d7", verChecked = 0;
+  var WIRDI_BUILD = "9d38f8683287", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -10210,6 +10320,70 @@ const EVENING_ADHKAR = [
     return out;
   }
 
+  var RAJAB_DAYS = [{"t":"رجب من الأشهر الحُرُم","q":[9,36],"n":"رجب من الأربعة الحرم — فلا تظلموا فيهن أنفسكم"},{"t":"رجب مُضَر","x":"السَّنَةُ اثْنَا عَشَرَ شَهْرًا مِنْهَا، أَرْبَعَةٌ حُرُمٌ","r":"صحيح البخاري (4662)"},{"t":"أكثِر من الاستغفار","x":"وَاللَّهِ إِنِّي لأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً","r":"صحيح البخاري (6307)"},{"t":"عمل قليل دائم","x":"أَدْوَمُهَا وَإِنْ قَلَّ","r":"صحيح البخاري (6465)"},{"t":"صيام ثلاثة أيام من كل شهر","x":"صِيَامِ ثَلاَثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ","r":"صحيح البخاري (1981)"},{"t":"صيام يوم الاثنين","x":"ذَاكَ يَوْمٌ وُلِدْتُ فِيهِ","r":"صحيح مسلم (1162)"},{"t":"القرآن شفيعك","x":"اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لأَصْحَابِهِ","r":"صحيح مسلم (804)"},{"t":"خيركم من تعلّم القرآن","x":"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","r":"صحيح البخاري (5027)"},{"t":"صلاة الليل","x":"وَأَفْضَلُ الصَّلاَةِ بَعْدَ الْفَرِيضَةِ صَلاَةُ اللَّيْلِ","r":"صحيح مسلم (1163)"},{"t":"ثلث الليل الآخر","x":"مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ مَنْ يَسْأَلُنِي فَأُعْطِيَهُ مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ","r":"صحيح البخاري (1145)"},{"t":"الصدقة لا تنقص المال","x":"مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ","r":"صحيح مسلم (2588)"},{"t":"باب التوبة مفتوح","q":[39,53],"n":""},{"t":"مائة استغفار في اليوم","x":"وَإِنِّي لأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ","r":"صحيح مسلم (2702)"},{"t":"سبحان الله وبحمده","x":"مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ","r":"صحيح البخاري (6405)"},{"t":"الصلاة على النبي ﷺ","x":"مَنْ صَلَّى عَلَىَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا","r":"صحيح مسلم (408)"},{"t":"اتقوا الظلم","x":"اتَّقُوا الظُّلْمَ فَإِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ","r":"صحيح مسلم (2578)"},{"t":"حُسن الخُلق","x":"إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلاَقًا","r":"صحيح البخاري (3559)"},{"t":"صلة الرحم","x":"مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ، وَيُنْسَأَ لَهُ فِي أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ","r":"صحيح البخاري (5986)"},{"t":"الصلاة على وقتها","x":"الصَّلاَةُ عَلَى وَقْتِهَا","r":"صحيح البخاري (527)"},{"t":"ربك قريب يجيب","q":[2,186],"n":""},{"t":"حُسن الظن بالله","x":"أَنَا عِنْدَ ظَنِّ عَبْدِي بِي","r":"صحيح البخاري (7405)"},{"t":"الكلمة الطيبة صدقة","x":"وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ","r":"صحيح البخاري (2989)"},{"t":"لا تحقرن من المعروف شيئًا","x":"لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ","r":"صحيح مسلم (2626)"},{"t":"سارعوا إلى المغفرة","q":[3,133],"n":""},{"t":"طلب العلم طريق إلى الجنة","x":"وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ","r":"صحيح مسلم (2699)"},{"t":"تنبيه مهم","p":"لم يثبت عن النبي ﷺ تخصيص رجب بصلاة أو صيام بعينه، فاجتهد فيه بالطاعات العامة: الفرائض والنوافل والاستغفار وقراءة القرآن."},{"t":"شعبان على الأبواب","x":"وَمَا رَأَيْتُهُ أَكْثَرَ صِيَامًا مِنْهُ فِي شَعْبَانَ","r":"صحيح البخاري (1969)"},{"t":"استعد لرمضان","x":"إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ","r":"صحيح البخاري (1898)"},{"t":"صيام رمضان إيمانًا واحتسابًا","x":"مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ","r":"صحيح البخاري (1901)"},{"t":"اللهم بلّغنا رمضان","p":"اقترب رمضان — جهّز نيتك وخطة ختمتك من الآن، وادعُ الله أن يبلّغك رمضان وأنت في عافية."}];
+
+  // ---------------- شهر رجب: فائدة كل يوم ----------------
+  // In Rajab (Umm al-Qura calendar, the same one as Ramadan's: rmHijri) one benefit a day: a notification at 9:30 AM
+  // and a card at the top of the home screen. The texts are in rajab_data.js (generated and checked by gen_rajab.js:
+  // hadiths word for word from al-Bukhari / Muslim; the verses from the app's own Quran text).
+  function rajabDay(date){
+    if (typeof rmHijri !== "function") return null;
+    var h = rmHijri(new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12));
+    if (!h || h.m !== 7) return null;
+    var it = RAJAB_DAYS[Math.min(h.d, RAJAB_DAYS.length) - 1];
+    return it ? { d: h.d, it: it } : null;
+  }
+  function rajabText(it, short){
+    if (it.q){
+      var t = QURAN_AYAHS[it.q[0] - 1][it.q[1] - 1];
+      if (short && t.length > 150){ var cut = t.lastIndexOf(" ", 150); t = t.slice(0, cut > 60 ? cut : 150) + " …"; }
+      return { text: "﴿" + t + "﴾", ref: "سورة " + surahName(it.q[0]) + " (" + toArabicIndic(it.q[1]) + ")" + (it.n ? " — " + it.n : "") };
+    }
+    if (it.x) return { text: "قال رسول الله ﷺ: «" + it.x + "»", ref: it.r };
+    return { text: it.p, ref: "" };
+  }
+  function rajabOn(){ return loadJSON("wirdi4-rajab-notif", true) !== false; }
+  // for the phone's schedule (native.js): one notification on each day of Rajab
+  function rajabNotifs(date, di){
+    var r = rajabDay(date); if (!r || !rajabOn()) return [];
+    var tx = rajabText(r.it, true);
+    return [{ id: 9700 + (di || 0), at: new Date(date.getFullYear(), date.getMonth(), date.getDate(), 9, 30, 0),
+      title: "🌙 رجب — " + r.it.t, body: tx.text + (tx.ref ? "\n— " + tx.ref : "") }];
+  }
+  // the home screen card
+  function rajabCard(now){   // (now: a date to show — for testing; normally today)
+    var old = document.getElementById("rajabCard"), r = rajabDay(now || new Date());
+    if (!r){ if (old) old.remove(); return; }
+    var tx = rajabText(r.it, false), el = old || document.createElement("div");
+    el.id = "rajabCard"; el.className = "hf-card rajab-card";
+    el.innerHTML = '<div class="rj-top"><span class="rj-badge">🌙 شهر رجب • اليوم ' + toArabicIndic(r.d) + '</span>' +
+      '<button type="button" class="rj-share" aria-label="مشاركة">📤</button></div>' +
+      '<div class="rj-title">' + r.it.t + '</div><div class="rj-text">' + tx.text + '</div>' + (tx.ref ? '<div class="dua-ref">' + tx.ref + '</div>' : '');
+    if (!old){
+      var hello = document.getElementById("helloCard");
+      if (hello) hello.insertAdjacentElement("afterend", el);
+      el.addEventListener("click", function(e){
+        if (!e.target.closest(".rj-share")) return;
+        var cur = rajabDay(new Date()); if (!cur) return;
+        var t = rajabText(cur.it, false), msg = "🌙 " + cur.it.t + "\n" + t.text + (t.ref ? "\n— " + t.ref : "");
+        if (navigator.share) navigator.share({ text: msg }).catch(function(){});
+        else if (navigator.clipboard) navigator.clipboard.writeText(msg).then(function(){ showToast("اتنسخ ✓"); });
+      });
+    }
+  }
+  (function(){ var rh = renderHome; renderHome = function(){ var r = rh.apply(this, arguments); try { rajabCard(); } catch(e){} return r; }; })();
+  setTimeout(function(){ try { rajabCard(); } catch(e){} }, 0);
+  // the settings: on / off, under the other reminders
+  (function(){
+    var sec = document.getElementById("notifToggle"); sec = sec && sec.closest(".settings-section"); if (!sec) return;
+    var row = document.createElement("div"); row.className = "settings-row";
+    row.innerHTML = '<div><label>🌙 فائدة رجب كل يوم</label><span class="hint">في شهر رجب: إشعار الساعة ٩:٣٠ الصبح بآية أو حديث صحيح</span></div>' +
+      '<label class="switch"><input type="checkbox" id="rajabToggle"><span class="slider"></span></label>';
+    sec.appendChild(row);
+    var t = row.querySelector("#rajabToggle"); t.checked = rajabOn();
+    t.addEventListener("change", function(){ saveJSON("wirdi4-rajab-notif", t.checked); if (window.__wirdiReschedule) window.__wirdiReschedule(); });
+  })();
+
   // ---------------- The control panel's file (app-config.json on the site) ----------------
   // The owner edits it from the control panel (panel/ — on his computer only, never in the app) and it is read
   // here every time the app is opened or comes back to the front. No update of the app is needed:
@@ -10934,7 +11108,7 @@ const EVENING_ADHKAR = [
   var QCF_BASE = "https://verses.quran.com/fonts/quran/hafs/", qcfState = {};   // family → "loading" | "ok" | "fail"
   function mushafStyle(){
     var m = appSettings.mushafStyle;
-    if (m === "red" || m === "tajweed" || m === "plain") return m;
+    if (m === "red" || m === "plain") return m;   // (the tajweed look was slow on phones: it is not offered any more → the main look)
     return appSettings.tajweed === false ? "plain" : "red";
   }
   function qcfTajweed(){ return mushafStyle() === "tajweed"; }
@@ -11069,8 +11243,12 @@ const EVENING_ADHKAR = [
       sum += mlW(toks[i][0], toks[i][1]) * (end ? 1.05 : 1); if (end) px += 2;
     }
     var need = sum * f / 100 + px + (short ? 0.28 : 0.25) * f * Math.max(0, toks.length - 1);   // (a page of fewer lines: wider spaces)
-    mlRowLoose = toks.length > 1 && need < W * 0.8;   // a short line: its words stay together in the middle
-    return need > W * 0.995 ? Math.floor(f * W * 0.985 / need * 100) / 100 : 0;
+    mlRowLoose = toks.length > 1 && need < W * (short ? 0.8 : 0.6);   // a really short line (end of a surah): its words stay together in the middle
+    if (need > W * 0.995) return Math.floor(f * W * 0.985 / need * 100) / 100;
+    // a line a little shorter than the page: its letters grow a little so it fills the line like the printed page
+    // (it used to keep its size and the words were pushed apart, leaving wide gaps between them)
+    if (!short && !mlRowLoose && need < W * 0.965) return Math.floor(f * Math.min(1.12, W * 0.975 / need) * 100) / 100;
+    return 0;
   }
   // ---- the next pages wait, already drawn, behind the one in front ----
   // Laying out a page of this font is slow on a phone (every word is shaped, and in the heavy look twice), and it
@@ -11143,6 +11321,9 @@ const EVENING_ADHKAR = [
     var lines = MUSHAF_LINES[p - 1], h = '<div class="ml-wrap' + (qcf ? ' ml-qcf' + (qcfTajweed() ? ' ml-tajweed' : '') : (red ? ' ml-red' : '')) + '">';
     lines.forEach(function(L){
       if (L[0] === "h"){ h += '<div class="ml ml-head"><span>سورة ' + surahName(L[1]) + '</span></div>'; return; }
+      if (L[0] === "b" && qcfState.qcf1 === "ok"){
+        h += '<div class="ml ml-basm ml-bsq"><span>ﱁ</span><span class="bsq-allah">ﱂ</span><span>ﱃ</span><span>ﱄ</span></div>'; return;
+      }
       if (L[0] === "b"){
         // (the basmala is wider than the page on a narrow phone: it gets its own size too, so the page keeps its width)
         var bs = dim ? mlRowSize([[BISMILLAH, ML_RED_FAM, 0]], dim.W, dim.f * 0.95, true, false) : 0;
@@ -11190,13 +11371,23 @@ const EVENING_ADHKAR = [
     // is narrowed on its own. (It used to be laid out three times — at a test size, at the real one, then the
     // long lines — and shaping a page of this font is the slow part on a phone.)
     var qcf = !!content.querySelector(".ml-qcf"), em = qcf ? ML_EM[qcfTajweed() ? "tajweed" : "plain"] : ML_EM.red;
-    var rowH = H / 15, f = Math.max(8, Math.floor(Math.min(W * 0.985 / em, rowH / (qcf ? 1.6 : 1.75)) * 10) / 10);
-    var z = Math.min(ML_ZOOM_MAX, mushafZoom || 1), flow = z > 1.01, fs = (flow ? (f * z).toFixed(1) : f) + "px", row = Math.floor(rowH) + "px";
-    if (wrap && (wrap.style.width || wrap.style.transform)){ wrap.style.width = ""; wrap.style.transform = ""; }
+    var rowH = (H - 34) / 15, f = Math.max(8, Math.floor(Math.min(W * 0.985 / em, rowH / (qcf ? 1.6 : 1.75)) * 10) / 10);
+    // أ+ / أ−: the SAME page — its 15 lines, each one edge to edge — only bigger, like looking closer at a printed
+    // page; it scrolls down and sideways. (It used to melt into a paragraph with uneven gaps between the words.)
+    rowH = Math.min(rowH, f * (qcf ? 2.0 : 2.12));   // the printed page: lines about twice the text apart (a tall phone used to spread them out)
+    // a wide screen (tablet, phone on its side, computer): the text size comes from the height, so the lines would be
+    // much shorter than the screen and their words pushed far apart — the page keeps the printed page's width instead
+    var wNat = Math.floor(f * em / 0.985);
+    if (wNat < W - 2) W = wNat;
+    var z = Math.min(ML_ZOOM_MAX, mushafZoom || 1), zoomed = z > 1.01, flow = false;
+    if (zoomed){ W = Math.floor(W * z); f = Math.round(f * z * 10) / 10; rowH = rowH * z; }
+    var fs = f + "px", row = Math.floor(rowH) + "px";
+    if (wrap){ var ww = (zoomed || W < content.clientWidth - padX - 2) ? W + "px" : ""; if (wrap.style.width !== ww) wrap.style.width = ww; if (wrap.style.transform) wrap.style.transform = ""; }
     if (content.style.fontSize !== fs) content.style.fontSize = fs;
     if (content.style.getPropertyValue("--ml-row") !== row) content.style.setProperty("--ml-row", row);
     content.classList.toggle("ml-short", rows.length < 15);
-    content.classList.remove("ml-zoomed");
+    content.classList.toggle("ml-zoomed", zoomed);
+    if (zoomed && content.id === "mushafPageContent" && content._mlp !== mushafPageNum){ content.scrollTop = 0; content.scrollLeft = 0; content._mlp = mushafPageNum; }
     // a bigger text size (أ+): the same words, font and colours, but the lines wrap and the page scrolls down
     content.classList.toggle("ml-flow", flow);
     if (flow){
@@ -11204,12 +11395,13 @@ const EVENING_ADHKAR = [
       if (content.id === "mushafPageContent" && content._mlp !== mushafPageNum){ content.scrollTop = 0; content._mlp = mushafPageNum; }
       return;
     }
-    if (content.id === "mushafPageContent") mlDim = { W: W, f: f };
+    if (content.id === "mushafPageContent" && !zoomed) mlDim = { W: W, f: f };
     // each line's own size (already written with the page when it was drawn for this screen: nothing changes then)
     var canMeasure = qcf || mlFontReady();
     rows.forEach(function(r){
       var want = "";
-      if (canMeasure && r.classList.contains("ml-basm")){ var bs = mlRowSize([[r.textContent, ML_RED_FAM, 0]], W, f * 0.95, true, false); want = bs ? bs + "px" : ""; }
+      if (r.classList.contains("ml-bsq")){ want = ""; }
+      else if (canMeasure && r.classList.contains("ml-basm")){ var bs = mlRowSize([[r.textContent, ML_RED_FAM, 0]], W, f * 0.95, true, false); want = bs ? bs + "px" : ""; }
       else if (canMeasure && !r.classList.contains("ml-head")){
         var toks = [].map.call(r.children, function(sp){ return [sp.textContent, sp.style.fontFamily || ML_RED_FAM, sp.classList.contains("ml-end")]; });
         var rs = mlRowSize(toks, W, f, qcf, rows.length < 15); want = rs ? rs + "px" : "";
@@ -11223,7 +11415,7 @@ const EVENING_ADHKAR = [
     over.forEach(function(o){ o[0].style.fontSize = ((parseFloat(o[0].style.fontSize) || f) * o[0].clientWidth * 0.985 / o[1]).toFixed(2) + "px"; });
   }
   // the look of the mushaf: settings select + the three buttons in the mushaf tools sheet
-  var ML_STYLE_NAMES = { red: "خط تقيل + تشكيل أحمر", tajweed: "مصحف التجويد الملوّن", plain: "خط المصحف بالأسود" };
+  var ML_STYLE_NAMES = { red: "الخط الأساسي", tajweed: "الخط الأساسي", plain: "الخط العادي" };
   function mlSetStyle(m){
     appSettings.mushafStyle = m; saveSettings(); mlStyleUi();
     if (currentView !== "mushaf"){ showToast("📖 " + ML_STYLE_NAMES[m]); return; }
@@ -11591,6 +11783,14 @@ const EVENING_ADHKAR = [
     if (menu && search && search.nextElementSibling !== menu) search.insertAdjacentElement("afterend", menu);
   })();
 
+  // the basmala font (page 1 of the King Fahd Complex mushaf): loaded once; the page is drawn again with it
+  qcfLoad(1, false).then(function(ok){
+    if (!ok) return;
+    var vp = document.getElementById("mushafViewport");
+    if (vp) [].slice.call(vp.querySelectorAll(".ml-ready")).forEach(function(c){ c.remove(); });   // drawn ahead with the old basmala
+    if (currentView === "mushaf" && typeof renderMushafPage === "function") renderMushafPage();
+  });
+
   // ---------------- Native Android app (Capacitor) ----------------
   // When the site runs inside the native وِرْدِي app (window.Capacitor present), notifications are
   // scheduled on the phone itself (they arrive at the exact time even with the app closed): prayers with
@@ -11739,6 +11939,7 @@ const EVENING_ADHKAR = [
               }
               // Ramadan (suhoor, the fasting person's dua, the odd nights) and the khatm wird (ramadan.js); the control panel's notifications (remote.js)
               if (typeof rmNotifs === "function") rmNotifs(day.date, day.t, di).forEach(function(n){ add(n.id, n.at, n.title, n.body, "wirdi_reminders"); });
+              if (typeof rajabNotifs === "function") rajabNotifs(day.date, di).forEach(function(n){ add(n.id, n.at, n.title, n.body, "wirdi_reminders"); });
               if (typeof remoteNotifs === "function") remoteNotifs(day.date).forEach(function(n){ add(n.id, n.at, n.title, n.body, "wirdi_reminders"); });
             });
             if (liveAdhan) WN.scheduleAdhan({ items: adhans }).then(function(r){ if (typeof diag === "function") diag("native: adhan scheduled " + (r && r.scheduled)); }).catch(function(){});
@@ -11836,6 +12037,242 @@ const EVENING_ADHKAR = [
   }
   // the bridge is normally ready before this script; if it arrives a little later, start on load
   if (window.__wirdiNative) wnInit(); else window.addEventListener("load", function(){ if (wnIsNative()) wnInit(); });
+
+  // ---------------- أسماء الله الحسنى — بصوت الشيخ مشاري راشد العفاسي ----------------
+  // The names as the sheikh says them in his «أسماء الله الحسنى» (names from the Quran and the Sunnah), in his order,
+  // each with a short meaning and its place in the recording (audio/asma/afasy.mp3, seconds). A tap plays that name;
+  // «استمع للكل» plays the whole recording and lights each name while it is said.
+  var ASMA = [
+    ["التَّوَّابُ", "الذي يوفّق عباده للتوبة ويقبلها منهم", 30.0, 31.5],
+    ["الإِلَهُ", "المعبود بحق وحده، الذي تألهه القلوب محبةً وتعظيمًا", 31.5, 32.6],
+    ["الوَهَّابُ", "كثير العطاء بلا مقابل ولا سؤال", 32.6, 33.9],
+    ["الرَّبُّ", "الخالق المالك المدبّر لكل شيء، المربّي لخلقه بنعمه", 33.9, 34.9],
+    ["القَرِيبُ", "القريب من عباده بعلمه، ومن الداعين والمؤمنين بإجابته ورحمته", 34.9, 36.3],
+    ["الطَّيِّبُ", "المنزّه عن كل نقص، ولا يقبل إلا الطيب من القول والعمل", 36.3, 37.4],
+    ["المُجِيبُ", "الذي يجيب دعاء من دعاه", 37.4, 38.7],
+    ["الرَّقِيبُ", "المطّلع على كل شيء، الحافظ له", 38.7, 39.9],
+    ["الحَسِيبُ", "الكافي لعباده، والمحاسب لهم على أعمالهم", 39.9, 41.5],
+    ["الحَيِيُّ", "الذي يستحيي أن يردّ يد عبده إذا رفعها إليه صفرًا", 41.5, 42.9],
+    ["المُقِيتُ", "الذي يوصل القوت لكل مخلوق، وهو المقتدر عليه", 42.9, 45.0],
+    ["الوَارِثُ", "الباقي بعد فناء الخلق، يرث الأرض ومن عليها", 45.0, 46.2],
+    ["السُّبُّوحُ", "المنزَّه عن كل عيب ونقص، المسبَّح بكل لسان", 46.2, 47.5],
+    ["الوَدُودُ", "المحب لعباده الصالحين، والمحبوب في قلوبهم", 47.5, 48.9],
+    ["الفَتَّاحُ", "الذي يفتح أبواب الرحمة والرزق، ويحكم بين عباده بالحق", 48.9, 50.2],
+    ["الصَّمَدُ", "السيد الذي تقصده الخلائق في حاجاتها، ولا يحتاج لأحد", 50.2, 51.2],
+    ["الوَاحِدُ", "المنفرد في ذاته وصفاته، لا شريك له", 51.2, 52.5],
+    ["الأَحَدُ", "المنفرد بالكمال، الذي لا شريك له ولا مثيل", 52.5, 53.8],
+    ["الهَادِي", "الذي يهدي عباده إلى الحق وإلى ما ينفعهم", 53.8, 56.4],
+    ["السَّيِّدُ", "الذي كمل سؤدده، والخلق كلهم عبيده", 56.4, 57.3],
+    ["الشَّهِيدُ", "الحاضر الذي لا يغيب عنه شيء، الشاهد على كل شيء", 57.3, 58.4],
+    ["المَجِيدُ", "صاحب المجد والشرف وكثرة الخير", 58.4, 59.7],
+    ["الحَكِيمُ", "الذي يضع كل شيء في موضعه بحكمة بالغة", 59.7, 61.4],
+    ["القَهَّارُ", "الذي قهر كل شيء وخضع له كل الخلق", 63.3, 64.7],
+    ["النَّصِيرُ", "الذي ينصر أولياءه ويؤيدهم على عدوهم", 64.7, 66.0],
+    ["الغَفَّارُ", "الذي يغفر الذنوب كثيرًا مهما تكررت لمن تاب", 66.0, 67.3],
+    ["الكَبِيرُ", "الأكبر من كل شيء، صاحب الكبرياء", 67.3, 68.3],
+    ["الجَبَّارُ", "الذي يجبر كسر القلوب، وقهر كل شيء فخضع لعظمته", 68.3, 69.5],
+    ["القَدِيرُ", "كامل القدرة، الذي لا يعجزه شيء", 69.5, 71.0],
+    ["القَاهِرُ", "الغالب الذي خضع له كل شيء", 71.0, 72.2],
+    ["البَاطِنُ", "الذي ليس دونه شيء، العالم بخفايا الأمور", 72.2, 73.9],
+    ["الظَّاهِرُ", "الذي ليس فوقه شيء، وظهرت آياته في كل شيء", 73.9, 74.7],
+    ["الغَفُورُ", "الذي يستر الذنوب ويعفو عنها", 74.7, 75.8],
+    ["القَادِرُ", "الذي لا يعجزه شيء", 75.8, 77.1],
+    ["السِّتِّيرُ", "الذي يستر على عباده ذنوبهم ولا يفضحهم", 77.1, 78.3],
+    ["الشَّاكِرُ", "الذي يثيب على القليل من العمل ويضاعف الأجر", 78.3, 79.4],
+    ["الشَّكُورُ", "الذي يجازي على العمل القليل بالثواب الكثير", 79.4, 80.7],
+    ["الآخِرُ", "الذي ليس بعده شيء", 80.7, 81.9],
+    ["المُؤَخِّرُ", "الذي يؤخّر ما يشاء ومن يشاء بحكمته", 81.9, 83.2],
+    ["الوِتْرُ", "الواحد الذي لا شريك له، ويحب الوتر", 83.2, 84.4],
+    ["المُصَوِّرُ", "الذي أعطى كل مخلوق صورته وشكله الخاص", 84.4, 85.8],
+    ["البَرُّ", "واسع الإحسان والخير لعباده", 85.8, 86.7],
+    ["المُتَكَبِّرُ", "المتعالي عن صفات الخلق، صاحب الكبرياء والعظمة", 86.7, 88.1],
+    ["المُقْتَدِرُ", "التام القدرة الذي لا يمتنع عليه شيء", 88.1, 89.4],
+    ["الخَبِيرُ", "العالم بدقائق الأمور وخفاياها", 89.4, 90.6],
+    ["البَصِيرُ", "الذي يرى كل شيء، لا يخفى عليه شيء", 90.8, 92.3],
+    ["النُّورُ", "نور السماوات والأرض، الذي يهدي القلوب بنوره", 92.3, 96.3],
+    ["العَزِيزُ", "القوي الغالب الذي لا يُغلب ولا يُقهر", 100.0, 103.2],
+    ["القُدُّوسُ", "المنزَّه عن كل نقص وعيب، الطاهر المبارك", 103.2, 104.7],
+    ["المُعْطِي", "الذي يعطي من يشاء بفضله، ولا مانع لما أعطى", 104.7, 106.0],
+    ["المُحِيطُ", "الذي أحاط بكل شيء علمًا وقدرة", 106.0, 107.0],
+    ["الحَفِيظُ", "الذي يحفظ عباده وأعمالهم، ويحفظ السماوات والأرض", 107.0, 108.2],
+    ["العَلِيمُ", "الذي أحاط علمه بكل شيء ظاهرًا وباطنًا", 108.2, 109.5],
+    ["القَابِضُ", "الذي يقبض الأرزاق والأرواح بحكمته", 109.5, 110.8],
+    ["البَاسِطُ", "الذي يوسّع الرزق والرحمة لمن يشاء", 110.8, 112.0],
+    ["الجَامِعُ", "الذي يجمع الناس ليوم لا ريب فيه", 112.0, 114.4],
+    ["الحَافِظُ", "الذي يحفظ عباده ويحفظ عليهم أعمالهم", 114.4, 115.7],
+    ["العَظِيمُ", "صاحب العظمة الكاملة في ذاته وصفاته", 115.7, 117.6],
+    ["الوَاسِعُ", "الذي وسع كل شيء رحمةً وعلمًا وعطاءً", 119.3, 120.7],
+    ["السَّمِيعُ", "الذي يسمع كل الأصوات، الجهر والسر والدعاء", 120.7, 121.8],
+    ["اللَّطِيفُ", "الرفيق بعباده، الذي يوصل إليهم الخير من حيث لا يشعرون", 121.8, 122.7],
+    ["الرَّءُوفُ", "شديد الرحمة والرأفة بعباده", 122.7, 124.2],
+    ["الخَالِقُ", "الذي أوجد كل المخلوقات من العدم بتقدير", 124.2, 125.7],
+    ["الرَّازِقُ", "الذي يرزق كل الخلائق", 125.7, 126.9],
+    ["الرَّفِيقُ", "الرفيق بعباده، يحب الرفق في الأمر كله", 126.9, 128.0],
+    ["الكَرِيمُ", "كثير الخير والعطاء، يعطي بلا حساب", 128.0, 129.1],
+    ["الكَافِي", "الذي يكفي عباده كل ما أهمّهم", 129.1, 130.7],
+    ["الشَّافِي", "الذي يشفي من الأمراض، ولا شفاء إلا شفاؤه", 130.7, 131.8],
+    ["الرَّزَّاقُ", "الذي تكفّل بأرزاق كل الخلائق", 131.8, 132.9],
+    ["الخَلَّاقُ", "كثير الخلق، الذي خلق كل شيء فأحسن خلقه", 132.9, 134.6],
+    ["الحَقُّ", "الثابت الذي لا شك فيه، وكل ما جاء منه حق", 134.6, 135.5],
+    ["الحَلِيمُ", "الذي لا يعجّل العقوبة على من عصاه، ويمهله ليتوب", 135.5, 137.6],
+    ["مَالِكُ المُلْكِ", "الذي يملك الملك كله، يؤتيه من يشاء وينزعه ممن يشاء", 139.1, 141.4],
+    ["المَلِكُ", "المالك لكل شيء، المتصرف في خلقه بأمره كما يشاء", 141.4, 142.6],
+    ["المَلِيكُ", "المالك العظيم الملك، الذي له الملك كله", 142.6, 143.9],
+    ["المَوْلَى", "الناصر المعين لعباده المؤمنين، ونعم المولى", 143.9, 145.1],
+    ["الوَكِيلُ", "الكفيل بأرزاق العباد، ومن توكّل عليه كفاه", 145.1, 146.2],
+    ["الأَوَّلُ", "الذي ليس قبله شيء", 146.2, 147.0],
+    ["الجَمِيلُ", "الجميل في ذاته وأسمائه وصفاته، ويحب الجمال", 147.0, 148.9],
+    ["الرَّحِيمُ", "الذي يرحم عباده المؤمنين رحمة خاصة في الدنيا والآخرة", 150.1, 151.4],
+    ["العَالِمُ", "العالم بالغيب والشهادة، لا يخفى عليه شيء", 151.4, 152.6],
+    ["الحَكَمُ", "الحاكم بين عباده بالعدل، ولا معقّب لحكمه", 152.6, 153.9],
+    ["المُقَدِّمُ", "الذي يقدّم ما يشاء ومن يشاء بحكمته", 153.9, 155.0],
+    ["الأَكْرَمُ", "الأكرم من كل كريم، الذي لا يوازي كرمه كرم", 155.0, 156.2],
+    ["ذُو الجَلَالِ وَالإِكْرَامِ", "صاحب العظمة والجلال، والإكرام الواسع لأوليائه", 156.2, 159.2],
+    ["السَّلَامُ", "السالم من كل نقص، والذي يمنح السلامة والأمان لخلقه", 159.2, 160.5],
+    ["المُؤْمِنُ", "الذي صدّق رسله بالآيات، ويؤمّن عباده من الخوف والظلم", 166.2, 167.8],
+    ["القَوِيُّ", "صاحب القوة الكاملة الذي لا يعجزه شيء", 169.7, 170.9],
+    ["المَتِينُ", "شديد القوة، الذي لا يلحقه تعب ولا ضعف", 170.9, 172.0],
+    ["الحَيُّ", "الدائم الحياة الكاملة التي لا يلحقها موت ولا نقص", 172.0, 173.3],
+    ["المُهَيْمِنُ", "الرقيب الشاهد على خلقه، القائم على كل شيء بالحفظ", 173.3, 174.7],
+    ["العَلِيُّ", "العالي فوق خلقه، علوّ الذات والقدر والقهر", 174.7, 175.8],
+    ["الأَعْلَى", "العالي فوق كل شيء، ذاتًا وقدرًا وقهرًا", 175.8, 176.9],
+    ["الرَّحْمَنُ", "صاحب الرحمة الواسعة التي وسعت كل شيء وكل خلقه", 176.9, 178.5],
+    ["المُحْسِنُ", "الذي أحسن كل شيء خلقه، ويحب الإحسان", 178.5, 179.4],
+    ["المَنَّانُ", "كثير العطاء والإنعام على عباده", 179.4, 180.8],
+    ["المُبِينُ", "الظاهر الذي بيّن لعباده طريق الحق", 180.8, 181.9],
+    ["الوَلِيُّ", "الناصر لعباده المؤمنين، المتولي أمورهم", 181.9, 183.4],
+    ["القَيُّومُ", "القائم بنفسه، والقائم على تدبير كل خلقه", 184.4, 185.5],
+    ["الحَفِيُّ", "البرّ اللطيف بعباده، الذي يجيب دعاءهم", 186.9, 188.4],
+    ["البَارِئُ", "الذي أبدع الخلق وأوجده متميزًا بعضه عن بعض", 188.4, 189.6],
+    ["الغَنِيُّ", "الذي لا يحتاج إلى أحد، وكل الخلق محتاجون إليه", 189.6, 190.6]
+  ];
+  var ASMA_SRC = "audio/asma/afasy.mp3";
+  var asma = { el: null, audio: null, all: false, i: -1, stopAt: 0 };
+  function asmaBuild(){
+    if (asma.el) return asma.el;
+    var main = document.createElement("main");
+    main.id = "view-asma"; main.className = "view"; main.hidden = true;
+    var h = '<div class="view-header"><span class="view-title">✨ أسماء الله الحسنى</span></div>' +
+      '<div class="hf-card asma-intro"><div class="asma-hadith">قال رسول الله ﷺ: «إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا، مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ»</div>' +
+      '<div class="dua-ref">صحيح البخاري (2736) ومسلم (2677)</div>' +
+      '<div class="asma-by">🎧 بصوت الشيخ مشاري راشد العفاسي</div>' +
+      '<button class="btn primary block" id="asmaAllBtn">▶ استمع للأسماء كلها</button></div><div class="asma-list">';
+    ASMA.forEach(function(a, i){
+      h += '<button type="button" class="asma-card" data-asma="' + i + '"><span class="asma-n">' + toArabicIndic(i + 1) + '</span>' +
+        '<span class="asma-name">' + a[0] + '</span><span class="asma-mean">' + a[1] + '</span><span class="asma-play">🔊</span></button>';
+    });
+    h += '</div><p class="muted asma-note">الأسماء كما يقرؤها الشيخ العفاسي، وهي مما ورد في القرآن الكريم والسنة النبوية.</p>';
+    main.innerHTML = h;
+    var ref = document.getElementById("view-duas");
+    (ref ? ref.parentNode : document.body).insertBefore(main, ref ? ref.nextSibling : null);
+    if (VIEW_IDS.indexOf("asma") === -1) VIEW_IDS.push("asma");
+    main.addEventListener("click", function(e){
+      if (e.target.closest("#asmaAllBtn")){ if (asma.all) asmaStop(); else asmaPlayAll(); return; }
+      var b = e.target.closest("[data-asma]"); if (!b) return;
+      asmaPlayOne(+b.getAttribute("data-asma"));
+    });
+    asma.el = main;
+    return main;
+  }
+  function asmaAudio(){
+    if (asma.audio) return asma.audio;
+    var au = asma.audio = new Audio(ASMA_SRC);
+    au.preload = "auto";
+    au.addEventListener("timeupdate", function(){
+      var t = au.currentTime;
+      if (!asma.all && asma.stopAt && t >= asma.stopAt){ au.pause(); asma.stopAt = 0; asmaMark(); return; }
+      if (asma.all){   // the name being said now
+        var k = -1; for (var j = 0; j < ASMA.length; j++) if (t >= ASMA[j][2] - 0.05 && t < ASMA[j][3]) { k = j; break; }
+        if (k !== asma.i){ asma.i = k; asmaMark(true); }
+      }
+    });
+    au.addEventListener("ended", function(){ asma.all = false; asma.i = -1; asmaMark(); });
+    au.addEventListener("pause", function(){ setTimeout(asmaMark, 0); });
+    au.addEventListener("error", function(){ asma.all = false; asmaMark(); showToast("تعذّر تشغيل الصوت — اتأكد من الإنترنت وجرّب تاني"); });
+    return au;
+  }
+  function asmaMark(scroll){
+    if (!asma.el) return;
+    var playing = asma.audio && !asma.audio.paused;
+    [].forEach.call(asma.el.querySelectorAll(".asma-card"), function(c){ c.classList.toggle("on", playing && +c.getAttribute("data-asma") === asma.i); });
+    var b = asma.el.querySelector("#asmaAllBtn"); if (b) b.textContent = asma.all && playing ? "⏸ إيقاف" : "▶ استمع للأسماء كلها";
+    if (scroll && asma.i >= 0){ var c = asma.el.querySelector('[data-asma="' + asma.i + '"]'); if (c) c.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  }
+  function asmaPlayOne(i){
+    var au = asmaAudio();
+    asma.all = false; asma.i = i; asma.stopAt = ASMA[i][3] + 0.15;
+    try { au.currentTime = Math.max(0, ASMA[i][2] - 0.1); } catch(e){}
+    var pr = au.play(); if (pr && pr.catch) pr.catch(function(){});
+    asmaMark();
+  }
+  function asmaPlayAll(){
+    var au = asmaAudio();
+    asma.all = true; asma.stopAt = 0; asma.i = -1;
+    try { au.currentTime = 0; } catch(e){}
+    var pr = au.play(); if (pr && pr.catch) pr.catch(function(){});
+    asmaMark();
+  }
+  function asmaStop(){ asma.all = false; asma.stopAt = 0; if (asma.audio) asma.audio.pause(); asmaMark(); }
+  function asmaOpen(){ asmaBuild(); showView("asma"); scrollTo(0, 0); }
+  // the home screen: a button next to the Sunnah one
+  (function(){
+    var sunan = document.querySelector('.quick-btn[data-nav="sunan"]'); if (!sunan) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "quick-btn"; b.setAttribute("data-asma-open", "1");
+    b.innerHTML = '<span class="emoji">✨</span>أسماء الله الحسنى';
+    sunan.insertAdjacentElement("afterend", b);
+    b.addEventListener("click", asmaOpen);
+  })();
+  // leaving the page stops the reading
+  (function(){ var sv = showView; showView = function(n){ if (String(n).toLowerCase() !== "asma") asmaStop(); return sv.apply(this, arguments); }; })();
+
+  // the clean light look becomes everyone's look once (the dark aurora one can still be chosen in the settings)
+  (function(){
+    if (loadJSON("wirdi4-theme-light-v1", false)) return;
+    saveJSON("wirdi4-theme-light-v1", true);
+    appSettings.darkMode = "light"; saveSettings(); if (typeof applyTheme === "function") applyTheme();
+    var sel = document.getElementById("darkModeSelect"); if (sel) sel.value = "light";
+  })();
+  // ---------------- first launch: what the app has, in a few swipes ----------------
+  // Shown once (wirdi4-welcome-v1), after the opening screen. Swipe or «التالي»; «تخطي» closes it at once.
+  (function(){
+    var KEY = "wirdi4-welcome-v1";
+    var seen = false; try { seen = localStorage.getItem(KEY) === "1"; } catch(e){}
+    if (seen) return;
+    var name = ((document.querySelector(".splash-title") || {}).textContent || "التطبيق").trim();
+    var slides = [
+      ["🤍", "أهلًا بيك في " + name, "رفيقك اليومي مع كتاب الله — مجاني بالكامل ومن غير إعلانات."],
+      ["📖", "المصحف كامل", "صفحات المصحف بخط واضح، وتسمع أي آية بصوت أشهر القرّاء، واضغط مطوّلًا على الآية للتفسير المختصر."],
+      ["🕌", "الصلاة والأذان", "مواقيت الصلاة حسب مكانك، والأذان في وقته، واتجاه القبلة."],
+      ["☀️", "الأذكار والأدعية", "أذكار الصباح والمساء والنوم بالصوت، والسبحة، وأدعية من القرآن والسنة، وأسماء الله الحسنى."],
+      ["🌱", "احفظ وتابع", "خطة حفظ على قدّك، ووردك اليومي، وتابع تقدّمك يوم بيوم."],
+      ["🎬", "شارك الخير", "اعمل صورة أو ريلز لصفحة أو آية بصوت قارئك وشاركها مع حبايبك."]
+    ];
+    var el = document.createElement("div");
+    el.className = "wl"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "تعرّف على التطبيق");
+    el.innerHTML = '<button type="button" class="wl-skip">تخطي</button><div class="wl-track">' +
+      slides.map(function(s){ return '<section class="wl-slide"><div class="wl-ic">' + s[0] + '</div><h2>' + s[1] + '</h2><p>' + s[2] + '</p></section>'; }).join("") +
+      '</div><div class="wl-dots">' + slides.map(function(_, i){ return '<i data-wl="' + i + '"></i>'; }).join("") + '</div>' +
+      '<button type="button" class="btn primary wl-next">التالي</button>';
+    var i = 0, track = el.querySelector(".wl-track"), next = el.querySelector(".wl-next");
+    function go(n){
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      track.style.transform = "translateX(" + (i * 100) + "%)";   // (right to left: the next slide comes from the left)
+      [].forEach.call(el.querySelectorAll(".wl-dots i"), function(d, k){ d.classList.toggle("on", k === i); });
+      next.textContent = i === slides.length - 1 ? "يلا نبدأ 🤍" : "التالي";
+    }
+    function close(){ try { localStorage.setItem(KEY, "1"); } catch(e){} el.classList.add("out"); setTimeout(function(){ el.remove(); }, 350); }
+    next.addEventListener("click", function(){ if (i === slides.length - 1) close(); else go(i + 1); });
+    el.querySelector(".wl-skip").addEventListener("click", close);
+    el.querySelector(".wl-dots").addEventListener("click", function(e){ var d = e.target.closest("[data-wl]"); if (d) go(+d.getAttribute("data-wl")); });
+    var sx = null;
+    el.addEventListener("pointerdown", function(e){ sx = e.clientX; });
+    el.addEventListener("pointerup", function(e){ if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(i + (dx > 0 ? 1 : -1)); });
+    go(0);
+    // after the opening screen
+    var show = function(){ document.body.appendChild(el); requestAnimationFrame(function(){ el.classList.add("in"); }); };
+    var sp = document.getElementById("splashScreen");
+    if (sp && sp.isConnected) setTimeout(show, 2600); else setTimeout(show, 400);
+  })();
 
   // ---------------- the phone's back button (native app) ----------------
   // Back closes what is open on top (a sheet, a window, the gift), then goes back a screen, and on the home
