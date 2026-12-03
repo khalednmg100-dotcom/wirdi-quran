@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-L2A182yywRHC6X/q1fJeLWgFo379oISndcg0TPw9c3w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3clvsmHAbKANJmuwNUyqro3P45S4x4KbrqjDjo0uM14='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1336,6 +1336,8 @@
   .rahma-card .rh-amen{border:0; border-radius:99px; padding:5px 14px; background:var(--teal); color:#fff; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7726,7 +7728,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "02ddc162db11", verChecked = 0;
+  var WIRDI_BUILD = "c3bcbba36ea7", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -10613,31 +10615,65 @@ const EVENING_ADHKAR = [
   }
   // draws page p in the box (x, y, w, h) in the mushaf's own look (the one chosen in the app: heavy font with red
   // marks, the coloured tajweed page fonts, or the black ones); returns the words' boxes [{ s, a, x, y, w, h }]
+  // the page laid out as in the app (mushaf15.js fit15): the text size from the width, the lines about twice the
+  // text apart, the block of lines in the middle at the printed page's width, inside a thin gold-and-green frame
   function psDrawPage(g, p, x, y, w, h, o){
     o = o || {};
-    return (o.look || psLook()) === "red" ? psDrawRed(g, p, x, y, w, h, o) : psDrawQcf(g, p, x, y, w, h, o);
+    var n = MUSHAF_LINES[p - 1].length, rowH = h / 15, f = Math.min(w * 0.985 / 18, rowH / 1.75);
+    var rowH2 = Math.min(rowH, f * 2.12), bw = Math.min(w, Math.floor(f * 18 / 0.985)), bh = rowH2 * n;
+    var bx = x + (w - bw) / 2, by = y + (h - bh) / 2;
+    if (!o.noFrame && !o.night){
+      var u = f / 19.5;
+      g.save(); g.lineWidth = 2 * u; g.strokeStyle = "#C9A24E"; g.strokeRect(bx - 10 * u, by - 10 * u, bw + 20 * u, bh + 20 * u);
+      g.lineWidth = 1 * u; g.strokeStyle = "#0E6E5F"; g.strokeRect(bx - 13.5 * u, by - 13.5 * u, bw + 27 * u, bh + 27 * u); g.restore();
+    }
+    o.rowH = rowH2;
+    return (o.look || psLook()) === "red" ? psDrawRed(g, p, bx, by, bw, bh, o) : psDrawQcf(g, p, bx, by, bw, bh, o);
   }
+  // the surah title: a framed band with ornaments, as on the page
   function psHeadRow(g, name, x, cy, w, rowH, f, night){
     g.save(); g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = "700 " + (f * 0.85).toFixed(1) + 'px "Amiri", serif';
-    var t = "سورة " + name, bw = g.measureText(t).width + f * 0.85 * 4.4, bh = Math.min(rowH * 0.86, f * 1.5), bx = x + (w - bw) / 2, by = cy + (rowH - bh) / 2;
-    if (!night){ var gr = g.createLinearGradient(0, by, 0, by + bh); gr.addColorStop(0, "#F6E9C6"); gr.addColorStop(1, "#EBD8A6"); g.fillStyle = gr; psRound(g, bx, by, bw, bh, bh * 0.22); g.fill(); }
-    g.strokeStyle = "#B08A2E"; g.lineWidth = Math.max(1.5, f * 0.035); psRound(g, bx, by, bw, bh, bh * 0.22); g.stroke();
-    psRound(g, bx + f * 0.1, by + f * 0.1, bw - f * 0.2, bh - f * 0.2, bh * 0.16); g.stroke();
-    g.fillStyle = night ? "#E9C46A" : "#5A3E0C"; g.fillText(t, x + w / 2, cy + rowH / 2 + f * 0.04);
+    var bh = rowH * 0.86, by = cy + (rowH - bh) / 2, u = f / 19.5;
+    if (!night){
+      var gr = g.createLinearGradient(x, 0, x + w, 0);
+      gr.addColorStop(0, "#E9D9A8"); gr.addColorStop(0.18, "#FBF4DE"); gr.addColorStop(0.5, "#FFFDF5"); gr.addColorStop(0.82, "#FBF4DE"); gr.addColorStop(1, "#E9D9A8");
+      g.fillStyle = gr; psRound(g, x, by, w, bh, 6 * u); g.fill();
+    }
+    g.strokeStyle = "#B08A2E"; g.lineWidth = 2 * u; psRound(g, x + u, by + u, w - 2 * u, bh - 2 * u, 6 * u); g.stroke();
+    g.strokeStyle = "#0E6E5F"; g.lineWidth = 1 * u; psRound(g, x + 4.5 * u, by + 4.5 * u, w - 9 * u, bh - 9 * u, 4 * u); g.stroke();
+    g.fillStyle = night ? "#E9C46A" : "#0B4A40"; g.font = "700 " + (f * 0.95).toFixed(1) + 'px "Amiri", serif';
+    g.fillText("سورة " + name, x + w / 2, cy + rowH / 2 + f * 0.04);
+    g.fillStyle = "#B08A2E"; g.font = (f * 1.0).toFixed(1) + 'px "Amiri", serif';
+    g.fillText("۞", x + w - f * 1.2, cy + rowH / 2); g.fillText("۞", x + f * 1.2, cy + rowH / 2);
     g.restore();
+  }
+  // the basmala in the printed calligraphy (the page-1 font of the King Fahd Complex mushaf), «الله» in red
+  function psBasmala(g, x, cy, w, rowH, night){
+    if (typeof qcfState === "undefined" || qcfState.qcf1 !== "ok") return false;
+    var fs = rowH * 0.58, ink = night ? "#F4ECD6" : "#140F06", red = night ? "#FF7A6B" : "#C0392B";
+    var gl = ["ﱁ", "ﱂ", "ﱃ", "ﱄ"], gap = fs * 0.12, ws = [], sum = 0;
+    g.save(); g.direction = "rtl"; g.textAlign = "right"; g.textBaseline = "middle"; g.font = fs.toFixed(2) + "px qcf1";
+    gl.forEach(function(c){ var m = g.measureText(c).width; ws.push(m); sum += m; });
+    var cx = x + (w + sum + gap * 3) / 2;
+    gl.forEach(function(c, i){
+      var col = i === 1 ? red : ink; g.fillStyle = col; g.strokeStyle = col; g.lineWidth = fs * 0.018;
+      g.strokeText(c, cx, cy + rowH / 2); g.fillText(c, cx, cy + rowH / 2); cx -= ws[i] + gap;
+    });
+    g.restore();
+    return true;
   }
   // the app's first look: the KFGQPC Hafs font, heavy, the marks in red (each word drawn in red, then the same
   // word without its marks in black over it) and the lines stretched from edge to edge
   function psDrawRed(g, p, x, y, w, h, o){
     var night = !!o.night, ink = night ? "#F4ECD6" : "#140F06", red = night ? "#FF7A6B" : "#E1251B", gold = night ? "#E9C46A" : "#9A7424";
-    var lines = MUSHAF_LINES[p - 1], rowH = h / 15, boxes = [], FONT = '"KFGQPC Hafs", "Amiri", serif';
-    var f = Math.min(w * 0.985 / 18, rowH / 1.75), short = lines.length < 15;
-    var top = y + (short ? (15 - lines.length) * rowH / 2 : 0);
+    var lines = MUSHAF_LINES[p - 1], rowH = o.rowH || h / 15, boxes = [], FONT = '"KFGQPC Hafs", "Amiri", serif';
+    var f = Math.min(w * 0.985 / 18, (o.rowH ? rowH / 2.12 * 1.75 : rowH) / 1.75), short = lines.length < 15;
+    var top = o.rowH ? y : y + (short ? (15 - lines.length) * rowH / 2 : 0);
     g.save(); g.direction = "rtl"; g.textAlign = "right"; g.textBaseline = "alphabetic"; g.lineJoin = "round";
     lines.forEach(function(L, i){
       var cy = top + rowH * i;
       if (L[0] === "h"){ psHeadRow(g, surahName(L[1]), x, cy, w, rowH, f, night); return; }
+      if (L[0] === "b" && psBasmala(g, x, cy, w, rowH, night)) return;
       var toks = [];
       if (L[0] === "b") toks.push({ t: BISMILLAH, basm: 1 });
       else L.forEach(function(sg){
@@ -10648,8 +10684,12 @@ const EVENING_ADHKAR = [
         var sum = 0; toks.forEach(function(t){ g.font = (t.end ? fs * 1.05 : fs).toFixed(2) + "px " + FONT; t.w = g.measureText(t.t).width + (t.end ? 2 : 0); sum += t.w; }); return sum;
       };
       var sum = measure(), n = toks.length, need = sum + fs * 0.25 * (n - 1);
-      if (need > w * 0.995){ fs = fs * w * 0.99 / need; sum = measure(); }
-      var center = short || L[0] === "b" || n < 2 || need < w * 0.8, gap = center ? fs * 0.28 : (w - sum) / (n - 1);   // (a short line is not stretched)
+      // the same rules as the page: a line too long shrinks; a line a little short grows (≤ 12%) to fill the line;
+      // only a really short one (the end of a surah) stays together in the middle
+      var loose = n > 1 && need < w * (short ? 0.8 : 0.6);
+      if (need > w * 0.995){ fs = fs * w * 0.99 / need; sum = measure(); need = sum + fs * 0.25 * (n - 1); }
+      else if (!short && !loose && L[0] !== "b" && need < w * 0.965){ fs = fs * Math.min(1.12, w * 0.975 / need); sum = measure(); need = sum + fs * 0.25 * (n - 1); }
+      var center = loose || L[0] === "b" || n < 2, gap = center ? fs * 0.28 : (w - sum) / (n - 1);
       var cx = x + w - (center ? (w - sum - gap * (n - 1)) / 2 : 0);
       g.font = fs.toFixed(2) + "px " + FONT;
       var m = g.measureText("ب"), asc = m.fontBoundingBoxAscent || fs * 0.9, desc = m.fontBoundingBoxDescent || fs * 0.4;
@@ -10670,8 +10710,8 @@ const EVENING_ADHKAR = [
     return boxes;
   }
   function psDrawQcf(g, p, x, y, w, h, o){
-    var tj = !!o.tj, night = !!o.night, ink = night ? "#F4ECD6" : "#140F06", lines = MUSHAF_LINES[p - 1], rowH = h / 15, boxes = [];
-    var top = y + (lines.length < 15 ? (15 - lines.length) * rowH / 2 : 0);
+    var tj = !!o.tj, night = !!o.night, ink = night ? "#F4ECD6" : "#140F06", lines = MUSHAF_LINES[p - 1], rowH = o.rowH || h / 15, boxes = [];
+    var top = o.rowH ? y : y + (lines.length < 15 ? (15 - lines.length) * rowH / 2 : 0);
     // natural widths at 100px
     var rows = lines.map(function(L){
       if (L[0] === "h" || L[0] === "b") return { kind: L[0], L: L };
@@ -10692,6 +10732,7 @@ const EVENING_ADHKAR = [
       var cy = top + rowH * i, base = cy + rowH * 0.7;
       if (r.kind === "h"){ psHeadRow(g, surahName(r.L[1]), x, cy, w, rowH, S * 0.62, night); return; }
       if (r.kind === "b"){
+        if (psBasmala(g, x, cy, w, rowH, night)) return;
         g.fillStyle = ink; g.textAlign = "center"; g.font = Math.round(rowH * 0.5) + 'px "KFGQPC Hafs", "Amiri", serif';
         g.fillText(BISMILLAH, x + w / 2, base);
         return;
@@ -12323,6 +12364,11 @@ const EVENING_ADHKAR = [
     var show = function(){ document.body.appendChild(el); requestAnimationFrame(function(){ el.classList.add("in"); }); };
     var sp = document.getElementById("splashScreen");
     if (sp && sp.isConnected) setTimeout(show, 2600); else setTimeout(show, 400);
+  })();
+  // the «كمّل من علامتك» card right under the greeting (it used to come after the dua and prayer cards)
+  (function(){
+    var bm = document.getElementById("bookmarkHomeCard"), hello = document.getElementById("helloCard");
+    if (bm && hello) hello.insertAdjacentElement("afterend", bm);
   })();
 
   // ---------------- the phone's back button (native app) ----------------
