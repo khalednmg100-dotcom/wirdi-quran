@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Zmidu19D2eh6jt1tr3koQ9mWhFXwWn2+979c6bIQ+no='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-VNBL8/GU6jugnS2WLtBp2y8kOl5ksxdHIeV3k6+qt8o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1355,7 +1355,29 @@
   .mq-seek{opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .2s, transform .2s;}
   .mq-seek.show{opacity:1; pointer-events:auto; transform:none;}
 
+  /* ---- التسميع: the page's words hidden until recited ---- */
+  .ts-on .ayah-text:not(.ts-ok):not(.ts-bad):not(.ts-peek){color:transparent !important; border-bottom:1px dotted rgba(20,15,6,.18);}
+  .ts-on .ml-rw:not(.ts-ok):not(.ts-bad):not(.ts-peek)::after{color:transparent !important;}
+  .ts-on .ayah-text.ts-ok{background:rgba(14,122,105,.07); border-radius:4px;}
+  .ts-on .ayah-text.ts-bad, .ts-on .ml-rw.ts-bad::after{color:#C0392B !important;}
+  .ts-on .ayah-text.ts-peek{color:#9A7424 !important;} .ts-on .ml-rw.ts-peek::after{color:#9A7424 !important;}
+  .ts-open{border:0; border-radius:99px; padding:6px 12px; background:#0E7A69; color:#fff; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer;}
+  .ts-panel{position:fixed; left:12px; right:12px; bottom:calc(var(--sab, 12px) + 58px); z-index:70; padding:12px; border-radius:18px;
+    background:rgba(255,255,255,.97); box-shadow:0 4px 18px rgba(0,0,0,.18); direction:rtl;}
+  .ts-panel .ts-status{font-weight:700; font-size:.95rem; margin-bottom:8px; color:#0A5A4D; text-align:center; line-height:1.7;}
+  .ts-panel .ts-acts{display:flex; flex-wrap:wrap; gap:6px; justify-content:center;}
+  .ts-panel .ts-acts .btn{padding:7px 12px; font-size:.85rem;}
+  .ts-panel.live .ts-status::before{content:"● "; color:#C0392B; animation:tsPulse 1.2s infinite;}
+  @keyframes tsPulse{50%{opacity:.25;}}
+  body.ts-mode .mq-seek{display:none;}
+
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7764,7 +7786,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "e92d6a84b002", verChecked = 0;
+  var WIRDI_BUILD = "60445d2b33c7", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -12118,6 +12140,195 @@ const EVENING_ADHKAR = [
     box.addEventListener("change", later);
     var sv = showView; showView = function(n){ hide(); return sv.apply(this, arguments); };
   })();
+
+  // ---------------- التسميع: recite the page from memory, by voice ----------------
+  // «🎙 تسميع» in the mushaf hides the words of the page (the ayah numbers stay, like an empty page). The microphone
+  // listens; each word recited right appears in its place, in order. A word that does not fit shows the word that was
+  // expected in red for a moment (a hint). When the page is done: «ما شاء الله» and the next page.
+  // Speech: the phone app's own recogniser when it has one (WirdiNative.speechStart, a coming app version), otherwise
+  // the browser's (Chrome on a phone, Edge / Chrome on a computer). The Arabic is compared without its marks and with a
+  // little tolerance, because the Quran's spelling (ٱلصَّلَوٰة) is not the everyday one (الصلاة).
+  var TS_MARKS = /[ؐ-ًؚ-ٟۖ-ۭـ]/g;
+  function tsNorm(w){
+    return String(w || "").replace(/ٰ/g, "ا").replace(TS_MARKS, "").replace(/[ٱأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, "").replace(/[^ء-ي]/g, "");
+  }
+  function tsLev(a, b){
+    if (a === b) return 0;
+    var m = a.length, n = b.length, prev = [], cur = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++){
+      cur = [i];
+      for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  function tsSame(heard, want){   // one recited word against the expected one
+    if (!heard || !want) return false;
+    if (heard === want) return true;
+    var a = heard.replace(/^(وال|فال|بال|كال|ال|و|ف)/, ""), b = want.replace(/^(وال|فال|بال|كال|ال|و|ف)/, "");
+    if (a && a === b) return true;
+    var L = Math.max(heard.length, want.length);
+    if (L <= 2) return false;
+    return 1 - tsLev(heard, want) / L >= (L <= 4 ? 0.7 : 0.62);
+  }
+  var ts = { on: false, ayahs: [], flat: [], ptr: 0, rec: null, heardN: 0, misses: 0, el: null, panel: null, page: 0, listening: false };
+  // the page's ayahs, their words (from the Quran text) and their places on the page (the word spans)
+  function tsBuild(){
+    var content = document.getElementById("mushafPageContent"); if (!content) return false;
+    var p = mushafPageNum, lines = MUSHAF_LINES[p - 1], byKey = {}, order = [];
+    lines.forEach(function(L){
+      if (L[0] === "h" || L[0] === "b") return;
+      L.forEach(function(g){
+        var k = g[0] + ":" + g[1];
+        if (!byKey[k]){ byKey[k] = { s: g[0], a: g[1], words: [], spans: [] }; order.push(byKey[k]); }
+        QURAN_AYAHS[g[0] - 1][g[1] - 1].slice(g[2], g[3]).split(" ").filter(Boolean).forEach(function(w){ if (tsNorm(w)) byKey[k].words.push({ t: w, n: tsNorm(w) }); });   // (signs with no letters, like ۞, are not recited)
+      });
+    });
+    [].forEach.call(content.querySelectorAll(".ayah-text"), function(sp){
+      var k = sp.getAttribute("data-surah") + ":" + sp.getAttribute("data-ayah"); if (byKey[k]) byKey[k].spans.push(sp);
+    });
+    ts.ayahs = order.filter(function(x){ return x.words.length; });
+    ts.flat = [];
+    ts.ayahs.forEach(function(ay, ai){ ay.done = 0; ay.words.forEach(function(w, wi){ ts.flat.push({ ai: ai, wi: wi, n: w.n, t: w.t }); }); });
+    ts.ptr = 0; ts.misses = 0; ts.page = p; ts.el = content;
+    content.classList.add("ts-on");
+    [].forEach.call(content.querySelectorAll(".ts-ok, .ts-bad"), function(sp){ sp.classList.remove("ts-ok", "ts-bad"); });
+    return true;
+  }
+  // the words of an ayah recited so far appear (the spans in proportion: a few pause marks are glyphs of their own)
+  function tsShowAyah(ai){
+    var ay = ts.ayahs[ai], n = ay.spans.length, k = ay.done >= ay.words.length ? n : Math.round(ay.done * n / ay.words.length);
+    ay.spans.forEach(function(sp, i){ if (i < k){ sp.classList.add("ts-ok"); sp.classList.remove("ts-bad"); } });
+  }
+  function tsHint(){
+    var f = ts.flat[ts.ptr]; if (!f) return;
+    var ay = ts.ayahs[f.ai], n = ay.spans.length, i = Math.min(n - 1, Math.round(f.wi * n / ay.words.length)), sp = ay.spans[i];
+    if (!sp) return;
+    sp.classList.add("ts-bad"); setTimeout(function(){ sp.classList.remove("ts-bad"); }, 1600);
+    tsStatus("الكلمة الجاية: «" + f.t + "»");
+  }
+  // one recited word
+  function tsHeard(word){
+    var h = tsNorm(word); if (!h || ts.ptr >= ts.flat.length) return;
+    for (var j = ts.ptr; j < Math.min(ts.flat.length, ts.ptr + 3); j++){
+      var two = j + 1 < ts.flat.length ? ts.flat[j].n + ts.flat[j + 1].n : null;
+      if (tsSame(h, ts.flat[j].n) || (two && tsSame(h, two))){
+        var last = two && !tsSame(h, ts.flat[j].n) && tsSame(h, two) ? j + 1 : j;
+        for (var k = ts.ptr; k <= last; k++){ var f = ts.flat[k]; ts.ayahs[f.ai].done = Math.max(ts.ayahs[f.ai].done, f.wi + 1); tsShowAyah(f.ai); }
+        ts.ptr = last + 1; ts.misses = 0;
+        tsProgress();
+        return;
+      }
+    }
+    if (++ts.misses >= 2){ ts.misses = 0; tsHint(); }
+  }
+  function tsProgress(){
+    var total = ts.flat.length, done = ts.ptr;
+    if (done >= total){
+      tsStatus("ما شاء الله 🤍 سمّعت الصفحة كاملة");
+      tsStop();
+      showToast("✓ ما شاء الله — الصفحة " + toArabicIndic(ts.page) + " صحيحة");
+      if (ts.panel) ts.panel.querySelector("[data-ts=next]").hidden = ts.page >= 604;
+      return;
+    }
+    var f = ts.flat[ts.ptr];
+    tsStatus("🎙 " + toArabicIndic(done) + " من " + toArabicIndic(total) + " كلمة • الآية " + toArabicIndic(ts.ayahs[f.ai].a));
+  }
+  function tsStatus(t){ if (ts.panel) ts.panel.querySelector(".ts-status").textContent = t; }
+  // ---- the microphone ----
+  function tsEngine(){
+    var WN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WirdiNative;
+    if (WN && WN.speechStart) return "native";
+    if (window.SpeechRecognition || window.webkitSpeechRecognition) return "web";
+    return null;
+  }
+  function tsListen(){
+    var eng = tsEngine();
+    if (!eng){
+      tsStatus("التسميع بالصوت محتاج النسخة الجاية من التطبيق — أو جرّبه من متصفح Chrome على الموبايل");
+      return;
+    }
+    ts.listening = true; ts.heardN = 0; tsUi();
+    if (eng === "native"){
+      var WN = Capacitor.Plugins.WirdiNative;
+      if (!ts.nativeSub) ts.nativeSub = WN.addListener("speech", function(r){ if (!r) return; if (r.session !== ts.sess){ ts.sess = r.session; ts.heardN = 0; } tsTranscript(r.text || ""); });
+      WN.speechStart({ lang: "ar-SA" }).catch(function(){ ts.listening = false; tsUi(); tsStatus("اسمح للتطبيق باستخدام المايك وجرّب تاني"); });
+      return;
+    }
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition, rec = ts.rec = new R();
+    rec.lang = "ar-SA"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onresult = function(e){
+      var txt = ""; for (var i = 0; i < e.results.length; i++) txt += " " + e.results[i][0].transcript;
+      tsTranscript(txt);
+    };
+    rec.onerror = function(e){ if (e.error === "not-allowed" || e.error === "service-not-allowed"){ ts.listening = false; tsUi(); tsStatus("اسمح للمتصفح باستخدام المايك وجرّب تاني"); } };
+    rec.onend = function(){ if (ts.listening && ts.on){ ts.heardN = 0; try { rec.start(); } catch(err){} } };   // it stops after a silence: listen again
+    try { rec.start(); tsProgress(); } catch(err){ ts.listening = false; tsUi(); }
+  }
+  // the words heard in this listening, all of them each time: only the new ones are taken
+  function tsTranscript(txt){
+    var words = String(txt).split(/\s+/).filter(Boolean);
+    for (var i = ts.heardN; i < words.length; i++) tsHeard(words[i]);
+    ts.heardN = words.length;
+  }
+  function tsStop(){
+    ts.listening = false;
+    if (ts.rec){ try { ts.rec.onend = null; ts.rec.stop(); } catch(e){} ts.rec = null; }
+    var WN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WirdiNative;
+    if (WN && WN.speechStop) WN.speechStop().catch(function(){});
+    tsUi();
+  }
+  // ---- on / off, the panel ----
+  function tsUi(){
+    if (!ts.panel) return;
+    ts.panel.querySelector("[data-ts=mic]").textContent = ts.listening ? "⏸ إيقاف المايك" : "🎙 ابدأ التسميع";
+    ts.panel.classList.toggle("live", ts.listening);
+  }
+  function tsOpen(){
+    if (currentView !== "mushaf") return;
+    if (!ts.panel){
+      var p = ts.panel = document.createElement("div"); p.className = "ts-panel";
+      p.innerHTML = '<div class="ts-status">اقرأ الصفحة من أولها، والكلمات هتظهر وأنت بتسمّع</div>' +
+        '<div class="ts-acts"><button type="button" class="btn primary" data-ts="mic">🎙 ابدأ التسميع</button>' +
+        '<button type="button" class="btn ghost" data-ts="peek">👁 الآية</button><button type="button" class="btn ghost" data-ts="again">↺ من الأول</button>' +
+        '<button type="button" class="btn ghost" data-ts="next" hidden>الصفحة الجاية ‹</button><button type="button" class="btn ghost" data-ts="close">✕</button></div>';
+      document.getElementById("view-mushaf").appendChild(p);
+      ["pointerdown", "pointerup", "click"].forEach(function(ev){ p.addEventListener(ev, function(e){ e.stopPropagation(); }); });
+      p.addEventListener("click", function(e){
+        var b = e.target.closest("[data-ts]"); if (!b) return;
+        var a = b.getAttribute("data-ts");
+        if (a === "mic"){ if (ts.listening) tsStop(); else tsListen(); }
+        else if (a === "peek"){ var f = ts.flat[ts.ptr]; if (f){ var ay = ts.ayahs[f.ai]; ay.spans.forEach(function(sp){ sp.classList.add("ts-peek"); }); setTimeout(function(){ ay.spans.forEach(function(sp){ sp.classList.remove("ts-peek"); }); }, 2500); } }
+        else if (a === "again"){ tsBuild(); tsProgress(); }
+        else if (a === "next"){ b.hidden = true; mushafGoTo(mushafPageNum + 1, 1); }
+        else if (a === "close") tsClose();
+      });
+    }
+    ts.on = true; ts.panel.hidden = false; document.body.classList.add("ts-mode");
+    tsBuild(); tsStatus("اقرأ الصفحة من أولها، والكلمات هتظهر وأنت بتسمّع"); tsUi();
+  }
+  function tsClose(){
+    tsStop(); ts.on = false;
+    if (ts.panel) ts.panel.hidden = true;
+    document.body.classList.remove("ts-mode");
+    var c = document.getElementById("mushafPageContent"); if (c) c.classList.remove("ts-on");
+  }
+  // a new page while reciting: its words hidden too, from its first word
+  (function(){
+    var rmp = renderMushafPage;
+    renderMushafPage = function(){ var r = rmp.apply(this, arguments); if (ts.on){ try { tsBuild(); tsProgress(); } catch(e){} } return r; };
+    var sv = showView; showView = function(n){ if (ts.on && String(n).toLowerCase() !== "mushaf") tsClose(); return sv.apply(this, arguments); };
+  })();
+  // the button: in the bar under the page
+  (function(){
+    var foot = document.getElementById("mqFoot"); if (!foot) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "ts-open"; b.textContent = "🎙 تسميع";
+    b.addEventListener("click", function(e){ e.stopPropagation(); if (ts.on) tsClose(); else tsOpen(); });
+    foot.appendChild(b);
+  })();
+  window.__tsTest = { heard: function(t){ tsTranscript(t); }, state: function(){ return { ptr: ts.ptr, total: ts.flat.length, shown: document.querySelectorAll("#mushafPageContent .ts-ok").length }; }, open: tsOpen, close: tsClose };
 
   // ---------------- Native Android app (Capacitor) ----------------
   // When the site runs inside the native وِرْدِي app (window.Capacitor present), notifications are
