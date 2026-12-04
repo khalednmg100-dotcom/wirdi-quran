@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3clvsmHAbKANJmuwNUyqro3P45S4x4KbrqjDjo0uM14='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-x9LteTXu8i08H7DG36EbHAK+gqYU4zKrUvQH/ShuKPU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1335,7 +1335,27 @@
   .rahma-card .rh-count{font-size:.78rem; color:var(--ink-soft);}
   .rahma-card .rh-amen{border:0; border-radius:99px; padding:5px 14px; background:var(--teal); color:#fff; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer;}
 
+  /* the King Fahd page fonts: the words close together, as printed */
+  .mushaf-page.m15 .ml-qcf .ml{gap:0.12em;}
+
+  /* ---- the mushaf page: no frame, the text as big as the screen allows (like the printed page on a phone) ---- */
+  .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow) .ml-wrap{box-shadow:none !important;}
+  .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow){padding-left:10px !important; padding-right:10px !important;}
+  /* ---- the page slider: drag to go anywhere in the mushaf ---- */
+  .mq-seek{position:fixed; left:14px; right:14px; bottom:calc(var(--sab, 12px) + 58px); z-index:60; padding:6px 10px; border-radius:99px;
+    background:rgba(253,248,236,.92); box-shadow:0 2px 10px rgba(0,0,0,.12); direction:rtl;}
+  body.mq-immersive .mq-seek, #view-mushaf[hidden] .mq-seek{display:none;}
+  .mq-seek input[type=range]{width:100%; margin:0; accent-color:#0E7A69; height:24px; transform:scaleX(-1);}   /* page 1 at the right, like a book */
+  .mq-seek-tip{position:absolute; bottom:42px; transform:translateX(50%); white-space:nowrap; background:#fff; color:#1B2925; font-weight:700; font-size:.85rem;
+    padding:7px 14px; border-radius:14px; box-shadow:0 3px 12px rgba(0,0,0,.18);}
+
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -1661,7 +1681,7 @@
         <button class="mushaf-tool-item" id="toolZoomInBtn"><span>+</span>تكبير</button>
         <button class="mushaf-tool-item" id="toolZoomOutBtn"><span>−</span>تصغير</button>
       </div>
-      <div class="ml-style-row"><button data-mlstyle="red">✒️ الخط الأساسي</button><button data-mlstyle="plain">⚫ الخط العادي</button></div>
+      <div class="ml-style-row"><button data-mlstyle="plain">📖 مصحف المدينة</button><button data-mlstyle="red">✒️ تقيل بتشكيل أحمر</button></div>
       <div class="goto-page-row"><label style="font-weight:700; flex:none;">🎧 القارئ</label><select id="mushafReciterSelect" style="flex:1; min-width:0;"></select></div>
       <div class="goto-page-row">
         <input type="number" min="1" max="604" id="gotoPageInput" placeholder="١ - ٦٠٤">
@@ -1957,8 +1977,8 @@
         </select>
       </div>
       <div class="settings-row">
-        <div><label>📖 شكل المصحف</label><span class="hint">الأساسي: تقيل بتشكيل أحمر • العادي: خط المصحف بالأسود</span></div>
-        <select id="mushafStyleSelect"><option value="red">الخط الأساسي</option><option value="plain">الخط العادي</option></select>
+        <div><label>📖 شكل المصحف</label><span class="hint">مصحف المدينة: خط مجمع الملك فهد زي المطبوع • أو الخط التقيل بتشكيل أحمر</span></div>
+        <select id="mushafStyleSelect"><option value="plain">مصحف المدينة</option><option value="red">الخط التقيل بتشكيل أحمر</option></select>
       </div>
       <div class="settings-row">
         <div><label>📱 ملء الشاشة</label><span class="hint">إخفاء الساعة وشريط الإشعارات أثناء استخدام التطبيق</span></div>
@@ -7728,7 +7748,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "c3bcbba36ea7", verChecked = 0;
+  var WIRDI_BUILD = "c2219ce504ec", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -10622,7 +10642,7 @@ const EVENING_ADHKAR = [
     var n = MUSHAF_LINES[p - 1].length, rowH = h / 15, f = Math.min(w * 0.985 / 18, rowH / 1.75);
     var rowH2 = Math.min(rowH, f * 2.12), bw = Math.min(w, Math.floor(f * 18 / 0.985)), bh = rowH2 * n;
     var bx = x + (w - bw) / 2, by = y + (h - bh) / 2;
-    if (!o.noFrame && !o.night){
+    if (o.frame && !o.night){   // (the page has no frame any more: the picture neither)
       var u = f / 19.5;
       g.save(); g.lineWidth = 2 * u; g.strokeStyle = "#C9A24E"; g.strokeRect(bx - 10 * u, by - 10 * u, bw + 20 * u, bh + 20 * u);
       g.lineWidth = 1 * u; g.strokeStyle = "#0E6E5F"; g.strokeRect(bx - 13.5 * u, by - 13.5 * u, bw + 27 * u, bh + 27 * u); g.restore();
@@ -11328,13 +11348,16 @@ const EVENING_ADHKAR = [
   }
   // toks: [[text, family, isAyahEnd]] → the line's own font size in px, or 0 when the page's size fits
   var mlRowLoose = false;
-  function mlRowSize(toks, W, f, qcf, short){
+  function mlNeed(toks, f, qcf, short){
     var sum = 0, px = 0;
     for (var i = 0; i < toks.length; i++){
       var end = toks[i][2] && !qcf;
       sum += mlW(toks[i][0], toks[i][1]) * (end ? 1.05 : 1); if (end) px += 2;
     }
-    var need = sum * f / 100 + px + (short ? 0.28 : 0.25) * f * Math.max(0, toks.length - 1);   // (a page of fewer lines: wider spaces)
+    return sum * f / 100 + px + (qcf ? 0.12 : short ? 0.28 : 0.25) * f * Math.max(0, toks.length - 1);
+  }
+  function mlRowSize(toks, W, f, qcf, short){
+    var need = mlNeed(toks, f, qcf, short);
     mlRowLoose = toks.length > 1 && need < W * (short ? 0.8 : 0.6);   // a really short line (end of a surah): its words stay together in the middle
     if (need > W * 0.995) return Math.floor(f * W * 0.985 / need * 100) / 100;
     // a line a little shorter than the page: its letters grow a little so it fills the line like the printed page
@@ -11464,12 +11487,26 @@ const EVENING_ADHKAR = [
     // long lines — and shaping a page of this font is the slow part on a phone.)
     var qcf = !!content.querySelector(".ml-qcf"), em = qcf ? ML_EM[qcfTajweed() ? "tajweed" : "plain"] : ML_EM.red;
     var rowH = (H - 34) / 15, f = Math.max(8, Math.floor(Math.min(W * 0.985 / em, rowH / (qcf ? 1.6 : 1.75)) * 10) / 10);
+    // the King Fahd page fonts: the size comes from THIS page's widest line, so the text is as big as the page allows
+    // and every line fills it with the words close together, as printed (an average size left wide gaps between words)
+    var wFit = 0;
+    if (qcf && rows.length >= 15){
+      var mx = 0, f0 = f;
+      text.forEach(function(r){
+        var toks = [].map.call(r.children, function(sp){ return [sp.textContent, sp.style.fontFamily || ML_RED_FAM, sp.classList.contains("ml-end")]; });
+        if (toks.length > 1){ var nd = mlNeed(toks, f0, true, false); if (nd > mx) mx = nd; }
+      });
+      if (mx > 0){
+        f = Math.max(8, Math.floor(Math.min(f0 * W * 0.985 / mx, rowH / 1.6) * 10) / 10);
+        wFit = Math.floor(mx * f / f0 / 0.985);
+      }
+    }
     // أ+ / أ−: the SAME page — its 15 lines, each one edge to edge — only bigger, like looking closer at a printed
     // page; it scrolls down and sideways. (It used to melt into a paragraph with uneven gaps between the words.)
-    rowH = Math.min(rowH, f * (qcf ? 2.0 : 2.12));   // the printed page: lines about twice the text apart (a tall phone used to spread them out)
+    rowH = Math.min(rowH, f * (qcf ? 2.7 : 2.12));   // (the King Fahd look: the lines spread over the page like the printed one)   // the printed page: lines about twice the text apart (a tall phone used to spread them out)
     // a wide screen (tablet, phone on its side, computer): the text size comes from the height, so the lines would be
     // much shorter than the screen and their words pushed far apart — the page keeps the printed page's width instead
-    var wNat = Math.floor(f * em / 0.985);
+    var wNat = wFit || Math.floor(f * em / 0.985);
     if (wNat < W - 2) W = wNat;
     var z = Math.min(ML_ZOOM_MAX, mushafZoom || 1), zoomed = z > 1.01, flow = false;
     if (zoomed){ W = Math.floor(W * z); f = Math.round(f * z * 10) / 10; rowH = rowH * z; }
@@ -11507,7 +11544,7 @@ const EVENING_ADHKAR = [
     over.forEach(function(o){ o[0].style.fontSize = ((parseFloat(o[0].style.fontSize) || f) * o[0].clientWidth * 0.985 / o[1]).toFixed(2) + "px"; });
   }
   // the look of the mushaf: settings select + the three buttons in the mushaf tools sheet
-  var ML_STYLE_NAMES = { red: "الخط الأساسي", tajweed: "الخط الأساسي", plain: "الخط العادي" };
+  var ML_STYLE_NAMES = { red: "الخط التقيل بتشكيل أحمر", tajweed: "الخط التقيل بتشكيل أحمر", plain: "مصحف المدينة" };
   function mlSetStyle(m){
     appSettings.mushafStyle = m; saveSettings(); mlStyleUi();
     if (currentView !== "mushaf"){ showToast("📖 " + ML_STYLE_NAMES[m]); return; }
@@ -11882,6 +11919,105 @@ const EVENING_ADHKAR = [
     if (vp) [].slice.call(vp.querySelectorAll(".ml-ready")).forEach(function(c){ c.remove(); });   // drawn ahead with the old basmala
     if (currentView === "mushaf" && typeof renderMushafPage === "function") renderMushafPage();
   });
+
+  // ---------------- the mushaf: a page slider, and the pages kept on the phone ----------------
+  // 1) A slider above the bottom buttons: drag it to go anywhere in the mushaf at once; while dragging a bubble
+  //    shows the surah, page and juz under the finger; letting go opens that page.
+  // 2) The King Fahd page fonts (one font per page, ~130 KB, from verses.quran.com — kept by the service worker
+  //    in its "qcf" cache): the pages around the one being read are fetched ahead, so a quick turn waits for nothing,
+  //    and the whole mushaf can be saved on the phone once (automatically on Wi-Fi, or from the settings).
+  var MP_FONT = "https://verses.quran.com/fonts/quran/hafs/v2/woff2/p";
+  var mp = { q: [], busy: 0, seen: {}, all: null };
+  function mpUrl(p){ return MP_FONT + p + ".woff2"; }
+  function mpKept(p){
+    if (mp.seen[p]) return Promise.resolve(true);
+    if (!window.caches) return Promise.resolve(false);
+    return caches.match(mpUrl(p)).then(function(r){ if (r) mp.seen[p] = true; return !!r; }, function(){ return false; });
+  }
+  function mpGet(p){   // fetched through the service worker, which keeps it
+    return mpKept(p).then(function(have){
+      if (have) return true;
+      return fetch(mpUrl(p), { mode: "cors" }).then(function(r){ if (r.ok){ mp.seen[p] = true; return true; } return false; }, function(){ return false; });
+    });
+  }
+  function mpPump(){
+    while (mp.busy < 2 && mp.q.length){
+      var p = mp.q.shift(); mp.busy++;
+      mpGet(p).then(function(){ mp.busy--; setTimeout(mpPump, 60); });
+    }
+  }
+  function mpAhead(p){   // the next pages in the reading direction first, then a few behind
+    if (typeof mushafStyle !== "function" || mushafStyle() === "red") return;
+    var want = []; for (var k = 1; k <= 8; k++) want.push(p + k); for (k = 1; k <= 3; k++) want.push(p - k);
+    mp.q = want.filter(function(n){ return n >= 1 && n <= 604 && !mp.seen[n]; }).concat(mp.q.filter(function(n){ return want.indexOf(n) < 0; }));
+    mpPump();
+  }
+  // the whole mushaf, once (progress kept by the cache itself, so it carries on after the app is closed)
+  function mpSaveAll(onStep){
+    if (mp.all) return mp.all;
+    var done = 0, p = 1, fails = 0;
+    mp.all = new Promise(function(res){
+      var next = function(){
+        if (p > 604){ saveJSON("wirdi4-mushaf-saved", fails ? false : true); mp.all = null; res(fails === 0); return; }
+        var n = p++;
+        mpGet(n).then(function(ok){ if (ok) done++; else fails++; if (onStep) onStep(done, fails); setTimeout(next, 25); });
+      };
+      next(); next(); next();   // three at a time
+    });
+    return mp.all;
+  }
+  function mpOnWifi(){ var c = navigator.connection; return !!(c && (c.type === "wifi" || c.type === "ethernet")); }
+  // after a page is drawn: the slider follows it, and the pages around it are fetched
+  (function(){
+    var rmp = renderMushafPage;
+    renderMushafPage = function(){ var r = rmp.apply(this, arguments); try { mpSeekSync(); mpAhead(mushafPageNum); } catch(e){} return r; };
+  })();
+  // ---- the slider ----
+  var mpSeek = null;
+  function mpSeekSync(){ if (mpSeek && !mpSeek.dragging) mpSeek.rng.value = mushafPageNum; }
+  (function(){
+    var view = document.getElementById("view-mushaf"); if (!view) return;
+    var box = document.createElement("div"); box.className = "mq-seek";
+    box.innerHTML = '<div class="mq-seek-tip" hidden></div><input type="range" min="1" max="604" step="1" aria-label="اسحب للتنقل بين صفحات المصحف">';
+    view.appendChild(box);
+    var rng = box.querySelector("input"), tip = box.querySelector(".mq-seek-tip");
+    mpSeek = { rng: rng, dragging: false };
+    var label = function(p){ var pg = MUSHAF_PAGES[p - 1]; return "سورة " + surahName(pg.r[0][0]) + " • صفحة " + toArabicIndic(p) + " • الجزء " + toArabicIndic(pg.j); };
+    rng.addEventListener("input", function(){
+      mpSeek.dragging = true;
+      var p = +rng.value; tip.hidden = false; tip.textContent = label(p);
+      tip.style.right = "calc(" + ((p - 1) / 603 * 100) + "% - " + ((p - 1) / 603 * 24) + "px)";
+    });
+    rng.addEventListener("change", function(){
+      mpSeek.dragging = false; tip.hidden = true;
+      var p = +rng.value; if (p !== mushafPageNum) mushafGoTo(p, p > mushafPageNum ? 1 : -1);
+    });
+    // the slider is not the page: no page turn, no hiding the bars
+    ["pointerdown", "pointerup", "pointermove", "click", "touchstart", "touchmove"].forEach(function(ev){ box.addEventListener(ev, function(e){ e.stopPropagation(); }); });
+    mpSeekSync();
+  })();
+  // ---- the settings: save the whole mushaf on the phone ----
+  (function(){
+    var sel = document.getElementById("mushafStyleSelect"), sec = sel && sel.closest(".settings-section"); if (!sec) return;
+    var row = document.createElement("div"); row.className = "settings-row";
+    row.innerHTML = '<div><label>📥 حفظ المصحف على الموبايل</label><span class="hint" id="mpSaveHint">الصفحات تفتح على طول ومن غير إنترنت (حوالي ٧٠ ميجا مرة واحدة)</span></div>' +
+      '<button class="btn ghost" id="mpSaveBtn" type="button">حفظ</button>';
+    sec.appendChild(row);
+    var hint = row.querySelector("#mpSaveHint"), btn = row.querySelector("#mpSaveBtn");
+    if (loadJSON("wirdi4-mushaf-saved", false)){ hint.textContent = "المصحف محفوظ على الموبايل ✓"; btn.hidden = true; }
+    btn.addEventListener("click", function(){
+      btn.disabled = true; hint.textContent = "جاري الحفظ…";
+      mpSaveAll(function(d){ hint.textContent = "جاري الحفظ… " + toArabicIndic(d) + " من ٦٠٤ صفحة"; }).then(function(ok){
+        btn.disabled = false;
+        if (ok){ hint.textContent = "المصحف محفوظ على الموبايل ✓"; btn.hidden = true; showToast("📥 المصحف اتحفظ كامل على الموبايل"); }
+        else hint.textContent = "اتحفظ جزء — دوس «حفظ» تاني لما النت يكون أحسن";
+      });
+    });
+    // on Wi-Fi it is saved by itself, quietly, a little after the app opens
+    if (!loadJSON("wirdi4-mushaf-saved", false) && mpOnWifi()) setTimeout(function(){
+      mpSaveAll(function(d){ if (!btn.disabled) hint.textContent = "جاري الحفظ… " + toArabicIndic(d) + " من ٦٠٤ صفحة"; }).then(function(ok){ if (ok){ hint.textContent = "المصحف محفوظ على الموبايل ✓"; btn.hidden = true; } });
+    }, 20000);
+  })();
 
   // ---------------- Native Android app (Capacitor) ----------------
   // When the site runs inside the native وِرْدِي app (window.Capacitor present), notifications are
@@ -12317,6 +12453,13 @@ const EVENING_ADHKAR = [
   // leaving the page stops the reading
   (function(){ var sv = showView; showView = function(n){ if (String(n).toLowerCase() !== "asma") asmaStop(); return sv.apply(this, arguments); }; })();
 
+  // the King Fahd page fonts («مصحف المدينة», like the printed page) become everyone's look once
+  (function(){
+    if (loadJSON("wirdi4-look-madina-v1", false)) return;
+    saveJSON("wirdi4-look-madina-v1", true);
+    appSettings.mushafStyle = "plain"; saveSettings();
+    var sel = document.getElementById("mushafStyleSelect"); if (sel) sel.value = "plain";
+  })();
   // the clean light look becomes everyone's look once (the dark aurora one can still be chosen in the settings)
   (function(){
     if (loadJSON("wirdi4-theme-light-v1", false)) return;
