@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RqENiLN16EoDtB9GTA+ExKQfsVFwaMLikSjFoz6YQLw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Zmidu19D2eh6jt1tr3koQ9mWhFXwWn2+979c6bIQ+no='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1356,6 +1356,8 @@
   .mq-seek.show{opacity:1; pointer-events:auto; transform:none;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7762,7 +7764,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "a1fe9add03df", verChecked = 0;
+  var WIRDI_BUILD = "e92d6a84b002", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -10722,7 +10724,7 @@ const EVENING_ADHKAR = [
       // only a really short one (the end of a surah) stays together in the middle
       var loose = n > 1 && need < w * (short ? 0.8 : 0.6);
       if (need > w * 0.995){ fs = fs * w * 0.99 / need; sum = measure(); need = sum + fs * 0.25 * (n - 1); }
-      else if (!short && !loose && L[0] !== "b" && need < w * 0.965){ fs = fs * Math.min(1.12, w * 0.975 / need); sum = measure(); need = sum + fs * 0.25 * (n - 1); }
+      else if (!short && !loose && L[0] !== "b" && need < w * 0.965){ fs = fs * Math.min(1.04, w * 0.975 / need); sum = measure(); need = sum + fs * 0.25 * (n - 1); }
       var center = loose || L[0] === "b" || n < 2, gap = center ? fs * 0.28 : (w - sum) / (n - 1);
       var cx = x + w - (center ? (w - sum - gap * (n - 1)) / 2 : 0);
       g.font = fs.toFixed(2) + "px " + FONT;
@@ -11376,7 +11378,9 @@ const EVENING_ADHKAR = [
     if (need > W * 0.995) return Math.floor(f * W * 0.985 / need * 100) / 100;
     // a line a little shorter than the page: its letters grow a little so it fills the line like the printed page
     // (it used to keep its size and the words were pushed apart, leaving wide gaps between them)
-    if (!short && !mlRowLoose && need < W * 0.965) return Math.floor(f * Math.min(1.12, W * 0.975 / need) * 100) / 100;
+    // (the King Fahd page fonts: never — every line of a page keeps one size, as printed; a line of different size
+    //  looked bigger and heavier than the next. The heavy look: at most 4%, too little to see.)
+    if (!qcf && !short && !mlRowLoose && need < W * 0.965) return Math.floor(f * Math.min(1.04, W * 0.975 / need) * 100) / 100;
     return 0;
   }
   // ---- the next pages wait, already drawn, behind the one in front ----
