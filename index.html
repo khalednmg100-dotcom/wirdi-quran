@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-x9LteTXu8i08H7DG36EbHAK+gqYU4zKrUvQH/ShuKPU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RqENiLN16EoDtB9GTA+ExKQfsVFwaMLikSjFoz6YQLw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1348,8 +1348,22 @@
   .mq-seek input[type=range]{width:100%; margin:0; accent-color:#0E7A69; height:24px; transform:scaleX(-1);}   /* page 1 at the right, like a book */
   .mq-seek-tip{position:absolute; bottom:42px; transform:translateX(50%); white-space:nowrap; background:#fff; color:#1B2925; font-weight:700; font-size:.85rem;
     padding:7px 14px; border-radius:14px; box-shadow:0 3px 12px rgba(0,0,0,.18);}
+  /* the page under the finger: the hidden page beside it shows while dragging */
+  .mushaf-page.ml-ready.ml-drag{visibility:visible; will-change:transform;}
+  #mushafViewport{overflow:hidden; touch-action:pan-y;}
+  /* the slider: hidden until the page is tapped */
+  .mq-seek{opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .2s, transform .2s;}
+  .mq-seek.show{opacity:1; pointer-events:auto; transform:none;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7748,7 +7762,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "c2219ce504ec", verChecked = 0;
+  var WIRDI_BUILD = "a1fe9add03df", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -11306,7 +11320,7 @@ const EVENING_ADHKAR = [
   // the new one, then faded it in: about half a second per page) — the new page is drawn at once and slides in.
   // On the coloured / black looks, if the page's fonts are not here yet, it waits for them a moment (at most
   // 0.7 s) instead of drawing a stand-in page that is redrawn right after.
-  var mlTurnAsk = 0;
+  var mlTurnAsk = 0, mlNoSlide = false;
   function mushafGoTo(newPage, dir){
     newPage = clamp(newPage, 1, 604);
     if (newPage === mushafPageNum) return;
@@ -11320,7 +11334,7 @@ const EVENING_ADHKAR = [
       el = document.getElementById("mushafPageContent");   // (may be the layer that was waiting)
       el.classList.remove("turn-next", "turn-prev");
       var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (el.animate && !still){
+      if (el.animate && !still && !mlNoSlide){
         try { el.animate([{ transform: "translateX(" + (dir > 0 ? 26 : -26) + "px)", opacity: 0.45 }, { transform: "none", opacity: 1 }], { duration: 170, easing: "ease-out" }); } catch(e){}
       }
     };
@@ -11919,6 +11933,74 @@ const EVENING_ADHKAR = [
     if (vp) [].slice.call(vp.querySelectorAll(".ml-ready")).forEach(function(c){ c.remove(); });   // drawn ahead with the old basmala
     if (currentView === "mushaf" && typeof renderMushafPage === "function") renderMushafPage();
   });
+  // ---- the page follows the finger ----
+  // While a finger drags sideways the page moves with it, and the next (or the previous) page — already drawn in a
+  // hidden layer (mlWarm) — comes in beside it. Let go past a quarter of the screen, or with a quick flick, and the
+  // page turns (the layer simply becomes the page); otherwise both slide back. (A page that is not drawn yet: the
+  // page still follows the finger, and the turn draws it the usual way.) The old «turn on release» swipe is skipped.
+  (function(){
+    var vp = document.getElementById("mushafViewport"); if (!vp) return;
+    var d = null;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function layer(n){
+      var real = document.getElementById("mushafPageContent");
+      var l = vp.querySelector('.ml-ready[data-ok][data-rp="' + n + '"]');
+      return l && real && l.getAttribute("data-key") === mlLayerKey(real) ? l : null;
+    }
+    function place(dx){
+      d.el.style.transform = "translate3d(" + dx + "px,0,0)";
+      if (d.lay) d.lay.style.transform = "translate3d(" + (dx + (dx > 0 ? -d.W : d.W)) + "px,0,0)";
+    }
+    function pickSide(dx){   // dragging to the right brings the next page (an Arabic book), to the left the previous one
+      var n = mushafPageNum + (dx > 0 ? 1 : -1);
+      if (d.n === n) return;
+      if (d.lay){ d.lay.classList.remove("ml-drag"); d.lay.style.transform = ""; }
+      d.n = n; d.lay = n >= 1 && n <= 604 ? layer(n) : null;
+      if (d.lay) d.lay.classList.add("ml-drag");
+    }
+    function end(commit){
+      var el = d.el, lay = d.lay, n = d.n, dx = d.dx, W = d.W, sign = dx > 0 ? 1 : -1;
+      d = null;
+      var finish = function(){
+        el.style.transition = ""; el.style.transform = "";
+        if (lay){ lay.style.transition = ""; lay.style.transform = ""; lay.classList.remove("ml-drag"); }
+        if (commit){ mlNoSlide = true; mushafGoTo(n, sign); mlNoSlide = false; }
+      };
+      if (still){ finish(); return; }
+      var ms = 170;
+      el.style.transition = "transform " + ms + "ms ease-out"; if (lay) lay.style.transition = el.style.transition;
+      el.style.transform = "translate3d(" + (commit ? sign * W : 0) + "px,0,0)";
+      if (lay) lay.style.transform = "translate3d(" + (commit ? 0 : -sign * W) + "px,0,0)";
+      setTimeout(finish, ms + 20);
+    }
+    vp.addEventListener("pointerdown", function(e){
+      var el = document.getElementById("mushafPageContent");
+      if (!el || !el.classList.contains("m15") || el.classList.contains("ml-zoomed") || el.classList.contains("ml-flow") || e.button > 0) return;
+      d = { x: e.clientX, y: e.clientY, t: Date.now(), el: el, W: vp.clientWidth, on: false, lay: null, n: 0, dx: 0 };
+      // the pages beside it no longer fit this screen (the phone was turned, the bars hidden…): drawn again at once
+      var p = mushafPageNum; if ((p < 604 && !layer(p + 1)) || (p > 1 && !layer(p - 1))) mlWarm(p);
+    }, true);
+    vp.addEventListener("pointermove", function(e){
+      if (!d) return;
+      var dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.on){
+        if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        d.on = true; d.el.style.transition = "none";
+      }
+      d.dx = dx; pickSide(dx); place(dx);
+    }, true);
+    var up = function(e){
+      if (!d) return;
+      if (!d.on){ d = null; return; }
+      e.stopImmediatePropagation(); e.stopPropagation();   // (the old swipe-on-release must not turn the page a second time)
+      swipedRecently = true; setTimeout(function(){ swipedRecently = false; }, 350);
+      var dt = Math.max(1, Date.now() - d.t), fast = Math.abs(d.dx) > 40 && Math.abs(d.dx) / dt > 0.45;
+      var ok = d.n >= 1 && d.n <= 604 && (Math.abs(d.dx) > d.W * 0.25 || fast);
+      end(ok);
+    };
+    vp.addEventListener("pointerup", up, true);
+    vp.addEventListener("pointercancel", function(){ if (d && d.on) end(false); else d = null; }, true);
+  })();
 
   // ---------------- the mushaf: a page slider, and the pages kept on the phone ----------------
   // 1) A slider above the bottom buttons: drag it to go anywhere in the mushaf at once; while dragging a bubble
@@ -12017,6 +12099,20 @@ const EVENING_ADHKAR = [
     if (!loadJSON("wirdi4-mushaf-saved", false) && mpOnWifi()) setTimeout(function(){
       mpSaveAll(function(d){ if (!btn.disabled) hint.textContent = "جاري الحفظ… " + toArabicIndic(d) + " من ٦٠٤ صفحة"; }).then(function(ok){ if (ok){ hint.textContent = "المصحف محفوظ على الموبايل ✓"; btn.hidden = true; } });
     }, 20000);
+  })();
+  // the slider shows only after a tap on the page, and hides again by itself (or with another tap)
+  (function(){
+    var vp = document.getElementById("mushafViewport"), box = document.querySelector(".mq-seek"); if (!vp || !box) return;
+    var t = 0;
+    var hide = function(){ clearTimeout(t); box.classList.remove("show"); };
+    var later = function(){ clearTimeout(t); t = setTimeout(function(){ if (!(mpSeek && mpSeek.dragging)) hide(); else later(); }, 4000); };
+    vp.addEventListener("click", function(){
+      if (typeof swipedRecently !== "undefined" && swipedRecently) return;
+      if (box.classList.contains("show")) hide(); else { box.classList.add("show"); later(); }
+    }, true);
+    box.addEventListener("input", later);
+    box.addEventListener("change", later);
+    var sv = showView; showView = function(n){ hide(); return sv.apply(this, arguments); };
   })();
 
   // ---------------- Native Android app (Capacitor) ----------------
