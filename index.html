@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1zaurfZJcFUaiZLfaXDmb7eV0qU51Q+L6VSJV4KfkYI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bYwH92HhuiRiD8AN3OysK/PW/eBWEgWwQl5IAfIrtgE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1387,6 +1387,8 @@
   .mq-foot .mqf-scroll{width:32px; padding:0; font-size:1.15rem; display:inline-flex; align-items:center; justify-content:center; border-radius:8px;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7815,7 +7817,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "79754e0760be", verChecked = 0;
+  var WIRDI_BUILD = "1e7eb9d9ed94", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -12298,16 +12300,19 @@ const EVENING_ADHKAR = [
   }
   // the words heard in this listening, all of them each time: only the new ones are taken
   function tsTranscript(txt){
+    if (!ts.on || !ts.listening) return;   // a late result after ✕ / stop
     var words = String(txt).split(/\s+/).filter(Boolean);
     for (var i = ts.heardN; i < words.length; i++) tsHeard(words[i]);
     ts.heardN = words.length;
   }
   function tsStop(){
-    ts.listening = false;
-    if (ts.rec){ try { ts.rec.onend = null; ts.rec.stop(); } catch(e){} ts.rec = null; }
-    var WN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WirdiNative;
-    if (WN && WN.speechStop) WN.speechStop().catch(function(){});
-    tsUi();
+    ts.listening = false; tsUi();   // the button changes at once; the microphone stops right after
+    var rec = ts.rec; ts.rec = null;
+    setTimeout(function(){
+      if (rec){ try { rec.onend = null; rec.onresult = null; rec.abort(); } catch(e){} }
+      var WN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WirdiNative;
+      if (WN && WN.speechStop) WN.speechStop().catch(function(){});
+    }, 30);
   }
   // ---- on / off, the panel ----
   function tsUi(){
@@ -12339,10 +12344,13 @@ const EVENING_ADHKAR = [
     tsBuild(); tsStatus("اقرأ الصفحة من أولها، والكلمات هتظهر وأنت بتسمّع"); tsUi();
   }
   function tsClose(){
-    tsStop(); ts.on = false;
-    if (ts.panel) ts.panel.hidden = true;
+    // the screen first (at once), the microphone after the paint: stopping the phone's recogniser can hold the
+    // screen for a moment, and the ✕ felt stuck
+    ts.on = false; ts.listening = false;
+    if (ts.panel){ ts.panel.hidden = true; ts.panel.classList.remove("live"); }
     document.body.classList.remove("ts-mode");
     var c = document.getElementById("mushafPageContent"); if (c) c.classList.remove("ts-on");
+    setTimeout(tsStop, 60);
   }
   // a new page while reciting: its words hidden too, from its first word
   (function(){
