@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RJCqclqeNiYu0/TMB3zpOw+3sGU4kX9UKObfziglqek='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-G+Y7xzzyeE2hx4d5tUGar2ZXy2hwjUjqEPdYry+6ofQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1408,6 +1408,134 @@
   .rm-lefts .rm-left{padding:4px 11px;}
   .rm-month{padding:12px 14px; border-bottom:1px solid var(--paper-3);}
   .rm-month-x{font-family:"Amiri",serif; font-size:1.08rem; line-height:2;}
+
+  /* ---- juz list and juz page: the name on its own line, what is under it below ---- */
+  .juz-card .j-title, .juz-card .j-info > .muted, .segment-row .sname, .segment-row .srange, .surah-card .s-name{display:block;}
+  .juz-card{text-align:right;} .juz-card .j-title{margin-bottom:2px; font-size:1rem; line-height:1.6;} .juz-card .j-info > .muted{line-height:1.7;}
+  .segment-row{padding:12px 14px; border-radius:16px;} .segment-row .sname{font-size:1.22rem; line-height:1.7;} .segment-row .srange{font-size:.8rem; line-height:1.6; margin-top:0;}
+
+  /* ---- «السلام عليكم»: a sky that follows the time of day, a mosque and a thin gold frame ---- */
+  .hello-card{position:relative; overflow:hidden; border-radius:22px; padding:22px 20px 20px; isolation:isolate;}
+  .hello-card > :not(.hello-art){position:relative; z-index:1;}
+  .hello-card::after{content:""; position:absolute; inset:7px; border:1px solid rgba(255,226,154,.38); border-radius:16px; pointer-events:none;}
+  .hello-title{text-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .hello-art{position:absolute; inset:0; z-index:0; pointer-events:none;}
+  .hello-art::before{content:""; position:absolute; inset:0; opacity:.9; background:radial-gradient(circle at 12% 12%, var(--ha-glow, rgba(255,214,120,.42)), transparent 58%);}
+  .ha-orb{position:absolute; left:20px; top:18px; width:38px; height:38px; border-radius:50%; background:radial-gradient(circle at 40% 40%, #FFF3C4, #FFCB57); box-shadow:0 0 26px 6px rgba(255,209,102,.45); animation:haFloat 6s ease-in-out infinite;}
+  .ha-st{position:absolute; width:4px; height:4px; border-radius:50%; background:#FFF3CF; box-shadow:0 0 6px 1px rgba(255,243,207,.8); opacity:0;}
+  .ha-mosque{position:absolute; left:0; right:0; bottom:0; width:100%; height:86px; fill:rgba(0,0,0,.15);}
+  .hello-actions .btn{border-radius:14px;} .hello-actions .btn.alt{background:rgba(255,255,255,.14);}
+  @keyframes haFloat{50%{transform:translateY(5px);}}
+  @keyframes haTwinkle{0%,100%{opacity:.2;} 50%{opacity:1;}}
+
+  /* ---- the shortcuts: each icon on a soft coloured tile; titles with a gold star ---- */
+  .quick-btn .emoji{width:48px; height:48px; display:flex; align-items:center; justify-content:center; border-radius:16px; background:rgba(14,122,105,.13);}
+  .quick-btn:nth-child(6n+2) .emoji{background:rgba(212,160,23,.17);} .quick-btn:nth-child(6n+3) .emoji{background:rgba(58,123,213,.14);}
+  .quick-btn:nth-child(6n+4) .emoji{background:rgba(226,120,60,.15);} .quick-btn:nth-child(6n+5) .emoji{background:rgba(98,160,62,.16);} .quick-btn:nth-child(6n) .emoji{background:rgba(150,90,190,.14);}
+  .quick-btn{border-radius:18px;}
+  .quick-grid.g2 .quick-btn .emoji{width:40px; height:40px; border-radius:13px;}
+  .home-sec-title::after{content:"✦"; height:auto; background:linear-gradient(var(--paper-3),var(--paper-3)) center/100% 1px no-repeat; color:var(--gold); font-size:.7rem; text-align:left; line-height:1;}
+
+  /* ---- «خطة الختمة» ---- */
+  #view-home .quick-grid > .khatm-btn{grid-column:1 / -1; flex-direction:row; justify-content:flex-start; gap:12px; padding:12px 14px; text-align:right; border:1px solid rgba(201,158,56,.45) !important;
+    background:linear-gradient(120deg, rgba(212,160,23,.20), rgba(14,122,105,.10)), var(--paper); position:relative; overflow:hidden;}
+  .khatm-btn::after{content:""; position:absolute; inset:0 auto 0 0; width:45%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); transform:translateX(-120%); animation:kbShine 6s ease-in-out infinite; pointer-events:none;}
+  :root[data-theme="dark"] .khatm-btn::after{opacity:.2;}
+  @keyframes kbShine{0%,70%{transform:translateX(-120%);} 100%{transform:translateX(340%);}}
+  .kb-ring{flex:none; width:52px; height:52px; border-radius:50%; padding:4px; background:conic-gradient(var(--gold) calc(var(--p) * 1%), rgba(169,130,42,.22) 0);}
+  .kb-ring > span{display:flex; align-items:center; justify-content:center; width:100%; height:100%; border-radius:50%; background:var(--paper); color:var(--gold); font-size:.8rem; font-weight:800;} .kb-ring svg{width:24px; height:24px;}
+  .kb-tx{flex:1; min-width:0;} .kb-tx b{display:block; font-size:1rem; color:var(--ink); line-height:1.6;} .kb-tx small{display:block; font-size:.76rem; font-weight:500; color:var(--ink-soft); line-height:1.6;}
+  .kb-go{flex:none; min-width:34px; padding:5px 12px; border-radius:99px; background:var(--teal); color:#fff; font-size:.82rem; font-weight:800; text-align:center;}
+
+  /* ---- «وردك اليوم» ---- */
+  .wird-card{position:relative; overflow:hidden; border-radius:20px; background:linear-gradient(150deg, rgba(14,122,105,.12), rgba(212,160,23,.12)), var(--paper-2);}
+  .wird-card::before{content:"۞"; position:absolute; left:-8px; bottom:-34px; font-size:8rem; line-height:1; color:var(--gold); opacity:.09; pointer-events:none;}
+  .wird-card > *{position:relative;}
+  .wd-edit{border:1px solid var(--paper-3); border-radius:99px; padding:5px 12px; background:var(--paper); color:var(--ink-soft); font:inherit; font-size:.76rem; font-weight:700;}
+  .wd-range{font-family:"Amiri",serif; font-size:1.3rem; font-weight:700; line-height:1.7; color:var(--teal-deep);} .wd-sub{font-size:.82rem; color:var(--ink-soft); line-height:1.8; margin-bottom:4px;}
+  .wird-card .wird-actions .primary{flex:1;}
+  .wd-from{display:flex; gap:10px; margin-top:14px; font-size:.86rem; font-weight:700;} .wd-from[hidden]{display:none;} .wd-from label:first-child{flex:1;}
+  .wd-from select, .wd-from input{display:block; width:100%; margin-top:6px; padding:9px 10px; border-radius:10px; border:1px solid var(--paper-3); background:var(--paper-2); color:var(--ink); font:inherit;} .wd-from input{width:84px;}
+  .wird-bar{position:fixed; left:0; right:0; bottom:0; z-index:62; display:flex; align-items:center; gap:10px; padding:7px 12px calc(7px + var(--sab, 0px)); background:linear-gradient(135deg, var(--teal-deep), var(--teal)); color:#fff; border-radius:18px 18px 0 0; box-shadow:0 -4px 18px rgba(0,0,0,.18); animation:wbIn .35s cubic-bezier(.2,.8,.3,1) both;}
+  .wird-bar[hidden], .ts-mode .wird-bar{display:none;}
+  .wb-t{flex:1; min-width:0; line-height:1.45;} .wb-t small{display:block; font-size:.68rem; opacity:.85;} .wb-t b{display:block; font-size:.84rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .wb-x{flex:none; width:34px; height:34px; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font:inherit;}
+  .wb-go{flex:none; border:0; border-radius:99px; padding:8px 16px; background:#FFE29A; color:#3B2A05; font:inherit; font-size:.88rem; font-weight:800;} .wb-go.alt{background:#fff; color:#0A5247;}
+  .wird-bar.yay .wb-t{animation:wbPop .5s ease;}
+  @keyframes wbIn{from{transform:translateY(100%);}} @keyframes wbPop{40%{transform:scale(1.07);}}
+
+  /* ---- backgrounds of the share picture ---- */
+  .sh-bgt{font-size:.84rem; font-weight:800; margin:2px 0 6px;}
+  .sh-bgs{display:flex; gap:10px; overflow-x:auto; padding:4px 2px 12px; scrollbar-width:none;} .sh-bgs::-webkit-scrollbar{display:none;}
+  .sh-bgs > *{flex:none; border:0; background:none; padding:0; font:inherit; font-size:.7rem; color:var(--ink-soft); text-align:center; cursor:pointer;}
+  .sh-bgs i{position:relative; display:flex; align-items:center; justify-content:center; width:46px; height:62px; margin:0 auto 4px; border-radius:12px; overflow:hidden; border:1px solid var(--paper-3);} .sh-bgs u{width:28px; height:22px; border-radius:5px;}
+  .sh-bgs .on{color:var(--ink); font-weight:800;} .sh-bgs .on i{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--gold);}
+  .sh-col i{background:conic-gradient(#e74c3c,#f1c40f,#2ecc71,#3498db,#9b59b6,#e74c3c);} .sh-col input{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer;}
+
+  /* ---- soft entrance: the cards rise one after the other when the home or one of its tabs opens ---- */
+  @keyframes homeIn{from{opacity:0; transform:translateY(14px);}} @keyframes viewIn{from{opacity:0;}} @keyframes tileIn{from{opacity:0; transform:scale(.9);}}
+  #view-home > :not(.topbar):not(script){animation:homeIn .42s cubic-bezier(.2,.8,.3,1) backwards;}
+  #view-home > :nth-child(3){animation-delay:.05s !important;} #view-home > :nth-child(4){animation-delay:.1s !important;} #view-home > :nth-child(5){animation-delay:.15s !important;}
+  .quick-grid > .quick-btn{animation:tileIn .36s ease backwards;}
+  .quick-btn:nth-child(2){animation-delay:.04s;} .quick-btn:nth-child(3){animation-delay:.08s;} .quick-btn:nth-child(4){animation-delay:.12s;} .quick-btn:nth-child(5){animation-delay:.16s;} .quick-btn:nth-child(6){animation-delay:.2s;} .quick-btn:nth-child(n+7){animation-delay:.24s;}
+  .view:not(#view-home):not(#view-mushaf):not([hidden]){animation:viewIn .25s ease backwards;}
+  @media (prefers-reduced-motion: reduce){ #view-home > *, .quick-btn, .view, .hello-art *, .khatm-btn::after, .wird-bar, .wird-bar *{animation:none !important;} }
+  #view-home[data-tab="adhkar"] #sunnahHomeCard{margin-top:14px;}
+
+  /* ==== the sky: the greeting and the prayer card take the colour of the time of day (home.js skyPart) ==== */
+  #view-home[data-sky="dawn"]{--sky:linear-gradient(165deg,#27356F,#85548F,#DD8468); --sky-ink:#4A2E63; --sun-y:50px; --cl:.3;}
+  #view-home[data-sky="morning"]{--sky:linear-gradient(165deg,#1B6CAD,#3890C9,#5AA8D6); --sky-ink:#12507F; --sun-y:18px; --cl:.42;}
+  #view-home[data-sky="noon"]{--sky:linear-gradient(165deg,#0D5FA8,#2585C8,#419FD6); --sky-ink:#0D4B83; --sun-y:14px; --cl:.42;}
+  #view-home[data-sky="asr"]{--sky:linear-gradient(165deg,#2C6AA3,#8F7F92,#DD924A); --sky-ink:#24527C; --sun-y:26px; --cl:.38;}
+  #view-home[data-sky="sunset"]{--sky:linear-gradient(165deg,#3B1F5C,#A63D6A,#E77A48); --sky-ink:#5A2352; --sun-y:50px; --cl:.3;}
+  #view-home[data-sky="night"]{--sky:linear-gradient(165deg,#081030,#16235A,#2B3B7E); --sky-ink:#14204F; --sun-y:18px; --cl:.13;}
+  #view-home[data-sky="sahar"]{--sky:linear-gradient(165deg,#0A0B26,#291F55,#4A3A78); --sky-ink:#241B4A; --sun-y:18px; --cl:.13;}
+  #view-home .hello-card, #view-home .prayer-card{background:var(--sky, linear-gradient(135deg, var(--teal-deep), var(--teal))) !important; color:#fff; border:none !important;}
+  #view-home .hello-actions .btn{background:#fff; color:var(--sky-ink, #0A5247); border-color:#fff;} #view-home .hello-actions .btn.alt{background:rgba(255,255,255,.18); color:#fff; border-color:rgba(255,255,255,.6);}
+  .hello-art::before{display:none;}
+  #view-home .ha-orb{top:var(--sun-y, 18px);}
+  #view-home[data-sky="dawn"] .ha-orb, #view-home[data-sky="sunset"] .ha-orb{background:radial-gradient(circle at 40% 40%, #FFE3B0, #FF9A5A); box-shadow:0 0 34px 12px rgba(255,160,90,.5);}
+  #view-home[data-sky="night"] .ha-orb, #view-home[data-sky="sahar"] .ha-orb{background:none; box-shadow:inset -9px 5px 0 0 #FFE5A3; filter:drop-shadow(0 0 8px rgba(255,229,163,.6));}
+  #view-home[data-sky="night"] .ha-st, #view-home[data-sky="sahar"] .ha-st, #view-home[data-sky="dawn"] .ha-st{animation:haTwinkle 3s ease-in-out infinite;}
+  /* clouds: a strip twice as wide as the card that slides by exactly one half, over and over */
+  .ha-cl, #view-home .prayer-card::before, #view-home .prayer-card::after{content:""; position:absolute; left:0; top:0; width:200%; height:120px; pointer-events:none; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27360%27%20height%3D%27120%27%20viewBox%3D%270%200%20360%20120%27%3E%3Cg%20fill%3D%27white%27%3E%3Cpath%20d%3D%27M30%2062a15%2015%200%200%201%204-29%2022%2022%200%200%201%2042-5%2017%2017%200%200%201%2026%2013%2011%2011%200%200%201-2%2021z%27%2F%3E%3Cpath%20opacity%3D%27.8%27%20d%3D%27M196%2096a11%2011%200%200%201%203-21%2017%2017%200%200%201%2032-4%2013%2013%200%200%201%2020%2010%208%208%200%200%201-2%2015z%27%2F%3E%3Cpath%20opacity%3D%27.65%27%20d%3D%27M276%2044a9%209%200%200%201%202-17%2014%2014%200%200%201%2027-3%2011%2011%200%200%201%2016%208%206%206%200%200%201-1%2012z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/50% 120px repeat-x; opacity:var(--cl, .3); animation:skyGo 46s linear infinite; will-change:transform;}
+  .ha-cl.far, #view-home .prayer-card::after{top:34px; background-size:25% 74px; opacity:calc(var(--cl, .3) * .6); animation-duration:80s; animation-direction:reverse;}
+  .ha-cl.far{animation-direction:normal;}
+  #view-home .prayer-card::after{animation-direction:normal;}
+  @keyframes skyGo{to{transform:translateX(50%);}}
+  html[dir="rtl"] .ha-cl, html[dir="rtl"] #view-home .prayer-card::before, html[dir="rtl"] #view-home .prayer-card::after{left:auto; right:0;}
+  #view-home .prayer-card{position:relative; overflow:hidden; isolation:isolate; border-radius:22px; padding:16px 14px; text-shadow:0 1px 6px rgba(0,0,0,.22);}
+  #view-home .prayer-card > *{position:relative; z-index:1;}
+  #view-home .prayer-card :is(.pc-lbl, .pc-name, .pc-time, .pc-time i, .pc-in b, .pc-in small, .prayer-head b, .pn, .pt b, .pt small, .pe, .prayer-tip, .prayer-tip small){color:#fff; background-clip:border-box;}
+  #view-home .prayer-card .pc-name{background:none;}
+  #view-home .prayer-card .pc-ring .trk{stroke:rgba(255,255,255,.25);} #view-home .prayer-card .pc-ring .val{stroke:#FFE29A;}
+  #view-home .prayer-card .pc-chip{background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.35); color:#fff;}
+  #view-home .prayer-card .prayer-row{background:rgba(0,0,0,.2);}
+  #view-home .prayer-card .prayer-cell.past{opacity:.66;}
+  #view-home .prayer-card .prayer-cell.next{background:#fff !important; text-shadow:none;}
+  #view-home .prayer-card .prayer-cell.next :is(.pe, .pn, .pt b, .pt small){color:var(--sky-ink, #0A5247) !important;}
+  #view-home .prayer-card .prayer-tip{border-top:0; background:rgba(0,0,0,.2); border-radius:14px; padding:10px 12px;} #view-home .prayer-card .prayer-tip b{color:#FFE29A;}
+
+  /* ==== every card its own colour (tints over the paper, so they suit the light and the dark looks) ==== */
+  #view-home .bm-home{background:linear-gradient(135deg, rgba(239,108,77,.20), rgba(247,190,80,.20)), var(--paper-2) !important; border-color:rgba(239,108,77,.35) !important;}
+  #view-home .mom-card, #view-home .athar-card{background:linear-gradient(135deg, rgba(236,110,160,.26), rgba(250,180,120,.26)), var(--paper-2) !important; border-color:rgba(236,110,160,.38) !important;}
+  #view-home .rahma-card, #view-home .athar-dad{background:linear-gradient(135deg, rgba(120,120,235,.22), rgba(110,190,240,.22)), var(--paper-2) !important; border-color:rgba(120,120,235,.34) !important;}
+  #view-home .wird-card{background:linear-gradient(135deg, rgba(16,170,130,.26), rgba(130,210,120,.20)), var(--paper-2) !important; border-color:rgba(16,170,130,.36) !important;}
+  #view-home .sunnah-card{background:linear-gradient(135deg, rgba(120,180,60,.24), rgba(245,205,90,.24)), var(--paper-2) !important; border-color:rgba(120,180,60,.36) !important;}
+  #view-home .home-progress .stat-card{background:linear-gradient(135deg, rgba(60,140,235,.20), rgba(110,210,230,.20)), var(--paper-2) !important; border-color:rgba(60,140,235,.32) !important;}
+  #view-home .home-progress .stat-card ~ .stat-card{background:linear-gradient(135deg, rgba(245,150,60,.22), rgba(250,205,90,.20)), var(--paper-2) !important; border-color:rgba(245,150,60,.34) !important;}
+  #view-home #hifzHomeCard{background:linear-gradient(135deg, rgba(70,170,90,.22), rgba(160,215,120,.20)), var(--paper-2) !important; border-color:rgba(70,170,90,.34) !important;}
+  #view-home .rm-home{background:linear-gradient(135deg, rgba(120,90,220,.16), rgba(190,120,220,.16)), var(--paper-2) !important; border-color:rgba(120,90,220,.30) !important;}
+  #view-home .quick-btn:not(.khatm-btn):nth-child(6n+1){background:linear-gradient(135deg, rgba(16,170,130,.20), rgba(16,170,130,.07)), var(--paper-2) !important; border-color:rgba(16,170,130,.30) !important;}
+  #view-home .quick-btn:not(.khatm-btn):nth-child(6n+2){background:linear-gradient(135deg, rgba(235,175,40,.20), rgba(235,175,40,.07)), var(--paper-2) !important; border-color:rgba(235,175,40,.30) !important;}
+  #view-home .quick-btn:not(.khatm-btn):nth-child(6n+3){background:linear-gradient(135deg, rgba(60,130,235,.20), rgba(60,130,235,.07)), var(--paper-2) !important; border-color:rgba(60,130,235,.30) !important;}
+  #view-home .quick-btn:not(.khatm-btn):nth-child(6n+4){background:linear-gradient(135deg, rgba(240,120,70,.20), rgba(240,120,70,.07)), var(--paper-2) !important; border-color:rgba(240,120,70,.30) !important;}
+  #view-home .quick-btn:not(.khatm-btn):nth-child(6n+5){background:linear-gradient(135deg, rgba(110,175,60,.20), rgba(110,175,60,.07)), var(--paper-2) !important; border-color:rgba(110,175,60,.30) !important;}
+  #view-home .quick-btn:not(.khatm-btn):nth-child(6n){background:linear-gradient(135deg, rgba(165,95,215,.20), rgba(165,95,215,.07)), var(--paper-2) !important; border-color:rgba(165,95,215,.30) !important;}
+  #view-home .qt-hero{background:linear-gradient(135deg,#0B7A66,#1C9DA6 60%,#3C7FD0) !important;}
+  #view-home .quick-btn .emoji{background:rgba(255,255,255,.55) !important;} :root[data-theme="dark"] #view-home .quick-btn .emoji, :root.aurora #view-home .quick-btn .emoji{background:rgba(255,255,255,.1) !important;}
+  @media (prefers-reduced-motion: reduce){ .ha-cl, #view-home .prayer-card::before, #view-home .prayer-card::after{animation:none !important;} }
+#view-home .bm-home{border-right-color:#C0392B !important;}
 
 /*/WIRDI4-CSS*/
   :root{--sab:max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));}
@@ -7400,6 +7528,72 @@ const EVENING_ADHKAR = [
     return out;
   }
   function shRound(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  // ---- the backgrounds: drawn on the phone, the words always on a card of their own so they stay clear ----
+  var SH_BG = [
+    { id: "app",    n: "الأساسي", d: "light" },
+    { id: "night",  n: "ليل",     c: ["#060B22", "#141C4A", "#2B2A66"], d: "night", card: "#101736", ink: "#FFF6DE", gold: "#F2CF7B" },
+    { id: "mosque", n: "مسجد",    c: ["#2A1B4E", "#8C3F6B", "#F0A25E"], d: "mosque" },
+    { id: "arab",   n: "زخرفة",   c: ["#0B3F46", "#0E6A68"], d: "stars8" },
+    { id: "gold",   n: "ذهبي",    c: ["#7A5312", "#C39536", "#8A611B"], d: "stars8" },
+    { id: "rose",   n: "ورد",     c: ["#F9DCE6", "#F3C4D6", "#E9B3CF"], d: "flowers", on: "#5A2440", gold: "#B05A86", ink: "#3A1A2B" },
+    { id: "sky",    n: "سماء",    c: ["#2E7FC1", "#7DB9E3", "#DCEFFA"], d: "clouds", on: "#123A5C" },
+    { id: "green",  n: "زرع",     c: ["#123D22", "#2F7A45", "#7DB36A"], d: "leaves" },
+    { id: "cream",  n: "كريمي",   c: ["#FBF5E6", "#F1E4C6"], d: "stars8", on: "#5A4316" },
+    { id: "black",  n: "أسود",    c: ["#0B0B0D", "#1B1B20"], d: "light", card: "#17171B", ink: "#F7F1E3", gold: "#D9B565" }
+  ];
+  function shPick(){ var v = loadJSON("wirdi4-share-bg", "app"); return typeof v === "string" ? v : "app"; }
+  function shShade(hex, k){ return "#" + [1, 3, 5].map(function(i){ var v = parseInt(hex.substr(i, 2), 16); v = Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); return ("0" + v.toString(16)).slice(-2); }).join(""); }
+  function shTheme(id){
+    id = id || shPick();
+    var app = [shVar("--teal-deep", "#094B41"), shVar("--teal", "#0E6E5F")], t;
+    if (/^#[0-9a-f]{6}$/i.test(id)){   // the person's own colour: the writing on it turns dark on a light one
+      var l = [1, 3, 5].reduce(function(a, i, k){ return a + parseInt(id.substr(i, 2), 16) * [.299, .587, .114][k]; }, 0);
+      t = { c: [id, shShade(id, l > 150 ? .25 : -.3)], d: "light", on: l > 150 ? "#2A2015" : "#fff" };
+    } else t = SH_BG.filter(function(x){ return x.id === id; })[0] || SH_BG[0];
+    return { id: id, c: t.c || app, d: t.d, card: t.card, ink: t.ink, gold: t.gold || "#A9822A", on: t.on || "#fff" };
+  }
+  var SH_DECOR = {
+    light: function(g, W, H){
+      [[W * .88, 210, 360, .12], [W * .08, H * .62, 420, .08], [W * .7, H * .95, 300, .09]].forEach(function(s){ var rg = g.createRadialGradient(s[0], s[1], 0, s[0], s[1], s[2]); rg.addColorStop(0, "rgba(255,255,255," + s[3] + ")"); rg.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = rg; g.fillRect(0, 0, W, H); });
+    },
+    sky: function(g, W, H, n){ g.fillStyle = "#fff"; for (var i = 0; i < n; i++){ g.globalAlpha = .25 + (i * 37 % 60) / 100; g.beginPath(); g.arc((i * 397 + 53) % W, (i * 613 + 91) % H, 1.5 + i % 4, 0, 7); g.fill(); } g.globalAlpha = 1; },
+    moon: function(g, x, y, r){ g.save(); g.shadowColor = "#FFE9B0"; g.shadowBlur = 70; g.fillStyle = "#FFE5A3"; g.beginPath(); g.arc(x, y, r, .25 * Math.PI, 1.55 * Math.PI); g.arc(x + r * .42, y - r * .3, r * .82, 1.42 * Math.PI, .38 * Math.PI, true); g.closePath(); g.fill(); g.restore(); },
+    night: function(g, W, H){ SH_DECOR.sky(g, W, H, 120); SH_DECOR.moon(g, 180, 132, 66); },
+    mosque: function(g, W, H){
+      SH_DECOR.sky(g, W, H * .4, 50); SH_DECOR.moon(g, 180, 132, 66);
+      g.translate(0, H - 560); g.scale(3, 3); g.fillStyle = "rgba(32,14,44,.62)";
+      g.fill(new Path2D("M0 190V80h26V62h8V34l4-12 4 12v28h10v8h34V58h12c0-18 14-26 28-38 14 12 28 20 28 38h12v12h30V56h10c0-12 9-18 19-27 10 9 19 15 19 27h10v14h26V60h8V26l5-14 5 14v34h8v10h84v120z"));
+    },
+    stars8: function(g, W, H, th){
+      g.strokeStyle = th.on; g.globalAlpha = .13; g.lineWidth = 3;
+      for (var y = 0; y <= H + 90; y += 180) for (var x = 0; x <= W + 90; x += 180){
+        g.save(); g.translate(x, y); for (var k = 0; k < 2; k++){ g.strokeRect(-58, -58, 116, 116); g.rotate(Math.PI / 4); }
+        g.beginPath(); g.arc(0, 0, 24, 0, 7); g.stroke(); g.restore();
+        g.strokeRect(x + 78, y + 78, 24, 24);
+      }
+    },
+    flowers: function(g, W, H){
+      [[90, 120, 150], [W - 70, 250, 110], [W - 130, 70, 80], [60, H - 420, 120], [W - 60, H - 400, 150], [150, H - 30, 80], [W - 190, H - 10, 90], [40, 420, 60]].forEach(function(f, i){
+        g.save(); g.translate(f[0], f[1]); g.rotate(i * .5);
+        for (var k = 0; k < 6; k++){ g.rotate(Math.PI / 3); g.fillStyle = i % 2 ? "rgba(255,255,255,.55)" : "rgba(206,92,140,.34)"; g.beginPath(); g.ellipse(0, -f[2] * .52, f[2] * .3, f[2] * .48, 0, 0, 7); g.fill(); }
+        g.fillStyle = "#F4C766"; g.beginPath(); g.arc(0, 0, f[2] * .17, 0, 7); g.fill(); g.restore();
+      });
+    },
+    clouds: function(g, W, H){
+      [[180, 190, 1.2, .75], [W - 170, 330, .9, .6], [90, H - 480, 1, .8], [W - 180, H - 330, 1.5, .85], [260, H - 60, 1.9, .9]].forEach(function(c){
+        g.fillStyle = "rgba(255,255,255," + c[3] + ")"; g.beginPath();
+        [[0, 0, 70], [75, 12, 55], [-75, 14, 52], [35, -38, 52], [-32, -28, 46]].forEach(function(b){ var x = c[0] + b[0] * c[2], y = c[1] + b[1] * c[2], r = b[2] * c[2]; g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); }); g.fill();
+      });
+    },
+    leaves: function(g, W, H){
+      [[0, 0, .8], [W, 0, 2.35], [0, H, -.8], [W, H, -2.35]].forEach(function(c, q){
+        g.save(); g.translate(c[0], c[1]); g.rotate(c[2]);
+        g.strokeStyle = "rgba(255,255,255,.2)"; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(430, 0); g.stroke();
+        for (var i = 1; i < 7; i++) [1, -1].forEach(function(d){ g.save(); g.translate(i * 62, 0); g.rotate(d * .75); g.fillStyle = "rgba(255,255,255," + (.1 + (i + q) % 3 * .035) + ")"; g.beginPath(); g.ellipse(70, 0, 72, 24, 0, 0, 7); g.fill(); g.restore(); });
+        g.restore();
+      });
+    }
+  };
   var shIcon = null;
   function shDraw(o){
     var QF = '"KFGQPC Hafs","Amiri Quran","Amiri",serif', AF = '"Amiri","Traditional Arabic",serif', UF = '"Tajawal","Segoe UI",Tahoma,sans-serif';
@@ -7408,10 +7602,9 @@ const EVENING_ADHKAR = [
     return Promise.all(fonts.concat([icon])).then(function(r){
       var ic = r[r.length - 1], W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
       var g = c.getContext("2d"); g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle";
-      var deep = shVar("--teal-deep", "#094B41"), teal = shVar("--teal", "#0E6E5F"), gold = shVar("--gold", "#A9822A");
-      // background + soft light
-      var bg = g.createLinearGradient(0, 0, W * 0.4, H); bg.addColorStop(0, deep); bg.addColorStop(1, teal); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      [[W * 0.88, 210, 360, 0.10], [W * 0.08, H * 0.62, 420, 0.07], [W * 0.7, H * 0.95, 300, 0.08]].forEach(function(s){ var rg = g.createRadialGradient(s[0], s[1], 0, s[0], s[1], s[2]); rg.addColorStop(0, "rgba(255,255,255," + s[3] + ")"); rg.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = rg; g.fillRect(0, 0, W, H); });
+      var th = shTheme(), gold = th.gold, on = th.on;
+      var bg = g.createLinearGradient(0, 0, W * 0.4, H); th.c.forEach(function(x, i){ bg.addColorStop(i / (th.c.length - 1), x); }); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      g.save(); (SH_DECOR[th.d] || SH_DECOR.light)(g, W, H, th); g.restore();
       // the words: the biggest size that fits the card
       var cardX = 80, cardW = W - 160, padX = 70, maxTextH = 1020, size = o.quran ? 66 : 62, lines, lh, fam = o.quran ? QF : AF;
       for (; size >= 30; size -= 2){ g.font = (o.quran ? "400 " : "700 ") + size + "px " + fam; lines = shWrap(g, o.body, cardW - padX * 2); lh = size * (o.quran ? 1.95 : 1.75); if (lines.length * lh <= maxTextH) break; }
@@ -7419,22 +7612,23 @@ const EVENING_ADHKAR = [
       var top = Math.max(240, (H - 420 - cardH - kickH - (o.foot ? 120 : 0)) / 2 + 40);
       if (o.kicker){
         g.font = "700 40px " + UF; var kw = Math.min(W - 160, g.measureText(o.kicker).width + 80);
-        shRound(g, (W - kw) / 2, top, kw, 74, 37); g.fillStyle = "rgba(255,255,255,.16)"; g.fill();
-        g.fillStyle = "#fff"; g.fillText(o.kicker, W / 2, top + 39); top += kickH;
+        shRound(g, (W - kw) / 2, top, kw, 74, 37); g.fillStyle = on === "#fff" ? "rgba(255,255,255,.18)" : "rgba(0,0,0,.08)"; g.fill();
+        g.fillStyle = on; g.fillText(o.kicker, W / 2, top + 39); top += kickH;
       }
       g.save(); g.shadowColor = "rgba(0,0,0,.25)"; g.shadowBlur = 50; g.shadowOffsetY = 18;
-      shRound(g, cardX, top, cardW, cardH, 48); g.fillStyle = "#FFFDF8"; g.fill(); g.restore();
-      g.fillStyle = gold; g.fillRect(W / 2 - 60, top + 34, 120, 6);
-      g.fillStyle = "#2A2015"; g.font = (o.quran ? "400 " : "700 ") + size + "px " + fam;
+      shRound(g, cardX, top, cardW, cardH, 48); g.fillStyle = th.card || "#FFFDF8"; g.fill(); g.restore();
+      g.save(); shRound(g, cardX + 16, top + 16, cardW - 32, cardH - 32, 36); g.globalAlpha = .45; g.strokeStyle = gold; g.lineWidth = 3; g.stroke(); g.restore();
+      g.fillStyle = gold; g.fillRect(W / 2 - 60, top + 42, 120, 6);
+      g.fillStyle = th.ink || "#2A2015"; g.font = (o.quran ? "400 " : "700 ") + size + "px " + fam;
       lines.forEach(function(l, i){ g.fillText(l, W / 2, top + 80 + lh * i + lh / 2); });
       if (o.ref){ g.font = "700 36px " + UF; g.fillStyle = gold; g.fillText(o.ref, W / 2, top + 80 + textH + 50); }
       top += cardH + 50;
-      if (o.foot){ g.font = "700 44px " + AF; g.fillStyle = "#fff"; shWrap(g, o.foot, W - 200).slice(0, 2).forEach(function(l, i){ g.fillText(l, W / 2, top + 30 + i * 62); }); }
+      if (o.foot){ g.font = "700 44px " + AF; g.fillStyle = on; shWrap(g, o.foot, W - 200).slice(0, 2).forEach(function(l, i){ g.fillText(l, W / 2, top + 30 + i * 62); }); }
       // the app
       var by = H - 210;
       if (ic){ g.save(); shRound(g, W / 2 - 60, by - 190, 120, 120, 30); g.clip(); g.drawImage(ic, W / 2 - 60, by - 190, 120, 120); g.restore(); }
-      g.fillStyle = "#fff"; g.font = "700 72px " + AF; g.fillText(document.title.split(" - ")[0], W / 2, by + 10);
-      g.font = "400 34px " + UF; g.fillStyle = "rgba(255,255,255,.85)"; g.fillText(SH_LINE, W / 2, by + 85);
+      g.fillStyle = on; g.font = "700 72px " + AF; g.fillText(document.title.split(" - ")[0], W / 2, by + 10);
+      g.font = "400 34px " + UF; g.globalAlpha = .88; g.fillText(SH_LINE, W / 2, by + 85);
       return c;
     });
   }
@@ -7445,17 +7639,28 @@ const EVENING_ADHKAR = [
     card = card || shParse(txt);
     var btns = SH_APPS.map(function(a){ return '<button type="button" class="sh-app" data-sh="' + a[0] + '"><span class="sh-ic">' + a[1] + '</span><b>' + a[2] + '</b><small>' + a[3] + '</small></button>'; }).join("");
     var s = ptSheet('<h3>📤 شارك</h3><div class="sh-img"><span>بتتعمل الصورة…</span></div>' +
+      '<div class="sh-bgt">🎨 غيّر الخلفية</div><div class="sh-bgs">' + SH_BG.map(function(b){ var t = shTheme(b.id); return '<button type="button" data-bg="' + b.id + '"><i style="background:linear-gradient(160deg,' + t.c.join(",") + ')"><u style="background:' + (t.card || "#FFFDF8") + '"></u></i>' + b.n + '</button>'; }).join("") +
+      '<label class="sh-col"><i><input type="color" value="#7a4fb5" aria-label="اختار لون الخلفية"></i>لونك</label></div>' +
       '<button type="button" class="btn primary sh-main" data-sh="img" disabled>📤 شارك الصورة — حالة أو رسالة</button>' +
       '<button type="button" class="btn ghost sh-save" data-sh="save" disabled>⬇ حفظ الصورة</button>' +
       '<div class="sh-or">أو ابعت الكلام بس</div><div class="sh-grid">' + btns + '</div>');
     s.classList.add("sh-sheet");
-    var canvas = null;
-    shDraw(card).then(function(c){
-      canvas = c;
-      var box = s.querySelector(".sh-img"); if (!box) return;
-      box.innerHTML = ""; var im = new Image(); im.src = c.toDataURL("image/jpeg", 0.8); im.alt = "صورة المشاركة"; box.appendChild(im);
-      s.querySelectorAll(".sh-main, .sh-save").forEach(function(b){ b.disabled = false; });
-    }, function(){ var box = s.querySelector(".sh-img"); if (box) box.textContent = "تعذر عمل الصورة — ابعت الكلام بس"; });
+    var canvas = null, turn = 0, strip = s.querySelector(".sh-bgs"), col = s.querySelector(".sh-col input");
+    function draw(){
+      var my = ++turn, id = shPick(), own = id.charAt(0) === "#";
+      strip.querySelectorAll("[data-bg]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-bg") === id); });
+      strip.querySelector(".sh-col").classList.toggle("on", own); if (own) col.value = id;
+      shDraw(card).then(function(c){
+        if (my !== turn) return;
+        canvas = c;
+        var box = s.querySelector(".sh-img"); if (!box) return;
+        box.innerHTML = ""; var im = new Image(); im.src = c.toDataURL("image/jpeg", 0.8); im.alt = "صورة المشاركة"; box.appendChild(im);
+        s.querySelectorAll(".sh-main, .sh-save").forEach(function(b){ b.disabled = false; });
+      }, function(){ var box = s.querySelector(".sh-img"); if (box) box.textContent = "تعذر عمل الصورة — ابعت الكلام بس"; });
+    }
+    strip.addEventListener("click", function(e){ var b = e.target.closest("[data-bg]"); if (b){ saveJSON("wirdi4-share-bg", b.getAttribute("data-bg")); draw(); } });
+    var ct = 0; col.addEventListener("input", function(){ clearTimeout(ct); ct = setTimeout(function(){ saveJSON("wirdi4-share-bg", col.value); draw(); }, 120); });
+    draw();
     s.addEventListener("click", function(e){
       var b = e.target.closest("[data-sh]"); if (!b) return;
       var k = b.getAttribute("data-sh"), t = encodeURIComponent(txt);
@@ -7487,6 +7692,7 @@ const EVENING_ADHKAR = [
   // ---- a reminder notification tapped (a dhikr, a dua, a Sunnah…) → its words on the share screen ----
   function notifShare(title, body){
     title = String(title || ""); body = String(body || "");
+    if (/وردك اليومي/.test(title)) return wirdOpen();   // the daily wird opens in the mushaf (wird.js)
     if (!body) return;
     var kick = title.replace(/^🤍 لا تنسَ الدعاء ل/, "🤲 ادعُ ل"), ref = "", text = body;
     var p = body.match(/^🌿 ([^:]+): «([\s\S]+)» — (.+)$/);            // a prayer's Sunnah: «🌿 name: «words» — source»
@@ -7512,7 +7718,7 @@ const EVENING_ADHKAR = [
   // so every notification in the app goes through the service worker when one is available.
   function wirdiNotify(title, body, tag){
     if (!("Notification" in window) || Notification.permission !== "granted") return;
-    var opts = { body: body, icon: "icon-192.png", badge: "badge-96.png", lang: "ar", dir: "rtl", tag: tag || undefined, data: { url: "./", share: body && /^(dua|dhikr|prayer)/.test(tag || "") ? { t: title, b: body } : null } };
+    var opts = { body: body, icon: "icon-192.png", badge: "badge-96.png", lang: "ar", dir: "rtl", tag: tag || undefined, data: { url: "./", share: body && /^(dua|dhikr|prayer|wirdTime)/.test(tag || "") ? { t: title, b: body } : null } };
     if ("serviceWorker" in navigator){
       navigator.serviceWorker.ready.then(function(reg){ return reg.showNotification(title, opts); })
         .catch(function(){ try { new Notification(title, opts); } catch(e){} });
@@ -7560,18 +7766,33 @@ const EVENING_ADHKAR = [
     if (n >= asr && n < isha) return "evening";
     return n < fajr && n >= 0 && n < 720 ? "sahar" : "night";   // after midnight until Fajr
   }
+  // the sky over the greeting and the prayer card, by today's own prayer times:
+  // dawn (Fajr → sunrise) • morning • noon (Dhuhr) • asr • sunset (half an hour before Maghrib → Isha) • night • sahar
+  function skyPart(){
+    var n = nowMin(), t = prayerTimesToday, m = function(k, d){ return t && t[k] ? hmToMin(t[k]) : d; };
+    var fajr = m("Fajr", 270), rise = m("Sunrise", fajr + 85), mag = m("Maghrib", 1110);
+    if (n < fajr) return "sahar";
+    if (n < rise + 15) return "dawn";
+    if (n < m("Dhuhr", 720)) return "morning";
+    if (n < m("Asr", 930)) return "noon";
+    if (n < mag - 30) return "asr";
+    return n < m("Isha", 1170) ? "sunset" : "night";
+  }
+  // the drawing behind the greeting: sun / moon, stars and a mosque (styles: .hello-art)
+  (function(){ var c = document.getElementById("helloCard"); if (c && !c.querySelector(".hello-art")) c.insertAdjacentHTML("afterbegin", '<div class="hello-art" aria-hidden="true"><i class="ha-cl"></i><i class="ha-cl far"></i><i class="ha-orb"></i><i class="ha-st" style="left:26%;top:20%"></i><i class="ha-st" style="left:37%;top:46%;animation-delay:-1.1s"></i><i class="ha-st" style="left:8%;top:52%;animation-delay:-2s"></i><i class="ha-st" style="left:62%;top:9%;animation-delay:-.6s"></i><i class="ha-st" style="left:90%;top:50%;animation-delay:-1.6s"></i><svg class="ha-mosque" viewBox="0 0 360 90" preserveAspectRatio="xMidYMax slice"><path d="M0 90V70h26V62h8V34l4-12 4 12v28h10v8h34V58h12c0-18 14-26 28-38 14 12 28 20 28 38h12v12h30V56h10c0-12 9-18 19-27 10 9 19 15 19 27h10v14h26V60h8V26l5-14 5 14v34h8v10h84v20z"/></svg></div>'); })();
   function renderHello(){
     var title = document.getElementById("greetingLine"), sub = document.getElementById("greetingSub"), acts = document.getElementById("greetActions");
     if (!title || !sub || !acts) return;
     title.textContent = "السلام عليكم ورحمة الله 🤍";
     var p = dayPart(), cfg = {
-      morning: ["ابدأ صباحك بأذكار الصباح 🌅", [["morningAdhkar", "☀️ أذكار الصباح"], ["continueReading", "📖 وردي"]]],
-      noon:    ["خصّص دقائق لوردك من القرآن اليوم 📖", [["continueReading", "📖 افتح المصحف"], ["tasbih", "📿 السبحة"]]],
-      evening: ["حصّن مساءك بأذكار المساء 🌙", [["eveningAdhkar", "🌙 أذكار المساء"], ["continueReading", "📖 وردي"]]],
+      morning: ["ابدأ صباحك بأذكار الصباح 🌅", [["morningAdhkar", "☀️ أذكار الصباح"], ["wird", "📖 وردي"]]],
+      noon:    ["خصّص دقائق لوردك من القرآن اليوم 📖", [["wird", "📖 اقرأ وردك"], ["tasbih", "📿 السبحة"]]],
+      evening: ["حصّن مساءك بأذكار المساء 🌙", [["eveningAdhkar", "🌙 أذكار المساء"], ["wird", "📖 وردي"]]],
       night:   ["اختم يومك بآيات من كتاب الله وأذكار النوم 🌙", [["sleep", "😴 أذكار النوم"], ["continueReading", "📖 افتح المصحف"]]],
       sahar:   ["وقت السَّحَر — وقت مبارك للدعاء والاستغفار ✨", [["duas", "🤲 الأدعية"], ["continueReading", "📖 المصحف"]]]
     }[p];
     sub.textContent = cfg[0];
+    document.getElementById("view-home").setAttribute("data-sky", skyPart());
     acts.innerHTML = cfg[1].map(function(a, i){ return '<button class="btn' + (i ? " alt" : "") + '" data-nav="' + a[0] + '">' + a[1] + '</button>'; }).join("");
   }
   document.getElementById("greetActions").addEventListener("click", function(e){
@@ -7660,7 +7881,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "36c4761c2cbc", verChecked = 0;
+  var WIRDI_BUILD = "b4d80a0af59f", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -10261,7 +10482,19 @@ const EVENING_ADHKAR = [
   }
 
   // ---------------- the home screen: lanterns + the Ramadan card, the khatm button in the Quran section ----------------
+  // «خطة الختمة» with the Quran shortcuts: a ring with how much is read, and today's part
+  function khatmBtnRender(){
+    var b = document.getElementById("khatmBtn"); if (!b) return;
+    var tot = khatm ? khatmTotal() : 0, pct = khatm ? Math.round(khatm.read / tot * 100) : 0, sub = "اختم في رمضان أو أي وقت — وإحنا نقسّمها لك", t;
+    if (khatm){
+      if (khatm.read >= tot) sub = "🎉 ختمت — تقبّل الله منك";
+      else if (khatmDayIdx() < 1) sub = "هتبدأ " + rmParse(khatm.start).toLocaleDateString("ar-EG", { day: "numeric", month: "long" });
+      else { t = khatmToday(); sub = t.b > t.a ? "النهارده " + rmPages(t.b - t.a) + " — من صفحة " + rmNum(khatmPage(t.a)) : "✓ خلّصت ورد الختمة النهارده"; }
+    }
+    b.innerHTML = '<span class="kb-ring" style="--p:' + pct + '"><span>' + (khatm ? rmNum(pct) + "٪" : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6z"/><path d="M12 6v14.5"/></svg>') + '</span></span><span class="kb-tx"><b>خطة الختمة</b><small>' + sub + '</small></span><span class="kb-go">' + (khatm ? "‹" : "ابدأ") + '</span>';
+  }
   function rmHomeRender(){
+    khatmBtnRender();
     var home = document.getElementById("view-home"); if (!home) return;
     var kb = home.querySelector('.quick-btn[data-nav="khatm"]'); if (kb) kb.hidden = !rmLaunched();
     if (!rmLaunched()){ document.documentElement.classList.remove("rm-on"); var c0 = document.getElementById("rmHomeCard"); if (c0) c0.hidden = true; return; }
@@ -10308,7 +10541,7 @@ const EVENING_ADHKAR = [
     var surahs = home.querySelector('.quick-btn[data-nav="surahs"]');
     if (surahs && !home.querySelector('.quick-btn[data-nav="khatm"]')){
       var b = document.createElement("button"); b.type = "button"; b.className = "quick-btn"; b.setAttribute("data-nav", "khatm");
-      b.innerHTML = typeof athSvg === "function" ? '<span class="ath-ic">' + athSvg("quran") + '</span>خطة الختمة' : '<span class="emoji">📗</span>خطة الختمة';
+      b.className = "quick-btn khatm-btn"; b.id = "khatmBtn";
       surahs.parentNode.appendChild(b);
     }
     rmHomeRender();
@@ -12367,6 +12600,186 @@ const EVENING_ADHKAR = [
   })();
   window.__tsTest = { heard: function(t){ tsTranscript(t); }, state: function(){ return { ptr: ts.ptr, total: ts.flat.length, shown: document.querySelectorAll("#mushafPageContent .ts-ok").length }; }, open: tsOpen, close: tsClose };
 
+  // ---------------- «وردك اليوم»: a real portion of the mushaf ----------------
+  // The portion is a fixed run of ayahs (wirdProgress.startSurah / startAyah, wirdProgress.target ayahs long). It stays
+  // the same — also on the days after — until «✓ خلصت وردي» is tapped; the next one starts right after it. Opening it
+  // (the card, «📖 وردي», the daily notification) goes to its page with the portion marked and a bar with «خلصت».
+  var W_OFF = [0]; for (var wI = 1; wI <= 114; wI++) W_OFF.push(W_OFF[wI - 1] + ayahCount(wI));
+  var W_ALL = W_OFF[114];   // 6236
+  function wIdx(s, a){ return W_OFF[s - 1] + a - 1; }
+  function wAt(i){ i = ((i % W_ALL) + W_ALL) % W_ALL; for (var s = 1; s < 114 && W_OFF[s] <= i; s++); return [s, i - W_OFF[s - 1] + 1]; }
+  function wPick(){ return wirdSettings.type === "surah_pick"; }
+  function wSave(){ saveJSON(STORE_WIRD_PROGRESS, wirdProgress); }
+  // whole surahs and juzs end where the surah / juz ends, and nothing runs past the end of the mushaf
+  var wPrevTarget = computeTargetAyahs;
+  computeTargetAyahs = function(){
+    if (wPick()) return wPrevTarget();
+    var i = wIdx(wirdProgress.pointerSurah, wirdProgress.pointerAyah), am = wirdSettings.amount, n;
+    if (wirdSettings.type === "surahs") n = W_OFF[Math.min(114, wirdProgress.pointerSurah + Math.max(1, Math.round(am)) - 1)] - i;
+    else if (wirdSettings.type === "juz"){
+      var st = JUZ.map(function(j){ return wIdx(j.segments[0].surah, j.segments[0].from); }).concat([W_ALL]), k = 0;
+      while (k < 29 && st[k + 1] <= i) k++;
+      if (am >= 1 && am === Math.floor(am)) n = st[Math.min(30, k + am)] - i;
+      else { var rest = st[k + 1] - i; n = Math.round((st[k + 1] - st[k]) * am); if (am < 1 && rest <= n + 1) n = rest; }
+    } else n = Math.round(wPrevTarget());
+    return Math.max(1, Math.min(n, W_ALL - i));
+  };
+  advancePointer = function(by){ var p = wAt(wIdx(wirdProgress.pointerSurah, wirdProgress.pointerAyah) + by); wirdProgress.pointerSurah = p[0]; wirdProgress.pointerAyah = p[1]; };
+  function wFinished(){ return wirdProgress.target > 0 && wirdProgress.readToday >= wirdProgress.target; }
+  function wNext(){   // the portion after the finished one
+    var p = wirdProgress;
+    p.startSurah = p.pointerSurah; p.startAyah = p.pointerAyah; p.readToday = 0; p.page = 0; p.target = computeTargetAyahs();
+  }
+  ensureWirdToday = function(){
+    var p = wirdProgress, t = todayStr(), ch = false;
+    if (!p.doneSurahsToday) p.doneSurahsToday = [];
+    if (!p.startSurah){   // from the version before: the pointer had moved on by what was read
+      var b = wAt(wIdx(p.pointerSurah || 1, p.pointerAyah || 1) - (wPick() ? 0 : Math.min(p.readToday || 0, wIdx(p.pointerSurah || 1, p.pointerAyah || 1))));
+      p.startSurah = b[0]; p.startAyah = b[1]; ch = true;
+      if (wFinished() && p.date === t) p.doneDate = t;
+    }
+    if (p.date !== t){
+      p.date = t; ch = true;
+      if (wPick()){ p.readToday = 0; p.doneSurahsToday = []; p.target = computeTargetAyahs(); }
+      else if (!p.target || wFinished()) wNext();   // not finished: the same portion waits
+    }
+    if (ch) wSave();
+  };
+  function wDoneToday(){ ensureWirdToday(); return wirdProgress.doneDate === todayStr() || wFinished(); }
+  // the portion to read now: { s, a, i, n } — with picked surahs, the first one not read yet
+  function wBlock(){
+    ensureWirdToday();
+    if (wPick()){
+      var L = wirdSettings.surahs || [], s = L.filter(function(x){ return wirdProgress.doneSurahsToday.indexOf(x) === -1; })[0] || L[0] || 1;
+      return { s: s, a: 1, i: wIdx(s, 1), n: ayahCount(s) };
+    }
+    var p = wirdProgress; return { s: p.startSurah, a: p.startAyah, i: wIdx(p.startSurah, p.startAyah), n: p.target };
+  }
+  function wRange(b){
+    var e = wAt(b.i + b.n - 1), N = toArabicIndic;
+    if (e[0] !== b.s) return "من " + surahName(b.s) + " " + N(b.a) + " إلى " + surahName(e[0]) + " " + N(e[1]);
+    if (b.a === 1 && e[1] === ayahCount(b.s)) return "سورة " + surahName(b.s) + " كاملة";
+    return "سورة " + surahName(b.s) + (b.n === 1 ? " — آية " + N(b.a) : " — من آية " + N(b.a) + " إلى " + N(e[1]));
+  }
+  function wCount(n){ return n === 1 ? "آية واحدة" : n === 2 ? "آيتين" : toArabicIndic(n) + (n % 100 >= 3 && n % 100 <= 10 ? " آيات" : " آية"); }
+  function wNextBlock(){   // a look at the portion after the finished one, without moving to it
+    return { s: wirdProgress.pointerSurah, a: wirdProgress.pointerAyah, i: wIdx(wirdProgress.pointerSurah, wirdProgress.pointerAyah), n: computeTargetAyahs() };
+  }
+  function wirdNotifText(){ return "وردك: " + wRange(wFinished() && !wPick() ? wNextBlock() : wBlock()) + " — دوس هنا وافتحه 🤍"; }
+
+  function wirdFinish(){
+    ensureWirdToday();
+    var t = todayStr();
+    if (wPick()){ var s = wBlock().s; if (wirdProgress.doneSurahsToday.indexOf(s) === -1) wirdToggleSurahDone(s); if (wFinished()) wirdProgress.doneDate = t; }
+    else if (!wFinished()){ wirdAddAyahs(wirdProgress.target - wirdProgress.readToday); wirdProgress.doneDate = t; }
+    wSave();
+    if (window.__wirdiReschedule) window.__wirdiReschedule();
+  }
+  wirdCompleteToday = wirdFinish;
+
+  // ---- reading it in the mushaf ----
+  var wr = { on: false, css: null, bar: null, keep: null, b: null };
+  function wirdOpen(){
+    ensureWirdToday();
+    if (!wPick() && wFinished()){ wNext(); wSave(); }   // finished: on to the ones after it
+    var b = wr.b = wBlock(), e = wAt(b.i + b.n - 1), p1 = pageOf(b.s, b.a), p2 = pageOf(e[0], e[1]), pg = wirdProgress.page;
+    if (!(pg >= p1 && pg <= p2) || wPick()) pg = p1;    // a long wird opens where it was left
+    // the reader's own place in the mushaf is put back afterwards
+    if (!wr.on) wr.keep = { page: loadJSON(STORE_MUSHAF_PAGE, 1), pos: loadJSON("wirdi2-read-pos", null) };
+    wr.on = true; wMark(b);
+    openMushaf(pg, "home");
+    document.body.classList.add("wird-on"); wBar();
+  }
+  function wMark(b){
+    if (!wr.css){ wr.css = document.createElement("style"); document.head.appendChild(wr.css); }
+    var sel = [];
+    if (b.n <= 900) for (var i = 0; i < b.n; i++){ var x = wAt(b.i + i); sel.push('.wird-on #mushafViewport [data-surah="' + x[0] + '"][data-ayah="' + x[1] + '"]'); }
+    wr.css.textContent = sel.length ? sel.join(",") + "{background-color:rgba(14,122,105,.13);}" : "";
+  }
+  function wBar(){
+    if (!wr.bar){
+      wr.bar = document.createElement("div"); wr.bar.className = "wird-bar"; document.body.appendChild(wr.bar);
+      wr.bar.addEventListener("click", function(ev){
+        var b = ev.target.closest("[data-w]"), a = b && b.getAttribute("data-w"); if (!a) return;
+        if (a === "done"){ wirdFinish(); showToast(wDoneToday() ? "ما شاء الله — خلّصت وردك، تقبّل الله 🤍" : "تمام ✓ باقي سورة تانية"); wBar(); wr.bar.classList.add("yay"); }
+        else if (a === "next") wirdOpen();
+        else if (a === "back"){ var bk = document.getElementById("bottomBackBtn"); if (bk) bk.click(); else goBack(); }
+      });
+    }
+    var fin = wPick() ? wirdProgress.doneSurahsToday.indexOf(wr.b.s) !== -1 : wFinished(), all = wPick() && wFinished();
+    wr.bar.classList.remove("yay"); wr.bar.classList.toggle("fin", fin); wr.bar.hidden = false;
+    wr.bar.innerHTML = '<button type="button" class="wb-x" data-w="back" aria-label="رجوع">✕</button><span class="wb-t"><small>' + (fin ? "✓ خلّصت" : "📖 وردك اليوم") + '</small><b>' + wRange(wr.b) + '</b></span>' +
+      (all ? "" : fin ? '<button type="button" class="wb-go alt" data-w="next">اللي بعدهم ‹</button>' : '<button type="button" class="wb-go" data-w="done">✓ خلصت</button>');
+  }
+  function wLeave(){
+    if (!wr.on) return;
+    wr.on = false; document.body.classList.remove("wird-on"); if (wr.bar) wr.bar.hidden = true; if (wr.css) wr.css.textContent = "";
+    if (wr.keep){ saveJSON(STORE_MUSHAF_PAGE, wr.keep.page); if (wr.keep.pos) saveJSON("wirdi2-read-pos", wr.keep.pos); else try { localStorage.removeItem("wirdi2-read-pos"); } catch(e){} mushafPageNum = wr.keep.page; }
+  }
+  (function(){
+    var sv = showView; showView = function(n){ if (String(n).toLowerCase() !== "mushaf") wLeave(); return sv.apply(this, arguments); };
+    var rp = renderMushafPage; renderMushafPage = function(){
+      var r = rp.apply(this, arguments);
+      if (wr.on && !wPick() && wr.b && wr.b.n > 15 && wirdProgress.page !== mushafPageNum){ wirdProgress.page = mushafPageNum; wSave(); }
+      return r;
+    };
+    var hn = handleNav; handleNav = function(name){ if (name === "wird") return wirdOpen(); return hn.apply(this, arguments); };
+    var wn = wirdiNotify; wirdiNotify = function(t, b, tag){ if (tag === "wirdTime"){ if (wDoneToday()) return; b = wirdNotifText(); } return wn.call(this, t, b, tag); };
+  })();
+
+  // ---- the card on the home screen ----
+  renderWirdCard = function(){
+    var card = document.getElementById("wirdCard"); if (!card) return;
+    ensureWirdToday();
+    var fin = wFinished(), done = wDoneToday(), pick = wPick(), b = wBlock(), pct = Math.min(100, Math.round(wirdProgress.readToday / wirdProgress.target * 100)) || 0;
+    var h = '<div class="wird-top"><span class="wird-title">📖 وردك اليوم</span><button type="button" class="wd-edit" data-wd="edit">✏️ عدّل</button></div>';
+    if (fin) h += '<div class="wd-range">✓ ' + (pick ? "خلّصت سور النهارده" : wRange(b)) + '</div><div class="wd-sub">أتممت وردك — تقبّل الله منك 🤍' + (pick ? "" : "<br>اللي بعدهم: " + wRange(wNextBlock())) + '</div>' +
+      (pick ? "" : '<div class="wird-actions"><button type="button" class="btn ghost" data-wd="open">📖 كمّل اللي بعدهم</button></div>');
+    else h += '<div class="wd-range">' + wRange(b) + '</div><div class="wd-sub">' + wCount(b.n) + ' • صفحة ' + toArabicIndic(pageOf(b.s, b.a)) + (done ? ' • ✓ ورد النهارده خلص ودي زيادة' : '') + '</div>' +
+      (pick ? '<div class="bar"><div class="fill" style="width:' + pct + '%"></div></div>' : '') +
+      '<div class="wird-actions"><button type="button" class="btn primary" data-wd="open">📖 اقرأ وردك</button><button type="button" class="btn ghost" data-wd="done">✓ خلصته</button></div>';
+    card.classList.toggle("fin", fin);
+    card.innerHTML = h;
+  };
+  (function(){
+    var card = document.getElementById("wirdCard");
+    if (card) card.addEventListener("click", function(e){
+      var b = e.target.closest("[data-wd]"), a = b && b.getAttribute("data-wd"); if (!a) return;
+      if (a === "open") wirdOpen();
+      else if (a === "done"){ wirdFinish(); renderWirdCard(); showToast(wDoneToday() ? "أتممت وردك اليوم ✓" : "تمام ✓ باقي سورة تانية"); }
+      else { openWirdModal(); wFill(); }
+    });
+    // «ابدأ من»: the surah and ayah the wird starts at
+    var modal = document.getElementById("wirdModal"), save = document.getElementById("saveWirdBtn"); if (!modal || !save) return;
+    var row = document.createElement("div"); row.className = "wd-from";
+    row.innerHTML = '<label>ابدأ من سورة <select id="wdSurah">' + SURAHS.map(function(s, i){ return '<option value="' + (i + 1) + '">' + s[0] + '</option>'; }).join("") + '</select></label><label>آية <input type="number" id="wdAyah" min="1" inputmode="numeric"></label>';
+    save.parentNode.insertBefore(row, save);
+    var sS = row.querySelector("#wdSurah"), sA = row.querySelector("#wdAyah"), at0 = "", snap = null;
+    var vis = function(){ var r = modal.querySelector('input[name="wirdType"]:checked'); row.hidden = !!r && r.value === "surah_pick"; };
+    function wFill(){
+      ensureWirdToday();
+      var p = wirdProgress, f = wFinished() && !wPick();
+      sS.value = f ? p.pointerSurah : p.startSurah; sA.value = f ? p.pointerAyah : p.startAyah; at0 = sS.value + ":" + sA.value; vis();
+    }
+    sS.addEventListener("change", function(){ sA.value = 1; });
+    modal.addEventListener("change", vis);
+    var es = document.getElementById("editWirdFromSettings"); if (es) es.addEventListener("click", wFill);
+    modal.addEventListener("click", function(e){ if (e.target === save) snap = { fin: wFinished() && !wPick(), p: JSON.parse(JSON.stringify(wirdProgress)) }; }, true);
+    save.addEventListener("click", function(){
+      if (!modal.hidden || !snap) return;
+      var p = wirdProgress, o = snap.p, wasFin = snap.fin; snap = null;
+      if (!wPick()){
+        var s = clamp(+sS.value || 1, 1, 114), a = clamp(Math.round(+sA.value) || 1, 1, ayahCount(s));
+        if (wirdSettings.type !== "juz") wirdSettings.amount = Math.max(1, Math.round(wirdSettings.amount)); else wirdSettings.amount = Math.max(.25, Math.min(30, wirdSettings.amount));
+        saveJSON(STORE_WIRD_SETTINGS, wirdSettings);
+        if (sS.value + ":" + sA.value === at0 && wasFin){ p.readToday = o.readToday; p.target = o.target; }   // today's is done: the change starts with the next one
+        else { p.pointerSurah = s; p.pointerAyah = a; wNext(); }
+      }
+      wSave(); renderWirdCard();
+      if (window.__wirdiReschedule) window.__wirdiReschedule();
+    });
+  })();
+
   // ---------------- Native Android app (Capacitor) ----------------
   // When the site runs inside the native وِرْدِي app (window.Capacitor present), notifications are
   // scheduled on the phone itself (they arrive at the exact time even with the app closed): prayers with
@@ -12386,6 +12799,8 @@ const EVENING_ADHKAR = [
       if (id >= 7000 && id < 7100 && (id % 10 === 1 || id % 10 === 3) && typeof fridayOpenKahf === "function") setTimeout(fridayOpenKahf, 600);
       // a prayer's Sunnah (1000s), the dua (3000s), the hourly dhikr (5000s), Friday / fasting (7000s, not al-Kahf) and the
       // Friday salah upon the Prophet ﷺ (8000s) open their share screen
+      // the daily wird opens its own ayahs in the mushaf (wird.js)
+      if (id >= 2000 && id < 2100 && id % 10 === 3) setTimeout(wirdOpen, 600);
       // the khatm wird opens the mushaf at the plan's next page; a control panel notification opens its link
       if (id >= 9200 && id < 9300 && id % 10 === 2 && typeof khatmGo === "function") setTimeout(function(){ if (typeof showView === "function") showView("home"); khatmGo(); }, 600);
       if (id >= 9500 && id < 9600 && typeof remoteNotifTap === "function") remoteNotifTap(id);
@@ -12490,7 +12905,7 @@ const EVENING_ADHKAR = [
               // morning / evening adhkar and the daily wird at the times chosen in settings
               add(2000 + di * 10 + 1, at(day.date, appSettings.morningTime || "07:00"), "🌅 أذكار الصباح", "ابدأ صباحك بأذكار الصباح 🤍", "wirdi_reminders");
               add(2000 + di * 10 + 2, at(day.date, appSettings.eveningTime || "18:00"), "🌙 أذكار المساء", "حصّن مساءك بأذكار المساء 🤍", "wirdi_reminders");
-              add(2000 + di * 10 + 3, at(day.date, appSettings.wirdTime || "20:00"), "📖 وردك اليومي", "لا تنسَ وردك من القرآن اليوم", "wirdi_reminders");
+              if (di >= 1 || !wDoneToday()) add(2000 + di * 10 + 3, at(day.date, appSettings.wirdTime || "20:00"), "📖 وردك اليومي", wirdNotifText(), "wirdi_reminders");   // (wird.js: the portion itself)
               add(2000 + di * 10 + 4, at(day.date, appSettings.sleepTime || "22:30"), "😴 أذكار النوم", "قبل ما تنام: آية الكرسي والمعوذات وأذكار النوم 🤍", "wirdi_reminders");
               // the daily gift (v4/gift.js) at 09:00 — today only if it is still closed
               if (di >= 1 || !giftOpened()) add(6000 + di, at(day.date, "09:00"), "🎁 هديتك اليوم مستنياك", "افتحها — آية أو دعاء جميل ليك النهارده 🤍", "wirdi_reminders");
