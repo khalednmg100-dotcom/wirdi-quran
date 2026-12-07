@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-sFwuP9EXKTnyuihSyPHR27A1XXSVjuM25dOya+8R7go='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8ZnMvJPDH6clW6dFW2MyadtVF7jknTEWbh+kn1e7QKw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -840,14 +840,16 @@
   .lec-p{color:var(--teal-deep); font-size:1rem; flex:none;}
   .lec-player{position:sticky; bottom:calc(var(--bottom-bar-h, 76px) + 8px); margin-top:12px; background:var(--paper-2); border:1px solid var(--paper-3); border-radius:20px; padding:12px 14px; box-shadow:0 8px 28px var(--shadow); z-index:4;}
   .lec-now{display:flex; flex-direction:column;} .lec-now small{font-size:.72rem; color:var(--ink-soft);} .lec-now b{font-size:.95rem;}
-  .lec-bar{height:6px; border-radius:9px; background:var(--paper-3); margin:10px 0 8px; overflow:hidden; cursor:pointer;}
-  .lec-bar i{display:block; height:100%; background:var(--teal); border-radius:9px;}
+  .lec-bar{-webkit-appearance:none; appearance:none; display:block; width:100%; height:32px; margin:4px 0 0; padding:0; border:0; background:none; cursor:pointer; touch-action:none; --p:0%; --lf:var(--teal);}
+  .lec-bar:disabled{opacity:.5;}
+  .lec-bar::-webkit-slider-runnable-track{height:8px; border-radius:9px; background:linear-gradient(to left, var(--lf) var(--p), var(--paper-3) var(--p));}
+  .lec-bar::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; margin-top:-7px; border-radius:50%; border:3px solid #fff; background:var(--lf); box-shadow:0 2px 6px rgba(0,0,0,.3);}
   .lec-ctrl{display:flex; justify-content:center; align-items:center; gap:18px;}
   .lec-ctrl button{background:none; border:none; color:var(--ink); font:inherit; font-weight:700; font-size:.85rem; padding:6px 8px;}
   .lec-ctrl .lec-main{width:52px; height:52px; border-radius:50%; background:var(--teal); color:#fff; font-size:1.2rem;}
-  .lec-time{text-align:center; font-size:.72rem; color:var(--ink-soft); margin-top:4px; font-variant-numeric:tabular-nums;}
+  .lec-time{display:flex; justify-content:space-between; font-size:.78rem; color:var(--ink-soft); margin-top:4px; font-variant-numeric:tabular-nums;}
   :root.aurora .lec-ctrl .lec-main{background:var(--aur-grad);}
-  :root.aurora .lec-bar i{background:linear-gradient(90deg,#2ED3A0,#9B87FF);}
+  :root.aurora .lec-bar{--lf:#2ED3A0;}
   :root.aurora .lec-ic{background:linear-gradient(135deg, rgba(46,211,160,.18), rgba(124,92,255,.22));}
 
   /* ---------- هديتك اليوم ---------- */
@@ -1388,8 +1390,20 @@
   /* the toast is only a message: it never takes a tap (hidden at opacity 0 it sat on the ✕ of التسميع and swallowed it) */
   .toast{pointer-events:none;}
   .ts-panel{z-index:90;}
+  /* no grey square on a tap: the button itself moves (v4/backexit.js) */
+  *{-webkit-tap-highlight-color:transparent;}
+  @media (hover:none) and (pointer:coarse){ button:focus-visible, a:focus-visible, [role=button]:focus-visible, [tabindex="-1"]:focus-visible{outline:none;} }
+  /* leaving the app */
+  .splash.sp2.bye{z-index:99999; justify-content:center; animation:byeIn .28s ease-out both;}
+  .bye img{width:112px; height:112px; border-radius:28px; box-shadow:0 14px 34px rgba(0,0,0,.3); animation:byeIcon .46s ease-in-out both;}
+  @keyframes byeIn{from{opacity:0;}}
+  @keyframes byeIcon{0%{transform:scale(1.25); opacity:0;} 55%{transform:scale(1); opacity:1;} 100%{transform:scale(.8); opacity:.0;}}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7822,7 +7836,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "c941565425d8", verChecked = 0;
+  var WIRDI_BUILD = "d062d03a48e4", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -8813,7 +8827,9 @@ const EVENING_ADHKAR = [
   if (!lec.pos || typeof lec.pos !== "object") lec.pos = {};
   if (!lec.done || typeof lec.done !== "object") lec.done = {};
   var lecAudio = new Audio(), lecCur = null, lecOpen = null, lecSaveT = 0;
-  lecAudio.preload = "none";
+  var lecReady = false, lecDrag = false, lecAsked = false;   // the place is set / a finger is on the bar / he pressed play
+  lecAudio.preload = "metadata";
+  if (!lec.dur || typeof lec.dur !== "object") lec.dur = {};
   function lecSave(){ saveJSON(STORE_LEC, lec); }
   function lecFind(s){ return LEC_SERIES.filter(function(x){ return x.id === s; })[0]; }
   function lecTime(sec){
@@ -8821,17 +8837,50 @@ const EVENING_ADHKAR = [
     var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
     return toArabicIndic((h ? h + ":" + ("0" + m).slice(-2) : m) + ":" + ("0" + s).slice(-2));
   }
+  function lecUrl(){ return lecCur ? lecFind(lecCur.s).items[lecCur.i].u : ""; }
+  function lecDur(){ var d = lecAudio.duration; return lecReady && d && isFinite(d) ? d : (lec.dur[lecUrl()] || 0); }
+  function lecNow(){ return lecReady ? lecAudio.currentTime : (lec.pos[lecUrl()] || 0); }
+  function lecLoad(s, i){ lecCur = { s: s, i: i }; lecReady = false; lecAudio.src = lecFind(s).items[i].u; }
+  // the place in the lesson, kept now (on pause, on leaving the app, before another lesson)
+  function lecKeep(){ if (lecCur && lecReady && !lecAudio.ended){ lec.pos[lecUrl()] = Math.floor(lecAudio.currentTime); lecSave(); } }
+  // the last lesson is ready in the player, stopped at its place, as soon as the section opens
+  function lecPrime(){
+    var l = lec.last, se = l && lecFind(l.s);
+    if (!lecCur && se && se.items[l.i]){ lecAsked = false; lecLoad(l.s, l.i); }
+  }
+  function lecSeek(t){
+    if (!lecCur) return;
+    var d = lecDur(); t = Math.max(0, d ? Math.min(d - 1, t) : t);
+    if (lecReady) lecAudio.currentTime = t;
+    lec.pos[lecUrl()] = Math.floor(t); lecSave();
+    lecPaint(t);
+  }
+  function lecPaint(t){
+    var d = lecDur(), b = document.getElementById("lecBar"), a = document.getElementById("lecTime"), z = document.getElementById("lecEnd");
+    if (b){ b.disabled = !d; b.max = Math.max(1, Math.floor(d)); b.value = Math.floor(t); b.style.setProperty("--p", (d ? Math.min(100, t / d * 100) : 0) + "%"); b.setAttribute("aria-valuetext", lecTime(t)); }
+    if (a) a.textContent = lecTime(t);
+    if (z) z.textContent = d ? lecTime(d) : "…";
+  }
+  lecAudio.addEventListener("loadedmetadata", function(){
+    if (!lecCur) return;
+    var u = lecUrl(), at = lec.pos[u] || 0, d = lecAudio.duration;
+    if (d && isFinite(d)){ lec.dur[u] = Math.floor(d); lecSave(); at = Math.min(at, Math.max(0, d - 1)); }
+    if (at > 0){ try { lecAudio.currentTime = at; } catch(e){} }
+    lecReady = true;
+    if (!lecDrag) lecPaint(at);
+  });
+  lecAudio.addEventListener("pause", lecKeep);
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) lecKeep(); });
   function lecPlay(s, i){
     var se = lecFind(s); if (!se || !se.items[i]) return;
     if (typeof stopQuranAudio === "function") stopQuranAudio();
     var it = se.items[i];
     if (!lecCur || lecCur.s !== s || lecCur.i !== i){
-      lecCur = { s: s, i: i };
+      lecKeep();
+      lecLoad(s, i);
       lec.last = { s: s, i: i }; lecSave();
-      lecAudio.src = it.u;
-      var at = lec.pos[it.u] || 0;
-      if (at > 5){ var seek = function(){ lecAudio.removeEventListener("loadedmetadata", seek); try { lecAudio.currentTime = at - 3; } catch(e){} }; lecAudio.addEventListener("loadedmetadata", seek); }
-    }
+    } else if (lecAudio.error){ lecReady = false; lecAudio.load(); }   // it failed with no internet: try again
+    lecAsked = true;
     lecAudio.play().catch(function(){ showToast("تعذر التشغيل — تأكد من الإنترنت"); });
     try {
       navigator.mediaSession.metadata = new MediaMetadata({ title: it.t, artist: se.by, album: se.t + " — وِرْدِي", artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }] });
@@ -8839,16 +8888,13 @@ const EVENING_ADHKAR = [
     renderLectures();
   }
   function lecToggle(){ if (!lecCur) return; if (lecAudio.paused) lecPlay(lecCur.s, lecCur.i); else lecAudio.pause(); }
-  function lecSkip(d){ if (lecAudio.duration) lecAudio.currentTime = Math.min(lecAudio.duration - 1, Math.max(0, lecAudio.currentTime + d)); }
+  function lecSkip(d){ lecSeek(lecNow() + d); }
   lecAudio.addEventListener("timeupdate", function(){
-    if (!lecCur) return;
-    var it = lecFind(lecCur.s).items[lecCur.i];
-    if (Date.now() - lecSaveT > 5000){ lecSaveT = Date.now(); lec.pos[it.u] = Math.floor(lecAudio.currentTime); lecSave(); }
-    var f = document.getElementById("lecFill"), tm = document.getElementById("lecTime");
-    if (f && lecAudio.duration) f.style.width = (lecAudio.currentTime / lecAudio.duration * 100) + "%";
-    if (tm) tm.textContent = lecTime(lecAudio.currentTime) + (lecAudio.duration && isFinite(lecAudio.duration) ? " / " + lecTime(lecAudio.duration) : "");
+    if (!lecCur || !lecReady) return;
+    if (Date.now() - lecSaveT > 5000){ lecSaveT = Date.now(); lecKeep(); }
+    if (!lecDrag) lecPaint(lecAudio.currentTime);
   });
-  ["play", "pause", "waiting", "playing"].forEach(function(ev){ lecAudio.addEventListener(ev, function(){ var b = document.getElementById("lecPlayBtn"); if (b) b.textContent = lecAudio.paused ? "▶" : "⏸"; }); });
+  ["play", "pause", "waiting", "playing"].forEach(function(ev){ lecAudio.addEventListener(ev, function(){ var b = document.getElementById("lecPlayBtn"); if (b) b.textContent = lecAudio.paused ? "▶" : "⏸"; var r = document.querySelector("#lecturesBody .lec-item.on .lec-p"); if (r) r.textContent = lecAudio.paused ? "▶" : "⏸"; }); });
   lecAudio.addEventListener("ended", function(){
     if (!lecCur) return;
     var se = lecFind(lecCur.s), it = se.items[lecCur.i];
@@ -8856,7 +8902,7 @@ const EVENING_ADHKAR = [
     if (lecCur.i + 1 < se.items.length) lecPlay(lecCur.s, lecCur.i + 1);   // the next lesson by itself
     else { showToast("تمت السلسلة بفضل الله 🤍"); renderLectures(); }
   });
-  lecAudio.addEventListener("error", function(){ if (lecCur) showToast("تعذر تحميل الدرس — تأكد من الإنترنت وجرّب تاني"); });
+  lecAudio.addEventListener("error", function(){ if (lecCur && lecAsked) showToast("تعذر تحميل الدرس — تأكد من الإنترنت وجرّب تاني"); });
   // the Quran (or any other audio in the app) starts → the lesson pauses
   document.addEventListener("play", function(e){ if (e.target !== lecAudio && !lecAudio.paused) lecAudio.pause(); }, true);
   (function(){
@@ -8876,9 +8922,9 @@ const EVENING_ADHKAR = [
     if (!lecCur) return "";
     var se = lecFind(lecCur.s), it = se.items[lecCur.i];
     return '<div class="lec-player"><div class="lec-now"><small>' + se.icon + ' ' + se.t + ' • ' + toArabicIndic(lecCur.i + 1) + '</small><b>' + it.t + '</b></div>' +
-      '<div class="lec-bar" id="lecBar"><i id="lecFill" style="width:' + (lecAudio.duration ? lecAudio.currentTime / lecAudio.duration * 100 : 0) + '%"></i></div>' +
-      '<div class="lec-ctrl"><button data-lec="back15" aria-label="رجوع ١٥ ثانية">↻ ١٥</button><button class="lec-main" id="lecPlayBtn" data-lec="toggle">' + (lecAudio.paused ? "▶" : "⏸") + '</button><button data-lec="fwd30" aria-label="تقديم ٣٠ ثانية">٣٠ ↺</button></div>' +
-      '<div class="lec-time" id="lecTime">' + lecTime(lecAudio.currentTime) + '</div></div>';
+      '<input type="range" class="lec-bar" id="lecBar" dir="rtl" min="0" max="1" value="0" step="1" aria-label="مكانك في الدرس">' +
+      '<div class="lec-time"><span id="lecTime"></span><span id="lecEnd"></span></div>' +
+      '<div class="lec-ctrl"><button data-lec="back15" aria-label="رجوع ١٥ ثانية">↻ ١٥</button><button class="lec-main" id="lecPlayBtn" data-lec="toggle">' + (lecAudio.paused ? "▶" : "⏸") + '</button><button data-lec="fwd30" aria-label="تقديم ٣٠ ثانية">٣٠ ↺</button></div></div>';
   }
   function renderLectures(){
     var box = document.getElementById("lecturesBody"); if (!box) return;
@@ -8906,9 +8952,11 @@ const EVENING_ADHKAR = [
       });
       h += '<p class="muted" style="font-size:0.72rem;text-align:center;margin-top:8px;">الدروس بتتسمع من موقعها الرسمي — محتاج إنترنت أثناء الاستماع.</p>';
     }
+    lecDrag = false;
     box.innerHTML = h + lecPlayerHtml();
+    lecPaint(lecNow());
   }
-  function openLectures(s){ lecOpen = s && lecFind(s) ? s : null; renderLectures(); scrollTo(0, 0); }
+  function openLectures(s){ lecOpen = s && lecFind(s) ? s : null; lecPrime(); renderLectures(); scrollTo(0, 0); }
   document.getElementById("lecturesBody").addEventListener("click", function(e){
     var b = e.target.closest("[data-lec]"); if (!b) return;
     var a = b.getAttribute("data-lec");
@@ -8923,11 +8971,9 @@ const EVENING_ADHKAR = [
     else if (a === "back15"){ lecSkip(-15); }
     else if (a === "fwd30"){ lecSkip(30); }
   });
-  document.getElementById("lecturesBody").addEventListener("click", function(e){
-    var bar = e.target.closest("#lecBar"); if (!bar || !lecAudio.duration) return;
-    var r = bar.getBoundingClientRect(), ratio = 1 - (e.clientX - r.left) / r.width;   // RTL: right = start
-    lecAudio.currentTime = Math.min(1, Math.max(0, ratio)) * lecAudio.duration;
-  });
+  // the bar: drag it (or tap a place on it); the time follows the finger, the sound moves when it is lifted
+  document.getElementById("lecturesBody").addEventListener("input", function(e){ if (e.target.id === "lecBar"){ lecDrag = true; lecPaint(+e.target.value); } });
+  document.getElementById("lecturesBody").addEventListener("change", function(e){ if (e.target.id === "lecBar"){ lecDrag = false; lecSeek(+e.target.value); } });
 
   // ---------------- The Prophet's ﷺ full lineage up to Ādam, with a sheikh's voice ----------------
   // Its own page (from «الدروس / استمع», beside the Seerah). The names: Ibn Hishām's Sīrah and al-Ḥāfiẓ al-ʿIrāqī;
@@ -12874,8 +12920,17 @@ const EVENING_ADHKAR = [
     var C = window.Capacitor, App = C && C.Plugins && C.Plugins.App;
     if (!C || !C.isNativePlatform || !C.isNativePlatform() || !App || !App.addListener) return;
     document.documentElement.classList.add("wn-app");
-    var lastBack = 0;
+    var lastBack = 0, leaving = false;
+    // leaving: the app's colour and icon come up softly, then it closes
+    function byeBye(done){
+      leaving = true;
+      var o = document.createElement("div"); o.className = "splash sp2 bye"; o.innerHTML = '<img src="icon-192.png" alt="">';
+      document.body.appendChild(o);
+      setTimeout(done, 480);
+      setTimeout(function(){ o.remove(); leaving = false; }, 2000);   // if the phone kept the app open
+    }
     App.addListener("backButton", function(){
+      if (leaving) return;
       if (document.getElementById("ptSheet")){ ptSheetClose(); return; }
       var gift = document.querySelector(".gift-ov");
       if (gift){ closeGift(gift); return; }
@@ -12884,10 +12939,32 @@ const EVENING_ADHKAR = [
       if (history.state){ history.back(); return; }     // a sheet or a home tab opened with its own history step
       if (currentView !== "home"){ goBack(); return; }
       var now = Date.now();
-      if (now - lastBack < 2000){ App.exitApp(); return; }
+      if (now - lastBack < 2000){ byeBye(function(){ App.exitApp(); }); return; }
       lastBack = now;
       showToast("اضغط رجوع مرة كمان للخروج");
     });
+  })();
+
+  // ---------------- every button answers the finger: it sinks a little, then springs back ----------------
+  // (in place of the phone's own grey square). The «scale» property is apart from «transform», so nothing moves.
+  (function(){
+    if (!Element.prototype.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var cur = null;
+    function up(){
+      var c = cur; cur = null; if (!c) return;
+      setTimeout(function(){
+        c.down.cancel();
+        c.el.animate([{ scale: c.k }, { scale: 1 + (1 - c.k) * 0.35, offset: 0.55 }, { scale: 1 }], { duration: 240, easing: "ease-out" });
+      }, Math.max(0, 80 - (Date.now() - c.t)));   // a quick tap is seen too
+    }
+    document.addEventListener("pointerdown", function(e){
+      up();
+      var b = e.target.closest && e.target.closest("button, [role=button], a.btn");
+      if (!b || b.disabled || b.classList.contains("tb-btn")) return;
+      var w = b.offsetWidth, k = w > 220 ? 0.975 : w > 90 ? 0.94 : 0.86;
+      cur = { el: b, k: k, t: Date.now(), down: b.animate([{ scale: 1 }, { scale: k }], { duration: 80, easing: "ease-out", fill: "forwards" }) };
+    }, true);
+    ["pointerup", "pointercancel"].forEach(function(ev){ document.addEventListener(ev, up, true); });
   })();
 
   // ---------------- «قيّمنا» على جوجل بلاي ----------------
