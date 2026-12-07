@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-AY39zlPJj05TjtP8TIp9XZ4oeur8Zrqw5f6E96vj8LQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-GB4BabLo4W/fTvdKyR40k/lAESxplf/0JxrRHE9IzJk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1325,12 +1325,6 @@
   .asma-by{font-size:.9rem; margin:6px 0 2px; color:var(--teal-deep, #0A5A4D); font-weight:700;}
 
   /* ---- Rajab: the benefit of the day on the home screen ---- */
-  .rajab-card{border:1px solid rgba(176,138,46,.35); background:linear-gradient(135deg, rgba(246,237,210,.55), rgba(255,255,255,0) 70%), var(--paper-2);}
-  .rajab-card .rj-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
-  .rajab-card .rj-badge{font-size:.8rem; font-weight:700; color:var(--gold, #A57C26); background:var(--gold-tint, #F6EDD2); border-radius:99px; padding:3px 10px;}
-  .rajab-card .rj-share{border:0; background:none; font-size:1.05rem; cursor:pointer;}
-  .rajab-card .rj-title{font-weight:800; font-size:1.05rem; color:var(--teal-deep); margin-bottom:4px;}
-  .rajab-card .rj-text{font-family:"Amiri", serif; font-size:1.08rem; line-height:2;}
 
   /* ---- a small card to pray for Fatima Ahmed and Hamed Abdel-Fattah (Wirdi only) ---- */
   .rahma-card{margin:0 0 14px; padding:10px 14px; border-radius:16px; background:var(--paper-2); border:1px solid var(--paper-3); font-size:.9rem;}
@@ -1406,8 +1400,23 @@
   #view-mushaf .mushaf-page.ml-sheet{position:absolute; left:0; top:0; z-index:2; display:flex; align-items:center; justify-content:center; will-change:transform;}
   .ml-sheet span{font-family:"Amiri",serif; font-size:2rem; color:#C9B27A;}
   body.ts-mode .ml-ready .ml-wrap{opacity:0;}
+  /* Rajab and Shaban in the same card as Ramadan */
+  .rm-left{position:relative; display:inline-block; margin:2px 0 6px; padding:4px 14px; border-radius:99px; background:rgba(255,226,154,.14); border:1px solid rgba(255,226,154,.35); font-size:.84rem;}
+  .rm-left b{color:#FFE29A;}
+  .rm-month{padding:12px 14px; border-bottom:1px solid var(--paper-3);}
+  .rm-month-x{font-family:"Amiri",serif; font-size:1.08rem; line-height:2;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7860,7 +7869,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "893f8aa82196", verChecked = 0;
+  var WIRDI_BUILD = "24f77d761475", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -10283,9 +10292,16 @@ const EVENING_ADHKAR = [
     }
     box.innerHTML = h;
   }
+  function rmMonth(st){ return st.phase === "before" && typeof SHABAN_29 !== "undefined" && SHABAN_29 ? monthDay(rmNow()) : null; }   // (rajab.js)
+  function rmMonthHtml(m){
+    return '<div class="rm-month"><div class="rm-dua-t">🌿 ' + m.t + '</div><div class="rm-month-x">' + m.text + '</div>' +
+      '<div class="rm-dua-f"><small>' + (m.ref || "") + '</small><button type="button" class="rm-sh" data-rmh="share" aria-label="شارك">📤</button></div></div>';
+  }
   function rmHeroHtml(st, big){
+    var mo = rmMonth(st);
     var h = '<div class="rm-hero' + (big ? ' big' : '') + '"><div class="rm-lanterns" aria-hidden="true">' + RM_LANTERN + RM_LANTERN + RM_LANTERN + '</div>';
-    if (st.phase === "before") h += '<div class="rm-k">' + (st.left <= 30 ? "رمضان على الأبواب — باقي" : "باقي على رمضان") + '</div><div class="rm-big">' + rmDays(st.left) + '</div><div class="rm-s">' + st.start.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }) + ' بإذن الله، والعبرة برؤية الهلال<br>اللهم بلّغنا رمضان 🤍</div>';
+    if (mo) h += '<div class="rm-k">شهر ' + mo.name + '</div><div class="rm-big">اليوم ' + rmNum(mo.d) + '</div><div class="rm-left">🌙 باقي على رمضان <b>' + rmDays(st.left) + '</b></div><div class="rm-s">' + st.start.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }) + ' بإذن الله، والعبرة برؤية الهلال</div>';
+    else if (st.phase === "before") h += '<div class="rm-k">' + (st.left <= 30 ? "رمضان على الأبواب — باقي" : "باقي على رمضان") + '</div><div class="rm-big">' + rmDays(st.left) + '</div><div class="rm-s">' + st.start.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }) + ' بإذن الله، والعبرة برؤية الهلال<br>اللهم بلّغنا رمضان 🤍</div>';
     else if (st.phase === "ramadan") h += '<div class="rm-k">رمضان كريم 🌙</div><div class="rm-big">اليوم ' + rmNum(st.day) + '</div><div class="rm-s">' + (st.day > st.days - 10 ? "العشر الأواخر — تحرَّ ليلة القدر ✨" : "من " + rmNum(st.days) + " يوم") + '</div>';
     else if (st.phase === "eid") h += '<div class="rm-k">عيد مبارك 🎉</div><div class="rm-big">تقبّل الله منا ومنكم</div><div class="rm-s">الله أكبر الله أكبر، لا إله إلا الله، والله أكبر الله أكبر، ولله الحمد</div>';
     else h += '<div class="rm-k">شهر رمضان</div><div class="rm-big">' + (st.start ? "باقي " + rmDays(st.left) : "") + '</div>';
@@ -10444,13 +10460,22 @@ const EVENING_ADHKAR = [
       card.addEventListener("click", function(e){
         var b = e.target.closest("[data-rmh]"); if (!b) return;
         var a = b.getAttribute("data-rmh");
+        if (a === "share"){
+          var m = rmMonth(rmState()); if (!m) return;
+          var q = /^﴿/.test(m.text);
+          shareSheet("🌙 " + m.t + "\n\n" + m.text + (m.ref ? "\n" + m.ref : ""), { kicker: "🌙 " + m.t, body: m.text.replace(/^﴿\s*|\s*﴾$/g, ""), ref: (m.ref || "").split(" — ")[0], quran: q, foot: "شهر " + m.name + " — اللهم بلّغنا رمضان 🤍" });
+          return;
+        }
         if (a === "go") khatmGo(); else rmOpen(a);
       });
-      var after = document.getElementById("momCard") || document.getElementById("dadCard") || document.getElementById("helloCard");
+      var after = document.getElementById("helloCard");   // right under «السلام عليكم»
       if (after) after.insertAdjacentElement("afterend", card); else home.insertBefore(card, home.firstChild);
     }
     card.hidden = false;
-    var h = st.phase ? rmHeroHtml(st, false) : "";
+    // always the first one under «السلام عليكم» (the bookmark and Rajab cards come after it)
+    var hi = document.getElementById("helloCard"); if (hi && hi.nextElementSibling !== card) hi.insertAdjacentElement("afterend", card);
+    var h = st.phase ? rmHeroHtml(st, false) : "", mo = rmMonth(st);
+    if (mo) h += rmMonthHtml(mo);
     if (st.phase === "ramadan"){
       var t = rmFastTimes();
       if (t) h += '<div class="rm-home-times"><span>الإمساك <b>' + to12h(t.imsak) + '</b></span><span>الإفطار <b>' + to12h(t.iftar) + '</b></span>' + rmCountdown() + '</div>';
@@ -10566,29 +10591,26 @@ const EVENING_ADHKAR = [
     return [{ id: 9700 + (di || 0), at: new Date(date.getFullYear(), date.getMonth(), date.getDate(), 9, 30, 0),
       title: "🌙 رجب — " + r.it.t, body: tx.text + (tx.ref ? "\n— " + tx.ref : "") }];
   }
-  // the home screen card
-  function rajabCard(now){   // (now: a date to show — for testing; normally today)
-    var old = document.getElementById("rajabCard"), r = rajabDay(now || new Date());
-    if (!r){ if (old) old.remove(); return; }
-    var tx = rajabText(r.it, false), el = old || document.createElement("div");
-    el.id = "rajabCard"; el.className = "hf-card rajab-card";
-    el.innerHTML = '<div class="rj-top"><span class="rj-badge">🌙 شهر رجب • اليوم ' + toArabicIndic(r.d) + '</span>' +
-      '<button type="button" class="rj-share" aria-label="مشاركة">📤</button></div>' +
-      '<div class="rj-title">' + r.it.t + '</div><div class="rj-text">' + tx.text + '</div>' + (tx.ref ? '<div class="dua-ref">' + tx.ref + '</div>' : '');
-    if (!old){
-      var hello = document.getElementById("helloCard");
-      if (hello) hello.insertAdjacentElement("afterend", el);
-      el.addEventListener("click", function(e){
-        if (!e.target.closest(".rj-share")) return;
-        var cur = rajabDay(new Date()); if (!cur) return;
-        var t = rajabText(cur.it, false), msg = "🌙 " + cur.it.t + "\n" + t.text + (t.ref ? "\n— " + t.ref : "");
-        if (navigator.share) navigator.share({ text: msg }).catch(function(){});
-        else if (navigator.clipboard) navigator.clipboard.writeText(msg).then(function(){ showToast("اتنسخ ✓"); });
-      });
-    }
+  // ---- Shaban: a benefit a day too (texts and numbers checked against the books: al-Bukhari, Muslim, an-Nasa'i) ----
+  var SHABAN_DAYS = [
+    ["شهر يغفل عنه الناس", "ذَلِكَ شَهْرٌ يَغْفُلُ النَّاسُ عَنْهُ بَيْنَ رَجَبٍ وَرَمَضَانَ، وَهُوَ شَهْرٌ تُرْفَعُ فِيهِ الأَعْمَالُ إِلَى رَبِّ الْعَالَمِينَ، فَأُحِبُّ أَنْ يُرْفَعَ عَمَلِي وَأَنَا صَائِمٌ", "النسائي (٢٣٥٧) وحسّنه الألباني"],
+    ["صيام شعبان", "وَمَا رَأَيْتُهُ أَكْثَرَ صِيَامًا مِنْهُ فِي شَعْبَانَ", "البخاري (١٩٦٩) ومسلم (١١٥٦) — عن عائشة رضي الله عنها"],
+    ["قضاء ما عليك", "كَانَ يَكُونُ عَلَيَّ الصَّوْمُ مِنْ رَمَضَانَ، فَمَا أَسْتَطِيعُ أَنْ أَقْضِيَ إِلاَّ فِي شَعْبَانَ", "البخاري (١٩٥٠) ومسلم (١١٤٦) — عن عائشة رضي الله عنها"],
+    ["على قد ما تطيق", "خُذُوا مِنَ الْعَمَلِ مَا تُطِيقُونَ، فَإِنَّ اللَّهَ لاَ يَمَلُّ حَتَّى تَمَلُّوا", "البخاري (١٩٧٠)"]
+  ];
+  var SHABAN_28 = ["قبل رمضان بيوم أو يومين", "لاَ يَتَقَدَّمَنَّ أَحَدُكُمْ رَمَضَانَ بِصَوْمِ يَوْمٍ أَوْ يَوْمَيْنِ، إِلاَّ أَنْ يَكُونَ رَجُلٌ كَانَ يَصُومُ صَوْمَهُ فَلْيَصُمْ ذَلِكَ الْيَوْمَ", "البخاري (١٩١٤)"],
+    SHABAN_29 = ["رؤية الهلال", "صُومُوا لِرُؤْيَتِهِ، وَأَفْطِرُوا لِرُؤْيَتِهِ، فَإِنْ غُبِّيَ عَلَيْكُمْ فَأَكْمِلُوا عِدَّةَ شَعْبَانَ ثَلاَثِينَ", "البخاري (١٩٠٩)"];
+  // ---- the one card under «السلام عليكم» (ramadan.js draws it): in Rajab and Shaban it carries the month, its day
+  // and the day's benefit, with the days left until Ramadan → { name, d, t, text, ref }, or null in other months ----
+  function monthDay(date){
+    var r = rajabDay(date);
+    if (r){ var tx = rajabText(r.it, false); return { name: "رجب", d: r.d, t: r.it.t, text: tx.text, ref: tx.ref }; }
+    var h = rmHijri(new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12));
+    if (!h || h.m !== 8) return null;
+    var all = SHABAN_DAYS.concat(RM_VIRTUES), it = h.d === 28 ? SHABAN_28 : h.d >= 29 ? SHABAN_29 : all[(h.d - 1) % all.length];
+    return { name: "شعبان", d: h.d, t: it[0], text: "«" + it[1] + "»", ref: it[2] };
   }
-  (function(){ var rh = renderHome; renderHome = function(){ var r = rh.apply(this, arguments); try { rajabCard(); } catch(e){} return r; }; })();
-  setTimeout(function(){ try { rajabCard(); } catch(e){} }, 0);
+  setTimeout(function(){ try { rmHomeRender(); } catch(e){} }, 0);
   // the settings: on / off, under the other reminders
   (function(){
     var sec = document.getElementById("notifToggle"); sec = sec && sec.closest(".settings-section"); if (!sec) return;
