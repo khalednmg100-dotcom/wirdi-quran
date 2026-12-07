@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8ZnMvJPDH6clW6dFW2MyadtVF7jknTEWbh+kn1e7QKw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jP2U+FUBt1NH8Z/9vCc0wjYsXrDV+dNAArSsqUx8jKs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1398,8 +1398,28 @@
   .bye img{width:112px; height:112px; border-radius:28px; box-shadow:0 14px 34px rgba(0,0,0,.3); animation:byeIcon .46s ease-in-out both;}
   @keyframes byeIn{from{opacity:0;}}
   @keyframes byeIcon{0%{transform:scale(1.25); opacity:0;} 55%{transform:scale(1); opacity:1;} 100%{transform:scale(.8); opacity:.0;}}
+  /* turning a page: the neighbours wait beside the screen, already painted; every turn is the same slide */
+  #mushafViewport{overflow:hidden; overflow:clip; touch-action:none;}
+  #view-mushaf .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow){will-change:transform; transition:none;}
+  .mushaf-page.ml-ready{contain:layout style paint;}
+  .mushaf-page.ml-ready.ml-side, .mushaf-page.ml-ready.ml-drag{visibility:visible;}
+  #view-mushaf .mushaf-page.ml-sheet{position:absolute; left:0; top:0; z-index:2; display:flex; align-items:center; justify-content:center; will-change:transform;}
+  .ml-sheet span{font-family:"Amiri",serif; font-size:2rem; color:#C9B27A;}
+  body.ts-mode .ml-ready .ml-wrap{opacity:0;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7836,7 +7856,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "d062d03a48e4", verChecked = 0;
+  var WIRDI_BUILD = "451376935c55", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -11383,7 +11403,23 @@ const EVENING_ADHKAR = [
     if (p < 1 || p > 604 || qcfState[fam] || typeof FontFace === "undefined") return Promise.resolve(qcfState[fam] === "ok");
     qcfState[fam] = "loading";
     var f = new FontFace(fam, "url(" + QCF_BASE + (tj ? "v4/colrv1/woff2/p" : "v2/woff2/p") + p + ".woff2)", { display: "block" });
-    return (qcfWait[fam] = f.load().then(function(){ document.fonts.add(f); qcfState[fam] = "ok"; return true; }, function(){ qcfState[fam] = "fail"; return false; }));
+    return (qcfWait[fam] = f.load().then(mlQuiet).then(function(){
+      document.fonts.add(f); qcfState[fam] = "ok"; qcfKept.push({ p: p, fam: fam, f: f });
+      qcfTrim();
+      return true;
+    }, function(){ qcfState[fam] = "fail"; setTimeout(function(){ if (qcfState[fam] === "fail") delete qcfState[fam]; }, 8000); return false; }));   // (no internet: asked again later)
+  }
+  // a page is moving under the finger (or sliding): work that would make it stutter waits for the end of the move
+  var mlBusy = false, qcfKept = [];
+  function mlQuiet(){ return new Promise(function(res){ (function look(){ if (mlBusy) setTimeout(look, 40); else res(); })(); }); }
+  // a long reading does not pile up hundreds of fonts: past 40, the oldest ones far from the page are dropped
+  function qcfTrim(){
+    if (qcfKept.length <= 40) return;
+    for (var i = 0; i < qcfKept.length - 12; i++){
+      var k = qcfKept[i];
+      if (k.p === 1 || Math.abs(k.p - mushafPageNum) < 8 || (typeof msc !== "undefined" && msc && msc.el && !msc.el.hidden)) continue;
+      document.fonts.delete(k.f); delete qcfState[k.fam]; delete qcfWait[k.fam]; qcfKept.splice(i, 1); return;
+    }
   }
   function qcfPages(p){   // every font a page needs (a few words are drawn with a neighbouring page's font)
     var out = [p];
@@ -11395,21 +11431,7 @@ const EVENING_ADHKAR = [
     Promise.all(qcfPages(p).map(function(x){ return qcfLoad(x); })).then(function(ok){
       var shown = document.querySelector("#mushafPageContent .ml-qcf"), want = qcfTajweed();
       if (ok.every(Boolean) && currentView === "mushaf" && mushafPageNum === p && (!shown || shown.classList.contains("ml-tajweed") !== want)) renderMushafPage();
-      qcfAhead(p);   // the next pages are ready before the swipe
     });
-  }
-  // the neighbouring pages' fonts, one after the other and a moment later: adding a font makes the browser
-  // re-check the whole page, so several at once (or right while the page is drawn) froze weak phones
-  var qcfAheadT = 0;
-  function qcfAhead(p){
-    clearTimeout(qcfAheadT);
-    var todo = [];
-    [p + 1, p - 1, p + 2].forEach(function(n){ if (n >= 1 && n <= 604) qcfPages(n).forEach(function(x){ if (!qcfState[qcfFam(x)] && todo.indexOf(x) === -1) todo.push(x); }); });
-    var next = function(){
-      if (!todo.length || mushafPageNum !== p) return;
-      qcfLoad(todo.shift()).then(function(){ qcfAheadT = setTimeout(next, 250); });
-    };
-    qcfAheadT = setTimeout(next, 400);
   }
   // the coloured / black looks: a few seconds after the app opens, the fonts of the last page read (its neighbours,
   // and the bookmark) are loaded, so opening the mushaf shows the real page at once — not a stand-in page that is
@@ -11422,35 +11444,36 @@ const EVENING_ADHKAR = [
     var next = function(){ if (list.length) qcfLoad(list.shift()).then(function(){ setTimeout(next, 150); }); };
     next();
   }, 2500);
-  // ---- turning a page (replaces the first version of mushafGoTo, which faded the page out for 200 ms, then drew
-  // the new one, then faded it in: about half a second per page) — the new page is drawn at once and slides in.
-  // On the coloured / black looks, if the page's fonts are not here yet, it waits for them a moment (at most
-  // 0.7 s) instead of drawing a stand-in page that is redrawn right after.
-  var mlTurnAsk = 0, mlNoSlide = false;
+  // ---- turning a page ----
+  // One movement for every turn — a swipe, the arrows, the slider: the page slides out and the new one slides in
+  // beside it (mlSlide, below). mlShow then makes it THE page. When its font is still on the way the clean sheet
+  // that slid in stays (with the page's number) until the font is here: no stand-in text that changes a moment later.
+  var mlTurnAsk = 0, mlWant = null;   // mlWant: the page in front, still being drawn
   function mushafGoTo(newPage, dir){
+    // (quick taps on the arrow: the page still sliding in counts, so «one more» is from there)
+    if (mlFlush){ var more = newPage - mushafPageNum; mlFlush(); if (Math.abs(more) === 1) newPage = mushafPageNum + more; }
     newPage = clamp(newPage, 1, 604);
     if (newPage === mushafPageNum) return;
-    cancelQueueIfSurahLeft(newPage);
-    var ask = ++mlTurnAsk, el = document.getElementById("mushafPageContent");
+    mlSlide(newPage, newPage > mushafPageNum ? 1 : -1, 0);
+  }
+  function mlShow(n, sheet){
+    var ask = ++mlTurnAsk, done = false; mlWant = null;
+    cancelQueueIfSurahLeft(n);
+    mlDir = n > mushafPageNum ? 1 : -1;
+    mushafPageNum = n;
     var draw = function(){
-      if (ask !== mlTurnAsk) return;   // a newer turn came first
-      mlDir = newPage > mushafPageNum ? 1 : -1;
-      mushafPageNum = newPage;
-      renderMushafPage();
-      el = document.getElementById("mushafPageContent");   // (may be the layer that was waiting)
-      el.classList.remove("turn-next", "turn-prev");
-      var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (el.animate && !still && !mlNoSlide){
-        try { el.animate([{ transform: "translateX(" + (dir > 0 ? 26 : -26) + "px)", opacity: 0.45 }, { transform: "none", opacity: 1 }], { duration: 170, easing: "ease-out" }); } catch(e){}
-      }
+      if (done) return; done = true;
+      if (mlWant && mlWant.ask === ask) mlWant = null;
+      if (ask === mlTurnAsk && mushafPageNum === n) renderMushafPage();
+      if (sheet) sheet.remove();
     };
-    if (mushaf15On() && mushafStyle() !== "red" && !qcfReady(newPage)){
-      var done = false, go = function(){ if (!done){ done = true; draw(); } };
-      Promise.all(qcfPages(newPage).map(function(x){ return qcfLoad(x); })).then(go);
-      setTimeout(go, 700);
-      return;
-    }
-    draw();
+    var real = document.getElementById("mushafPageContent");
+    if (sheet && mushaf15On() && mlLayersOk(real) && (mushafStyle() !== "red" || mlFontReady())){
+      // not drawn yet (quick turns): the worker draws it first, in short pieces — the finger is never held up
+      mlWant = { p: n, ask: ask, done: draw };
+      mlWarm(n);
+      setTimeout(draw, 5000);
+    } else draw();
   }
   // ---- the size of each line, worked out WITHOUT asking the browser to lay the page out ----
   // A full line is a little wider than the page at the page's size, so most lines get their own (slightly smaller)
@@ -11462,13 +11485,20 @@ const EVENING_ADHKAR = [
     var k = fam + "|" + t, w = mlWMemo[k];
     if (w === undefined){
       if (!mlWCtx) mlWCtx = document.createElement("canvas").getContext("2d");
-      mlWCtx.font = "100px " + fam; w = mlWMemo[k] = mlWCtx.measureText(t).width;
+      if (mlWCtx._fam !== fam){ mlWCtx.font = "100px " + fam; mlWCtx._fam = fam; }   // (setting it is the slow part)
+      w = mlWMemo[k] = mlWCtx.measureText(t).width;
     }
     return w;
   }
+  // The King Fahd page fonts: the width of every line, read once from the fonts themselves (hmtx; two base-36 digits
+  // per line = em × 50). Their letters are drawn with so many points that measuring one page on a phone's canvas
+  // froze it for a third of a second.
+  var QCF_W = "009acygfgpfvch7c,0000cogagkg5ch7i,lulolhlqlmlelpibn4njlulmlslplu,lklklgp4l2ktlwlrizlqlojqmkkpo8,liljlpjfk3l0k0mamulsl3m9kpmwov,k3kjlgmhl1kcn2l5n4kpmdlgl8mznx,lnlnlxluj4o1j0kqpkltljlulwmuko,lnlxlplllmlwlrigoxovlnjxkgmll1,o2p2kfkqkfkujrlpo5mbkkjdlllplz,kilakjoan3k7lllglgp6kxp2jyiyjp,lqlylklkmukklplrlllrlokdlplsn3,lqlqlwlglglop5hxlklpj5o1lxltlq,lrlnljlolkizjsnhlsl7m2mgnqjqnv,p4loixjhmqlkkalkmujtlxmvlghypc,ljk2n7ionjkzp5k0lqltm1ltitomlp,lplklqovlyn5jvhsj5mxixmeoeljlp,llohliiullhvp2lko6ocj2mdhxk3n2,llmzowm4najnkqhrllloowmtkoi5lv,mvmvm5ltk8k3lmlimckrlhj3lvo5lr,lqlnlqjdnxkkmwlnlkn3k5lploi3pk,lslrlkkbmwnwjglhlmmvkmnak7lulo,ljlllililllgolinlgo1m4m9n9isjq,ndlco5k4kslcnjn9j1m9gojtmemaob,lnlokomnlpljj0o0lglqiponlkkomj,lslmlmkcjpluoalnlqlflnlhlvlnlu,nvjfljlmlnlmjxnelhlolklllrjrnk,omlzi0lllqlilplplplojkkikzkrr2,llljlkpik0n1lni3okk9k2lklrljlj,o2mimcoznvkajzm4m8imkdmbl3mxg7,lulrltlllulrlflvm1lrlslnnxj9lv,ntlnmxjtjplglmlflolginlzklm1om,lfo6m7njmelem3m2n0jyj5hrlglplk,llngk0lslkljlklnn7kblsn9k3lmlr,m6oqipn8mzmojtmhknjflii4milep3,lnlln5mklan1lvmwlhl5j5qekbhqlm,lklslniblunxmfloj7n0myltjynflu,mgn0m8j0kkmzlplpjao2lpkemulrm3,lklrlylplmlmlllmlrosn7k7leiklw,lplplkp3l6k4k9lolnlpmykdkjmylz,nfl6k3lglmkan8p2mqj4jolxlolpm0,luoan3mklqjioykjkkksnjjui4hspb,lkljkimwlnlolqlmmwmkkrkekcj5py,lslilnlnljlllpmzo1odluiqhglqlq,lnlglqmwk9p5lbm1kpmllommmahqki,lqlmljkkmvp8lrk9jjodlbj1mmkklo,lolgpln3nulelon8ipjim1jqjilolm,lmlpowjuk8mokhlslmlqlmlllolum0,lolklplpllljlllqlulilmlqlllnlw,lslolwlrlmlsjurskbinlmlln1o3hr,0000lllpn7m5jhlqoxleldnzmkjuia,lolqpqnejhmfm1mukakzjqjjobmthw,nuj7k2r0jmmfm6o6olj0o6m0j6jai0,lilqopiolyk4llmllllpngjwlnnijw,ltkhn4odj4lylullndk4ltlqlvlnlt,lqltnakhlglnlilklplhjlloj2o3o1,lzlqn3lonpjtk1lllplllllmljlrlt,llgdm8lgn5m6mij4l9o3mqojm3nqhr,lumyomjskzgrlilfp1r2lvlzk7hflp,ljlmlqlrlpnnjelkn5npjgmumykxj6,ljkbmvljllpuohmajen2mkm4jek6hk,lnjslekrldnhnglolpliljlxlklrlu,liljlnlnlllmlnlnlplgljlglnjnnv,lrlslritohnlnclzitkeljlrlkllll,lulijlivk9oqoqlknlm0nxjvo5jkj8,kin1lhlhljlnlmmtnpm7n9m9i3jelo,kelindlllklin1k6pdl3kymkm9lyhv,lalmlojgnwkwl0jhm9oklqllj1lqog,lrlplolnlolslnlnjvnblrjfk2miot,llmvkflllhlglklpk4mwlmlmlsk3my,lmlmlolglmlslmlim5l3lgmvmykck8,kan5lklklflolllhlqjnn9lnjdnuln,lplpiqkkmpklm0kwnyj0qkj8oelslm,lelclklalcjzlmkellnaldivmalpne,lnlklkkamzllmqocncknmhk0lth5lo,lklpkcmxlqlrlllnlnlplklklkkcn0,lnlkljlllrlkljlhlln1mej6lhlt00,00lplllyltlrlklhlplnlylklnlllz,ltlklglilkk4nbkpmklklokhlgn2lq,lgliljlilllmlmllndpbk8kujbnsib,jakjnvjcnun1oui9lnlnlmlplwlilm,lnloleialzllj1qwlqlnlmk0lqlkmz,lhljlqjnnklnlnmwk5llllipojlmlm,lllrismfmpmjlglslolmlmljlllklv,kgk1ogljlljdnzofn0kri7q0m0iak5,jrnhlrlolnlmlflvk3nalklqmtkilt,lolklklllklqlflslnlilolnlklsly,lrlilrlskfmujvjklzkpmqpblqlqll,lolhlilllmlhlrlrljljlslkljkmmj,lmlonglan4m3iblplko9itnrjfizof,lmlqjhk8lsmemclhlylalhl1m6m5oc,lkihl4p1olirjamnn9ljlhlnlllrm1,lmlrloj4milfjxm9n8n2lvllpnhxlq,llnumsi0kaino4izlhm7ozlilnlill,lolslklrlolnlplllvjdmilpm1mslp,lmlrhxp9lnljlglslhlokdmyo4kskf,ltlllmozlejwk7lglpodm8j8lykelo,ldlhltlplkleo9itkbn5llkaihnioa,irn5mylklnlplqllmikslllmlpihov,llq6k6itiblelgl1oomrmqlgkkkhmu,k2kpmcnklllplmk2ndlilklklllslx,mup8kklal6l9lelinll6ickoltlqm0,lalmlniokckgl3nljnlqkzl3n7oqnq,lolwj6lznjlilnlkllloogj8nbk4m1,lkljljlkljlmlohmm9lalxm7jtoao4,kalmmznbk2ljlllrlnlflglqmrjsmn,lokdmllhlv0000isoiljlklwi8l7pq,k8mwlukiklkgkbmennmvl2nblklklu,lklnlloxkmjdlqlplmo8ksk0lhlolk,liljlllkhun6nqlhljjpjykzlcpzlo,i4ovlkjtn7iekakelgl3mhlwm4lvpy,lmlilplnlilklilklls1mqj4gqjtni,lhjymylmlnj4o9lmlplplklmlhlmlt,lmlllmlglpozialjlllmjbnujnnels,lqlmpdkan8m8kdldlpijlnpokbjtkl,ljlmlnpqjglimcn4hnlqoeiwlmlpll,n1ncmdm0mmkrhwllnhjsn9jxlqlzls,lllkj9kyitklkhosm3mqmilrmlo0m1,lslumxkllojzn9lmlplklsm0ltn8k7,lmlsn4qsm0o9m0lylzmtknj7gojvka,ibjpg8k7mwkqjvlxhvhjh1fze6hkkl,gjg4h6lxltifiwpfo6jjpdnilrjrnz,pynpjtkyn3lwn8m5ozlplnlklelnlr,o1ngp3uxn1l0lmuio1o6ngqem8pvlq,o5krk0lqlhlllilllik7mpmrhmmko3,iiorlrlkloljlklmn6lfk9kll3n6lz,kkmvlilnlknbjmljpkj6nek5kilflm,ltlklklplhjtkykrm0lumul7l8mwn6,0000ljlilrlqlolmmom9k0lplqlplv,lniukzk5m1ngkvmtqmkkk0jqjxnpnl,loj6loixlhlak2k8lvmhmooeleoao1,lplqlololtlsn4k8lhluo1j1lolklw,lkltlrlulln4jylimjkuq1knipizoo,lulplnlqltlnlklqlnlojtnnlololw,lplullljlvmsn4k0kdnak0hhnokapl,lkkjmvlllmlknpjmkgmyjimyl1ntlt,lii5njn4llork6ofp7lhjci7jflnlp,lmlompltk3lllqmikilklllsikm6ob,lhlmlsj1kop5mpkelylglrp5mwj7jb,llocn0m2m9kplco6l3hxlplkmtlaj2,lelplnlolqlmjvnej9lpnslxi1kzq1,hzkel3ojl1m4k7mkktlnlpltltoals,leo3lllym8iejcnvosl8lxiolljgny,llosjmkfp1julhlakslnlhlsllj1o7,ncmoikllo5ljnhm9nlnes1q4o0nlp0,knkeo2ifjjlmkejjkbgxigdxjsljlr,ino6ljhrmrkzk8mhkcnhlnkikbl9rm,lfljlrlhlnlhlklllklkn4jxlmiqon,lglslqlolklinxj8ljlmn2kzkehopo,lmlllglwlmljlkleljlolpo5ktjylw,jfnklflilhlplpmwkklplooqilkqmb,0000lilwmtn9m9i4ltljlrlmmrnsic,lmlmlolvlqlllololilhoej1llkkmv,mvlckso6mcifowodkwlcizj9nvnnhm,ldlplnlmlmn1mbksknjmmin6lulnlt,lkn5k6mskhnso9j4jghlldmxm8ntlt,p5o5n5mfo7l5o2l8kmknixkvgpjblr,ntlym9nllpjpo1nxkikkjjhsjanvlr,lnlwlnlhjgmomlmwotkem9ocjml1i3,ktmhlklmjcmsmhlfldlilhlriolaom,liliovielglgldlimrkclolnlnlrlo,lionlojtkdial7kmn1mrimjwofldp2,lblrk7n6lilolkivmbj9m8kbnjlooc,lhljnlmhmlkdmijbnvjlk4kimnlpli,jgnxldlslumskilmlplklolpisoblm,lhppm7lem3nalwn5jskll2lpgslnlp,lnpelnkjpqm2knmek5ltjdk7ksmkhv,mxoynnjpgrlfn3k6lilglmnnlfm5jc,lililglkljk5kmnro1ivlor1kkkvhm,lnllliljhwiwmjmtowj0mjmlmslqlq,mnkaljlklplmlelilmmtkclkljjqn3,o2j6lmnojfmrmulakem6jllnllhgpd,ltlmlikglkjjk2iflymlqfn0lhlqlq,lclulmlhlloom2k4jjlnlaljlmlvlf,hjo6likajskmjzl7kzmam8oropl2nc,lemxkhljlclolelmlrlnixkmldl4pl,mwluk3o9kik6lolclhljljlglqlgm1,0000lilflblnlnljllljnpjmj8mumv,lplglklfnlkumykjk0ljlfldlllllq,ldlflgk5mzo4lfjblulrliljljljlp,lflglmlhlillo5l1ngk7khjzlfjgnu,lhlglhlklildlglilllhliljlglilp,lclflalglgldlildlhljlelmlklklq,pvl5h9nfjjlkodiklmjymxlilkm1lp,oainlkltmvmajpjxn1mskelclijmnt,lmlnk5n0llljlklelonxmakikclyk0,lllmk3mxlkljlmlildliinkvo5n1lt,00lllhlllolelijykcollnjel2leox,ickto9lcmyk5mpk8m0pvlgmnk9i6ls,ljipncjbm7hyl8k8kllekfovngn2p0,ljljlmlfllrvo9jlnki9mgifnojzib,oaimlcnfjop1nbn9lkj9kuhzlglblm,knjxnxlalliimkkzntlglfjqndlilt,pmp4m0kqr2m2kklbl8l9iaj3k5h6lk,lnn1qunfn9kolnj8mzlnitjehwljlm,ldipj1k9k7knjulojekalvpio4oeq0,lgmxkai1nxmfi2ldi7mtnujom0njop,ldk8mrkemmlrlclklilklflihpmaok,jknmljlhlgleisl5owlmlkmskclpli,lmivm5nwlglmixpdommgkxizjgigow,lslfi9lhlrmno8lhlqlelllqlwlilj,lilhlflknhlul6jnldlklglflclkli,mvk7i5n3nelilhlej0o1otieixmln8,lllklflklklilhmwkekomllmllkbn4,lilnq6jrlzhylhljlfmskclmlflllq,lllglnmrntlbkzoklgmuoaiuiqjqja,lnlqlhlilqphm0k2klkykilolylglo,lumkmxpghrmjk0mym7niidixlmln00,00lbo1m5lumqimjypqkpiilelklmld,lllriulboimzk7lgifoilhlhlklmlq,lnmtm0mwmolljjjhleljoxidlhlnlq,mmkmljlinbkxkhljlpnaq1hzjajknr,ldlln8mrjeljlolmlokcmwlnnljplo,lolulnlpo6m4l7lhk9msjnlnjrnqlq,hwinm9nzp6lmlklllolslllqlclnls,lmlmlilplplolllfn3k1lslolplmls,knmundjylolcjknmllljlhmskqlslt,nrm9kuklkiljliljlfiqoglnlmlrlw,lplllkljllllnwonjdlfkrjflpltlv,lmiqlso9lflnmqo8nylmljjdhikimu,mvo3k2m1izlimqkjllkpmplpljjkns,jjnsizm7kzoa0000lnlmlklplzlxly,pullk2k1jzlnljmmkjllmpnginlklp,lllonyj6qcm5jnkkl1mvj2kdkqkjp6,jun8lplelslnijovlrkgkrlfmnllmr,k9l8m6n7lgn3hvmenlojikmokelqlu,k3obkglilllmotkjjojpm3klnyk4ne,lkmtkglnlwlkpgl4jsk2ljlklqlflr,ltlpmckzlnlqk8mwkumdjgnwlljonf,ljlmlhlolejplnlbmoocjxkbmvltlm,lklrlqltlzlqlllqlnkpmplslllnln,lflllnlglilnjal3o2jikvl7oflils,lplnlulnlhk9myliivjtpwlso2jelv,lmlplplilglolklmmzjzlribnwmflr,lnmukjlilmlolyllliqejyn5k1lois,lklklklulnlqlllg0000nxmbiclils,ljlmljovlzjfmonmn8lwkjj0ixlklf,lvltlmlclllqp8l6iolglklelmj2o4,ljlklqlglklnlildlglvlilklkliln,nqmglekkn5iyljlllok8kpnllllolt,lglllplololjlcljllnujblolmjknl,lplmlhlnlplnlllllllnnclik1lqlt,k7mzn2k4l8lqntmekom9ixltlklrlj,lllllilhmnnaormfljneh5n2k9ijk1,mqndislnldlplblrlilglclglglolo,lololklflllmlklilnlglhmukhlflk,loruo3nambkfkljfl6iqimncipljlr,lllhljlglilqlilllilcnjm2m1nph1,mtkalpnamnmqjskindkimzmsjmj2lm,0000ldnellmqjklgllljlgh6n0ntmq,lilllpngjdlkn9k0q7men1hkioljln,lplwlrlppbkil9kkkeoblonkilkblv,lilglrlrlplvllkunjnjoglpkokkib,imlpl7klmkkplsnvm2mqlmlulslqlk,lhlgljo9kal8kllllnjglpnolglpm1,jbjb0000lalilklin7n1mtloh4lllk,lglqliidmlqml2kko2m7jzlrijlhlo,lnltlqijolj3o3lplnlljdl5l5ozlo,lklklplvlrkdmpr8hslblzjalrlxm2,lnltnnjgk9n1lilmlflunojflrlplt,lmhhlvomlgnbllmsnqldm9krmjhrm0,pymlm1johpilktm8oslllmlflhklmy,0000lglnlmljlkloljlvmylakmkrmw,lqlklinkm5lpk5knmunpmgizlokdls,lmnhk2lqlkmlkildlqljlllilulllo,lvljlhljlhlrlolllrlnlvlklmomj5,lqlqlololllmlmlrlplglmp4k6l0kg,lnlplhlslrll0000lgowmoh8lolnlu,lklmlnljnfjrlhmrohmdlvl2m6irjv,lplhlnlpljn0mgopm3nql7iwh5ljlt,lflclrlhlqlllklhp7nwmamglsi1i7,lhlilfllljlilulolilsnujklrlllq,lilokmmllpljlhlmlslqlnltlnkin3,lvlvlkkpmqlllso4j9islgmknqlsls,n8lsl7kglqn2kalinmltmfj4lpllm1,lmlnlqljlplmiyluntojkzmnn7gwls,lqlulakhmrlklklolulhlwk0najsnt,ndmmn4m9lpkbhhlilmllllkeo5kglz,o7lkmhkyn1mmluognaklk1jamljfik,lkirn4n2kpjrrbjzo0mslmkehellli,lalmkemmirklktltmnkvloowmmltlu,julzmslnlmloirojlrnmkgo0lgi4lu,0000k4mzlnlklhlknnmfldjqmijkli,lmlrltlolnlklklilmlrlolllpinop,lglilmnvlrmbjjkelrjlnoljljllly,lrlmltlvllljnejolnlkloklmplmlp,lklrlvltlklplplnljlrkomplqlslr,lfloljiwljm0nplnnvmtkdmgmth6lm,ljlijbo2lnlglglflflilplhlmkrml,obmzmam3ksmqlhjskqlzllmzkhhklp,ljiyo6mwlynfnhj7lhkupglcj9iplt,ltllnrm0liltkrnqlqo7mhmqhfh3ln,lnlnlllhlllolplklllolslflnlmlo,lolrlhlnljlqlklklo0000mymxm7im,lklililrlflhoajzo6l3m4lzkxirly,ljljlllqlmliljllloljlkldlelqlh,lklplmlnnglbmdj8lqlllmlolllmlu,ljlmllldlgljlqlmlplmlqlnlslllq,lnj1kpo4k0l3j9l9kjqrn5lulolnlq,ljljlulllgldlqltlqljlplllllkln,lnlplllllnnlonmyk5kol2mah5inok,lklhlnlnjklhm0n8ljlpljlkljlrlp,l6lmlllnleldodlelml6lom9nblihq,lslvlklqlqlkllnjjqp1oflrksisjs,lnlrlrjrkbnakplgmhm0mbm3m0n4lw,0000knkpkvl9mrlemrj7mgn0llklmx,lllnlwlmlglnlcldlklljvn6lllnln,lljrkgovlslslslnlhlhlwlylllmlv,lqlululgljllljldlklkkblzmnltlq,lvlslukllwlcnflzllloluo5mnknja,lrlililklslqlslnlonbm5nsk2jelm,lplmlplkltlklrlklqlolnlolqlrls,lqlrlplt0000lqlvlvlsltlulnkgn4,lrlulvlolnlxlpltltljlnlqlklulk,lulpjmkuoflfnalwmljflslolvlslu,jpman1lhlqltlulilrlplklmlrogj4,kpoqjolylzlulmlklolmlslulvlylu,lnlmlulukemvlilwlilslpiroelsls,lrn2n4m5n3l3lslrkklxiclnlmlwlx,ltlklmlplllvlllhlhlrltjrl4kkpe,lolqlnkgmon0kjlklgmxkglin4k8lk,ockvmxmpl4milhlvknldmqlrlqhhlo,0000lglcogioljliljltltlsltlulq,lqlslnlulgn9jjlglvlskumoitm6o9,lrlslllpljldljlilolklslulvlmlm,j9manflplpljlklwn8ljlkkolilhlu,lllrlrlnkomtironlolxkjjtomkgmt,lmlnnbmsizlmn3kfljn8k1mwkalolu,lplllplslolilolmmnkjljlyljlqlm,k1k7orlnmwkdknmrlklplulmlllklp,lmlxlllpljltlulqlmljk2n9lqlplm,lrlpkqk3l9m9lpnzjvk2l9l4mepp00,00iziplalglroenpoknjlnillhlklr,nrjrlwltltlvoljhktlililoltlpm1,lklmk4n1omlclhn4mwl9j8lxivlllk,lmliljmtlkkalrlhlcppkmnamejbhu,lplmkmjyl8mfnknojqljlllilljmns,j3llo6liljljlslromjsk2jnkro5ls,lnlrloljlrowlwlvi4lllplmlklflj,lmq1lwk2k6l6jxlflfosjskelklilq,p3malvhglnlolkllnbn5pkkai6ijlv,ljljlok7kqksmekpktmmp3lrlklq00,00mukclmjxn7lplllmmekslklmlflk,o5mdmemam0kop3npkimekvk3izl1je,n8lfkdlvltlin9k6lfllngjvltlolu,n7o4k2jqlslulrlolklvltjsnyltlv,lrlpmpmvmfl5ngndlxl9jpj6k6lslr,lilvlmlvlulplslrp2lwo7jakvj0lw,nfmnkmjuiklcm3m9o4p3l0jqkglkll,lplqlujpnplqlslulolrlplhlnlt00,00lmlslojektowmjocp0jgl2l4jvkl,mvkjlxlmlllxlulplllllulplslolo,lao0mmkkkfman4ltn5lblzn0ibj9lp,n1oamalfksnyntllilfxlflglilqlt,lrlqltljjenvlrltisojlnlqlkllls,o2j8o0jololpjdlzngmgkwlolhltlt,lzlmlolullljlwlvlqk9memnljlqln,lnlmlulmn9kzkilllilqltotijj8nv,pkmyn0ihn1lplul7jvnhl4kfmrgeln,lulllilrlmlko1kmk8lv0000lmjznm,lmlnnqmliylqo6n0ktiqlxlclililo,nel1ltkbljljlnllltnqksk9loltlp,lklqltlvlplulmllntjkj6nvlklrll,mtm7k2n5mkj9lsorlwjwk2lpljlplm,lnljltk7lgm5mwlvloiak0qzlvlyll,lwlqo9ntkhmnm3m1nhj1l0l5kom8j0,ljnimbjloilolglikzjpj7llnylh00,00kpmzlolululvltlvlulvlvlvmykn,lxnwjwltlwmxn7ltkcovnfl7jkiclw,ltlolulvlolulvlnlum2lxlulxlvlp,mrnbkclwoimak4nxn0lolfmtjal9hw,lxlslulvltlxlvkflun0lulslyltlo,lwltlslmlqlllvlwlwlklwlnn3kllr,lnnblhkcltlnlolxltltlqlllqlnlq,lqlqlmlvlkloltlwltlulslulvlvlx,knmzltltlnncmkljn9jfkjlolulolv,lxlwkon1lqlultlvltlqlvltlols00,00lmlvluljltlujunilullluknmnlk,lnltmxmzlvncmpktl1l8jqlkkalqlt,lrmxkgkymklulilnodjalfo3jplolo,lqlsn6ldm5mlmbklmkmwmaknmoifkf,n3k1lnliojksnplekunvk8idi1mwoa,laleljohjukgkkmdmvllmklajjlolm,llkimokyl0lbn7lilvlglrlllxlmlu,lnlolpltjpnjlwkjmslklnktmllxln,lpkbjyl0lzo1mw0000ljlmliljlplj,lplmlglilhlmnmmojnkllnlumpknlp,lnlllqoblaklkklklolqn6leknlolt,lnllk9mwlhlulhlglolklplilmlwln,lflrlilqlnlunvnmkjlnleimllljlp,lnnkn7nqkrksmdkwi9knlplilqljln,lnlnljlflnljlnljlplklllllrlqlk,lbo3neklk1n9leltm7mvhzmqlomihs,lmlnljn9mkorlgmfnkl1gti8lolelt,ovjjkalmlpqljyi7pqjanvocikhtls,lhlklqlkjikzmjnclwlhlgljlnlnlq,lrlgk7mpllk9n30000mfkplllplnln,lqlnlqlnlilnlllllhljlgkimllmlz,lglmlqlilglplolnlplolsljnbk4ln,ljlnm1lllrlrpbquoxlfhgloialrh5,lmlklqlulip5i3ljlek8mxiplakvpk,hxo5mjlplplolklnliljlmlqlmlhlw,lflpmwovmhntn1lej1ldkojbmjihly,lklqlolllolklklflqlmlplrlrlklq,k6ghmlmim4ovjqlcp60000ncjtllls,lhonm8m3o8kkmxn0ndjlickokzl4iq,ooielolplnlmlmlnnxkun4ltj2lqlm,lklrkwmfmwplmrksmgl6m0hrmmi4lq,lnlplilhlultljlllhorm3i3lglilq,ljlqljm2lmm4lwlqlrlplqlmlqjboa,lilklnlwljmsn7phljkemdnblniah8,0000lllvlslnlslnlulwllllnpjrlo,lllkliljljlnljlololjlplqlqldlp,lqliltlcljlglplplkljlklplklmlk,ljlklplhljljlulplolplnlmllls00,00lilllglnndjvlkljlnkbmplilqlg,ljlio2kdkilllplslrnyjclplrnoj8,lllllllljjmcn2ldlilhmwkhp1ic00,00n4lfnclto7ngl8iflqnuneitklhz,lrljlrltlrlqlulrlslrlmmxkmlwlq,ljn1lxkclllrlqllpmk0jbipotlslt,lllikmmooyiklhloljljlnltlqlllo,ljlplhlllhlolplhlslklolplmlllq,lolqlklnlhlollldliltlqlsnvn1i7,lplslplklvljlmmqk7ljlsldlhlklr,liljlqlklnqbjfnclzjwk4nfimmukg,nljolilililpj8nwp2oaj8l4idlilk,lolhlqlolllalklololplhlnlqlnln,0000lmkgn0lnlkliljlmlnlnlpltls,lklrilmnnnlnljlmlmlulolnlulnll,lmlrlslmlulmlnlllllklmnxl7jhlq,lhlqlqlqlglsljlolrlnlllplolnlu,lklnlllolnlqlnlmoclimlm0j5mdjz,ljlrlololqlllmlhlpo1j8kalzmilr,lplqljlhljlslw0000lwmxkdnrmgiw,lwlnlhlxm2kjkvnzmxkdlqlrlslzlq,lnljlslhlllmlgllltlhlolnlilrlm,lpotnvmblao6m1phlykem7ijjshkhv,lililtlfllltlnldlslglglnlolklu,lklqlrlllllflrjsnulblllsllltlt,iumnn40000lgmlkqlllqlnlpllikov,moloo4mrlelyl5jvkzmsknlvk6lolu,leltljlplslmlklrlklnltllljlils,ltlplkmuo9kjn1limcmckypnebltlm,m0nylolnnjnkmojemil9hjlllnlolj,lhmskqlrlqlplololnlplllqllll00,00ken1lqloljkwifopmnlmnhjqltlt,lxltlqlslllmlnlwlhlmlvlnlrloln,lxlnlnljlplqlnloljlllrltlklrls,lrmskelhlolqlmlnlolilolpjil5ob,munpl9npnakyjul7momalaidkaloll,lmoanwlsmmjjn2kxlgmikymui6jllu,kqmvlolwlqlnlslundmtlamdk9kh00,00lvlwlvlulslklljxltlqmylnljlp,knmxlplllplmlulklllil9klkzndlr,nvjnlnlklgjejhmsm0odlulxlwlqly,lhkfltk9kklem2isl6kloan5o7ndlp,lklmlqlulsnjlmkblolnlrjxnnlrlr,jynilm0000lblilno5lkkokynhiplj,lhlmlglsljlklojmkmlgl6oolololz,lkltlzmykflnlmlnlglolllqlllpls,lmltljlslllilklmlqltlqlrllooim,lhlslplolllkkfmtlilknzmuksivlk,lolilllfjwmgltmzlqlilllkjrnflo,lklklgngnbl0kdk8lpqskqimislilm,iki4khkbkxkckandlwmpp2rzmsinlk,lllqlxlqlqlelmlllfliiulem4nylp,lmlq0000j5lyjsjvm9nim4nslkjbob,lklnlkljlqigmjm7n4jgjvntlonmlp,lllmlik0nelklrlslrnojwlilgllli,lgllj0kslwm0k2nnkvlfmfm1nollls,nljjlflelflilililljdktogliijom,j6kwmzmzlpk8jzl6nfkpmmkikmm3oj,jzlsmllmlklnlklck2nal9lklplmls,lllilslgjhjhoqlokenmlihanwnklq,liinl9janskaktl6nwmdnklojdkroo,lolklqlfj7nnk6mzltldkdlen3liln,0000iqkuiykuktl3jukzijmvqbrgnd,ljllljljlilflmlkliljlgleihm2oj,lnlslkljlpi4ijm1l3ngn9krp7lbly,lnlqjbkdkmlynindlkltlklflklllr,lmlulmlqlvljlimvochgljlplklolq,lclgjmnllflglblmlnljk4k9oblnls,0000lin9jrlflpljlilikmlomrlmld,lik5kvkykkpnlkjclem0lkm7lbkuoi,lilhlvldldlilkljnajwlglilcjrnd,nvnelzntndknq0l8o0jlguk4gblulm,lqlslhlvlululvlzlolonil1mpmji7,ljlklmljlrljlmlhlllolelflklslg,lhlnljll0000ljlllflelilllgljlm,lhlplelclilelilmldlhldlllmkgmy,lslun6ljkelnljlglqlnlqlklslklq,lnlhlllllhljlnjmndlqlqlplijzn5,lnllo4j6lfllljlilflqjnksmdmyms,lnliltljlllqlglhlolllllplglnll,lslrljlplglmlllrlulslfmzkklklm,0000i9nlnclolnkhk3keo6mqlrj1o6,lnnmk0ltlukvmflqlrkjldncp4jckh,lqlnjlnmllljlelklplljxlwmolp00,00lulqlwlmlnlslolplllrlnmykmlt,liljlllll9jsn8lklkljkimjlilmle,lnlilvlulgmykfklmulllllllmnak2,msm3n5jrltkb0000lhlqlsp8i5lhls,lqlmlklflklilplolrlmlmlyltltls,lrlvljjdl8oblllkljjmkikwlylup4,lqlnlrltk1n5lrlflpllj1kpnqmpls,lilllolmlglhlllglhlylhltlllo00,00lmlllvlnlplplolylilwlvjwm1n6,ltlslokrlhkpm3lol1lulqltoalpln,lllhlolslpnejzlqlmk9lpmtllljlm,lnlllmofjyoomfnskwmji6kfiylmln,0000lqlrlolklslnlllilplfpxhgln,p6o5lhnem6npmpjpj1m3k3kak9hrlt,lqljlilgobk5myixlqlklllgobj4lp,llnanhlilmkajwlqlflllgllljlilp,lplqksmdlgll0000mznmiilpnck0ls,lpkjmmllnqjsliljlnlhlklilolqlu,nfjznsjjljlsllljlplji6kvngm4nj,0000lmlklkkkmklqlolejzlinulllv,lrnrjylrlslxlqlplzlqlwlwlulmly,mln1j8lklklplplllllslp0000lplx,lqimlkmsmwm0mnlmljkzmmlnknmplo,lclmlqlllllrlglqlkljlllolllmlh,lulkj3l7n9mqlh0000lhlslml7lllo,lklklnlhlslto6mrl1ppjgjsimlolq,lolnlfjzn6ljn7jxlmlrlploljlo00,00khmnllljlnlulrljlplhlnlnlolo,m1lclslnknmhlmlllhlrlglljpmbmp,o9lkmcnym4l3qcn80000itgufqgaj1,lnljlglplnlnlxkmlalnn4lmlpjjnv,lqltlnlnlmjam6kpnnmslmltksldn2,lqi0p6lr0000frjsj8icjqlwhihikv,ndlojrmakwm6mplolslglpljlfnxj9,nmnsmynhn9l6kplomeknjal4k9m6hw,lsozo8pcmqqy0000lqiskbpdlulnll,lxlmlomukjm0itmijon0ofovk5k0lo,lvlolmlglsldlfljpzlilylmkxhsln,lnlwlnlplrlklnlululq0000lfkkmv,lhlklnltlelplglflsliljlhlololx,pokrkromm8l0kvl8nunkkhksjiklic,lklolslnljljlqlilfljkcmolklmlm,lflilrlsliloixoamrkeljk0n5ljlv,0000ljlsljldlllllnljlpnenuj9kg,kejzndmllolhlxljonlpk9m1jgjsno,lslslwlmn7k1lmlslllkpjlulli5kq,jaj7jul0m0nc0000lmlplllhlplols,ljk6mwlklqlnlhmxl3kpojl9lkjilo,hel9mmlyl7opltj4nyiulskipanbjx,lpjhmqmmljlglpljlfitl3ksn3nt00,00lllqlllrlllqlzjpmkmoken0lnlm,lrk6nllqllkemwimnbn0lnlolkldlt,junekrmakjmy0000lrlilqlgljjpne,kin5ksmwlmlwkqmyltlslrlrlslklv,0000lvjjo0lvlvlhlqmxk8ltmukhlp,j9kkm0nykao20000k5jvovjxjjmtoo,lplmmtkflilglkljlplhlolplpln00,00lijcl5m9nrlnlslnnsnsjylql6ji,j3kop0lglilnlqlmloluk3n2lrln00,00jvgqjsjqlmkii8mbmjmdosp3ozo5,lqkfmtkdlol1lil4ltlfl0kam2ncol,0000lqk4m0lqkqkglcljm6n6n7j7o9,luliljltlolslrljlnlilgljlilmlk,0000lkmvkglplqlmm0lxlplploktmw,lwjamtjtjqm2l2m9m9kqmvm7o1mnli,jskukcpllu0000k8j1kbm5kymwjmi5,mzlsl1n3mwn3ljmsolnalnlml7n1n0,osm8m8lrq9ots5pb0000k8icfggoh4,lslxlvlqlulrizltixk1n0ivlcm4mc,m4l8lym5mqp1ntoz0000n8l4lxo8il,lxjvlbj0jek8kfl8mlnvkxlyl9kvh9,q0qwremw0000lllplnklmnkrmslqlo,lqlslklrltlvliljljlplllmlkj1o4,0000lilolhlplslllkliloltlllqlk,lllklulolslqlplnlrlghlj2mfobog,0000lslmlsltlpm5lrlnljlonwkckj,ljlhlilllslrm20000lvj6l0jqlkly,mhm8nglblvnbojoknajylnn4jfkplt,lllklrh6q70000ljm0nwmdmjm2l7jw,n4nmn7n9kpojs1ts0000idkohcgdew,lultlzlpksmplzlwlylzltlllulnlz,j2lammjinjny0000lxlmlvlslxlvlr,lwlolslllllrlslrlnmfksoflqkyk6,0000lslzlmlokfmvlmlilrlqlrloll,m0lulslqluj9ny0000krlvivisjvjo,m2kckeo3nxmbkjn1jumkocofnwpe00,00mcm8mfmznfoim7mgm8jnmuokqpqq,0000lolcljlxlultltlxlslvltlt00,00lxlllklmlslwlvlnli0000lrhqlk,mzm5mclenqlxlymwjan5iukrl0mioz,n80000lxlrlolym1lwlwlklqlwljlw,0000m1ltlmlmlilulqljlulvlvlv00,00ovn1nupqqqsf0000lrltlxlvlulv,leli0000jemel8ldlhlbkwlvl3m4na,0000kwlmj4kokxjdndklkghhkik7lx,pemtpx0000lnlhlhlklqlmlunok300,00n4orn0lakbhglg0000m1lzkvmylz,lrjynn0000lilkjdmwmm0000njkxl0,0000lqljlsli0000oaqzqspxo2n2mp,0000lvjynh0000jnk9jpnjlblckbo2,p3m00000j2i6hpggg00000obmnhtlv,lw0000jmhlgjgwg4gq0000gygpe7hz,0000lglj0000lslnlolt0000pwk6ix,0000lllgdi0000jfl5nwjf0000lrb2,0000lnlill0000lfleed0000i0ickq,0000gngl0000jjitg70000lglgenax".split(",");
+  function qcfW(p, i){ return parseInt(QCF_W[p - 1].substr(i * 2, 2), 36) * 2; }
   // toks: [[text, family, isAyahEnd]] → the line's own font size in px, or 0 when the page's size fits
   var mlRowLoose = false;
   function mlNeed(toks, f, qcf, short){
+    if (qcf && toks.w) return toks.w * f / 100 + 0.12 * f * Math.max(0, toks.length - 1);
     var sum = 0, px = 0;
     for (var i = 0; i < toks.length; i++){
       var end = toks[i][2] && !qcf;
@@ -11492,62 +11522,107 @@ const EVENING_ADHKAR = [
   // used to happen at the moment of the turn. Now, while a page is being read, its neighbours are drawn a couple
   // of lines at a time in hidden layers of exactly the same size; a turn then only shows the layer (mlAdopt) and
   // nothing is laid out. A layer that does not fit the screen / look any more is thrown away.
-  var mlWarmT = 0, mlWarmJob = 0, mlDir = 1;
-  function mlLayerKey(real){ return mushafStyle() + "|" + (mlDim ? mlDim.W + "|" + mlDim.f : "") + "|" + real.style.fontSize + "|" + real.style.getPropertyValue("--ml-row"); }
+  var mlSkip = {}, mlWarmT = 0, mlDir = 1, mlLastKey = "", mlKeyT = 0;
+  function mlLayerKey(real){ return mushafStyle() + "|" + real.clientWidth + "|" + real.parentNode.clientHeight; }   // (each page has its own text size: the screen is what must match)
   function mlLayersOk(real){ return !!mlDim && (mushafZoom || 1) <= 1.01 && real.classList.contains("m15") && !real.classList.contains("ml-flow"); }
+  // One worker, a few milliseconds at a time. A turn does not restart it: the page it is drawing is finished if it is
+  // still near, then it goes on with what the new place needs (the page just left stays as a layer: mlAdopt).
+  var mlB = null;   // the page being drawn: { p, key, words, i, pg, lines, wait }
   function mlWarm(p){
-    clearTimeout(mlWarmT);
     var real = document.getElementById("mushafPageContent"), vp = real && real.parentNode; if (!vp) return;
-    var job = ++mlWarmJob, red = mushafStyle() === "red", key = mlLayerKey(real), ok = mlLayersOk(real) && (!red || mlFontReady());
+    var key = mlLayerKey(real), ok = mlLayersOk(real) && (mushafStyle() !== "red" || mlFontReady());
     [].slice.call(vp.querySelectorAll(".ml-ready")).forEach(function(c){
-      if (!ok || !c.getAttribute("data-ok") || c.getAttribute("data-key") !== key || Math.abs(+c.getAttribute("data-rp") - p) > 3) vp.removeChild(c);
+      if (c.classList.contains("ml-drag")) return;   // moving now
+      if (!ok || c.getAttribute("data-key") !== key || Math.abs(+c.getAttribute("data-rp") - p) > 2){ if (mlB && mlB.pg === c) mlB = null; vp.removeChild(c); }
     });
+    if (mlB && (!ok || mlB.key !== key || Math.abs(mlB.p - p) > 2 || (mlWant ? mlB.p !== mlWant.p : mlB.p === p))){ if (mlB.pg && mlB.pg.parentNode && !mlB.pg.id) mlB.pg.remove(); mlB = null; }
+    clearTimeout(mlWarmT);
     if (!ok) return;
-    var pages = [p + mlDir, p + 2 * mlDir, p - mlDir].filter(function(n){ return n >= 1 && n <= 604 && !vp.querySelector('.ml-ready[data-rp="' + n + '"]'); });
-    var words = null, i = 0, cur = 0, pg = null, wrap = null, lines = null;
-    var step = function(){
-      if (job !== mlWarmJob || currentView !== "mushaf") return;
-      if (lines){   // a couple of lines of the layer, laid out now
-        for (var k = 0; k < 2 && lines.length; k++) wrap.appendChild(lines.shift());
-        void pg.offsetHeight;
-        if (!lines.length){ pg.setAttribute("data-ok", "1"); lines = null; }
-        mlWarmT = setTimeout(step, 24); return;
-      }
-      if (!words){
-        if (!pages.length) return;
-        cur = pages.shift(); words = []; i = 0;
-        if (!red && !qcfReady(cur)){ qcfPages(cur).forEach(function(x){ qcfLoad(x); }); words = null; mlWarmT = setTimeout(step, 24); return; }   // its font is on the way: next time
-        if (red) MUSHAF_LINES[cur - 1].forEach(function(L){
-          if (L[0] === "h" || L[0] === "b") return;
-          L.forEach(function(g){ QURAN_AYAHS[g[0] - 1][g[1] - 1].slice(g[2], g[3]).split(" ").forEach(function(w){ if (w && mlBareCache[w] === undefined) words.push(w); }); });
+    mlPark(vp, p);
+    mlWarmT = setTimeout(mlStep, 30);
+  }
+  function mlStep(){
+    clearTimeout(mlWarmT);
+    if (currentView !== "mushaf") return;
+    var again = function(ms){ clearTimeout(mlWarmT); mlWarmT = setTimeout(mlStep, ms); };
+    if (mlBusy){ again(50); return; }
+    var real = document.getElementById("mushafPageContent"), vp = real && real.parentNode, p = mushafPageNum, red = mushafStyle() === "red"; if (!vp) return;
+    var t0 = performance.now(), b = mlB, slice = mlWant ? 35 : 8;
+    if (!b){
+      var n = (mlWant ? [mlWant.p] : [p + mlDir, p - mlDir, p + 2 * mlDir]).filter(function(n){ return n >= 1 && n <= 604 && !vp.querySelector('.ml-ready[data-rp="' + n + '"]') && !(mlSkip[n] > Date.now()); })[0];
+      if (!n){ if (mlWant) mlWant.done(); return; }
+      b = mlB = { p: n, key: mlLayerKey(real), words: null, i: 0 };
+    }
+    if (!b.words){
+      if (!red && !qcfReady(b.p)){   // its font first, then the page is drawn
+        if (b.wait) return; b.wait = true;
+        Promise.all(qcfPages(b.p).map(function(x){ return qcfLoad(x); })).then(function(all){
+          b.wait = false; if (mlB !== b) return;
+          if (!all.every(Boolean)){ mlSkip[b.p] = Date.now() + 9000; mlB = null; if (mlWant && mlWant.p === b.p) mlWant.done(); }   // no internet: the stand-in text
+          again(16);
         });
+        return;
       }
-      // the words' letters and marks (several measurings each), a few milliseconds at a time
-      var t0 = Date.now();
-      while (i < words.length && Date.now() - t0 < 5) mlBare(words[i++]);
-      if (i >= words.length){
-        words = null;
-        var tmp = document.createElement("div"); tmp.innerHTML = mushaf15Html(cur);
-        var src = tmp.firstChild; lines = [].slice.call(src.children);
-        pg = document.createElement("div"); pg.className = "mushaf-page m15 ml-ready" + (lines.length < 15 ? " ml-short" : "");
-        pg.setAttribute("data-rp", cur); pg.setAttribute("data-key", key); pg.setAttribute("aria-hidden", "true");
-        pg.style.fontSize = real.style.fontSize; pg.style.setProperty("--ml-row", real.style.getPropertyValue("--ml-row"));
-        wrap = document.createElement("div"); wrap.className = src.className; pg.appendChild(wrap); vp.appendChild(pg);
-      }
-      mlWarmT = setTimeout(step, 24);
-    };
-    mlWarmT = setTimeout(step, 120);
+      b.words = [];
+      MUSHAF_LINES[b.p - 1].forEach(function(L){
+        if (L[0] === "h" || L[0] === "b") return;
+        L.forEach(function(g){
+          if (red) QURAN_AYAHS[g[0] - 1][g[1] - 1].slice(g[2], g[3]).split(" ").forEach(function(w){ if (w && mlBareCache[w] === undefined) b.words.push([w]); });
+        });
+      });
+    }
+    // the words' widths, letters and marks
+    while (b.i < b.words.length){
+      mlBare(b.words[b.i++][0]);
+      if (performance.now() - t0 > slice){ again(4); return; }
+    }
+    if (!b.pg){
+      var pg = b.pg = document.createElement("div"); pg.className = "mushaf-page m15 ml-ready";
+      pg.setAttribute("data-rp", b.p); pg.setAttribute("data-key", b.key); pg.setAttribute("aria-hidden", "true");
+      pg.innerHTML = mushaf15Html(b.p);
+      b.lines = [].slice.call(pg.querySelectorAll(".ml"));
+      b.lines.forEach(function(l){ l.style.display = "none"; });   // sized first (fit15), shown line by line after
+      vp.appendChild(pg);
+      fit15(pg, vp.clientHeight);
+      again(4); return;
+    }
+    do { b.lines.shift().style.display = ""; void b.pg.offsetHeight; } while (b.lines.length && performance.now() - t0 < slice);   // line by line
+    if (!b.lines.length){
+      b.pg.setAttribute("data-ok", "1"); mlB = null;
+      if (mlWant && mlWant.p === b.p){ mlWant.done(); return; }   // (adopted: it asks for its neighbours itself)
+      mlPark(vp, p);
+    }
+    again(4);
+  }
+  // the two neighbours stand just outside the screen, one on each side: the phone paints them before they are needed
+  function mlPark(vp, p){
+    [].forEach.call(vp.querySelectorAll(".ml-ready[data-ok]"), function(c){
+      if (c.classList.contains("ml-drag")) return;
+      var k = +c.getAttribute("data-rp") - p;
+      c.classList.toggle("ml-side", k === 1 || k === -1);
+      c.style.transform = k === 1 ? "translate3d(-100%,0,0)" : k === -1 ? "translate3d(100%,0,0)" : "";
+    });
   }
   // the turn: is page p waiting in a layer? then it becomes the page (renderMushafPage skips drawing it)
   function mlAdopt(p){
     var real = document.getElementById("mushafPageContent"), vp = real && real.parentNode; if (!vp) return false;
+    [].forEach.call(vp.querySelectorAll(".ml-sheet:not(.ml-drag)"), function(x){ x.remove(); });
     var lay = vp.querySelector('.ml-ready[data-ok][data-rp="' + p + '"]');
-    if (!lay || !mlLayersOk(real) || lay.getAttribute("data-key") !== mlLayerKey(real)) return false;
-    clearTimeout(mlWarmT); mlWarmJob++;
-    real.removeAttribute("id"); vp.removeChild(real);
-    lay.id = "mushafPageContent"; lay.classList.remove("ml-ready"); lay.removeAttribute("aria-hidden");
+    var key = mlLayerKey(real);   // (read before anything changes: one style pass per turn, not three)
+    if (!lay || !mlLayersOk(real) || lay.getAttribute("data-key") !== key) return false;
+    clearTimeout(mlWarmT);
+    // the page just left waits beside the new one, in case he goes back to it (clean: no marks left on it)
+    var was = +real.getAttribute("data-page"), keep = was && Math.abs(was - p) <= 2 && real.querySelector(mushafStyle() === "red" ? ".ml-red" : ".ml-qcf") && !real.classList.contains("ts-on") && !vp.querySelector('.ml-ready[data-rp="' + was + '"]');
+    real.removeAttribute("id");
+    if (keep){
+      [].forEach.call(real.querySelectorAll(".playing, .selected, .qsr-flash"), function(x){ x.classList.remove("playing", "selected", "qsr-flash"); });
+      real.className = "mushaf-page m15 ml-ready" + (real.classList.contains("ml-short") ? " ml-short" : "");
+      real.setAttribute("data-rp", was); real.setAttribute("data-key", key); real.setAttribute("data-ok", "1"); real.setAttribute("aria-hidden", "true");
+    } else vp.removeChild(real);
+    lay.setAttribute("data-page", p);
+    lay.id = "mushafPageContent"; lay.classList.remove("ml-ready", "ml-side", "ml-drag"); lay.style.transform = lay.style.transition = ""; lay.removeAttribute("aria-hidden");
     lay.removeAttribute("data-rp"); lay.removeAttribute("data-key"); lay.removeAttribute("data-ok");
-    mlWarm(p);
+    mlWarmT = setTimeout(function(){ mlWarm(mushafPageNum); }, 60);
     return true;
   }
   function mushaf15Html(p){
@@ -11556,7 +11631,7 @@ const EVENING_ADHKAR = [
     if (!red){ if (!qcf) qcfPrepare(p); else setTimeout(function(){ qcfPrepare(p); }, 0); }
     var dim = mlDim && (qcf || mlFontReady()) && (mushafZoom || 1) <= 1.01 ? mlDim : null;
     var lines = MUSHAF_LINES[p - 1], h = '<div class="ml-wrap' + (qcf ? ' ml-qcf' + (qcfTajweed() ? ' ml-tajweed' : '') : (red ? ' ml-red' : '')) + '">';
-    lines.forEach(function(L){
+    lines.forEach(function(L, li){
       if (L[0] === "h"){ h += '<div class="ml ml-head"><span>سورة ' + surahName(L[1]) + '</span></div>'; return; }
       if (L[0] === "b" && qcfState.qcf1 === "ok"){
         h += '<div class="ml ml-basm ml-bsq"><span>ﱁ</span><span class="bsq-allah">ﱂ</span><span>ﱃ</span><span>ﱄ</span></div>'; return;
@@ -11582,9 +11657,11 @@ const EVENING_ADHKAR = [
         if (g[4]){ toks.push([toArabicIndic(a), ML_RED_FAM, 1]); h += '<span class="ayah-num ml-end"' + at + '>' + toArabicIndic(a) + '</span> '; }
       });
       h += '</div>';
-      if (dim){
-        var rs = mlRowSize(toks, dim.W, dim.f, qcf, lines.length < 15);
-        if (rs || mlRowLoose) h = h.slice(0, at0) + '<div class="ml' + (mlRowLoose ? ' ml-loose' : '') + '"' + (rs ? ' style="font-size:' + rs + 'px"' : '') + '>' + h.slice(at0 + 16);
+      if (qcf) toks.w = qcfW(p, li);
+      if (dim || qcf){
+        var rs = 0; mlRowLoose = false;
+        if (dim) rs = mlRowSize(toks, dim.W, dim.f, qcf, lines.length < 15);
+        if (rs || mlRowLoose || qcf) h = h.slice(0, at0) + '<div class="ml' + (mlRowLoose ? ' ml-loose' : '') + '"' + (qcf ? ' data-w="' + toks.w + '"' : '') + (rs ? ' style="font-size:' + rs + 'px"' : '') + '>' + h.slice(at0 + 16);
       }
     });
     if (p === mushafPageNum && currentView === "mushaf") setTimeout(function(){ if (p === mushafPageNum) mlWarm(p); }, 0);
@@ -11615,7 +11692,7 @@ const EVENING_ADHKAR = [
     if (qcf && rows.length >= 15){
       var mx = 0, f0 = f;
       text.forEach(function(r){
-        var toks = [].map.call(r.children, function(sp){ return [sp.textContent, sp.style.fontFamily || ML_RED_FAM, sp.classList.contains("ml-end")]; });
+        var toks = [].map.call(r.children, function(sp){ return [sp.textContent, sp.style.fontFamily || ML_RED_FAM, sp.classList.contains("ml-end")]; }); toks.w = +r.getAttribute("data-w") || 0;
         if (toks.length > 1){ var nd = mlNeed(toks, f0, true, false); if (nd > mx) mx = nd; }
       });
       if (mx > 0){
@@ -11646,7 +11723,12 @@ const EVENING_ADHKAR = [
       if (content.id === "mushafPageContent" && content._mlp !== mushafPageNum){ content.scrollTop = 0; content._mlp = mushafPageNum; }
       return;
     }
-    if (content.id === "mushafPageContent" && !zoomed) mlDim = { W: W, f: f };
+    if (content.id === "mushafPageContent") content.setAttribute("data-page", mushafPageNum);
+    if (content.id === "mushafPageContent" && !zoomed){
+      mlDim = { W: W, f: f };
+      var lk = mlLayerKey(content);   // the screen changed (bars hidden, phone turned): the neighbours are drawn again for it
+      if (lk !== mlLastKey){ mlLastKey = lk; clearTimeout(mlKeyT); mlKeyT = setTimeout(function(){ if (currentView === "mushaf") mlWarm(mushafPageNum); }, 150); }
+    }
     // each line's own size (already written with the page when it was drawn for this screen: nothing changes then)
     var canMeasure = qcf || mlFontReady();
     rows.forEach(function(r){
@@ -11654,7 +11736,7 @@ const EVENING_ADHKAR = [
       if (r.classList.contains("ml-bsq")){ want = ""; }
       else if (canMeasure && r.classList.contains("ml-basm")){ var bs = mlRowSize([[r.textContent, ML_RED_FAM, 0]], W, f * 0.95, true, false); want = bs ? bs + "px" : ""; }
       else if (canMeasure && !r.classList.contains("ml-head")){
-        var toks = [].map.call(r.children, function(sp){ return [sp.textContent, sp.style.fontFamily || ML_RED_FAM, sp.classList.contains("ml-end")]; });
+        var toks = [].map.call(r.children, function(sp){ return [sp.textContent, sp.style.fontFamily || ML_RED_FAM, sp.classList.contains("ml-end")]; }); toks.w = +r.getAttribute("data-w") || 0;
         var rs = mlRowSize(toks, W, f, qcf, rows.length < 15); want = rs ? rs + "px" : "";
         if (r.classList.contains("ml-loose") !== mlRowLoose) r.classList.toggle("ml-loose", mlRowLoose);
       }
@@ -12042,10 +12124,11 @@ const EVENING_ADHKAR = [
     if (currentView === "mushaf" && typeof renderMushafPage === "function") renderMushafPage();
   });
   // ---- the page follows the finger ----
-  // While a finger drags sideways the page moves with it, and the next (or the previous) page — already drawn in a
-  // hidden layer (mlWarm) — comes in beside it. Let go past a quarter of the screen, or with a quick flick, and the
-  // page turns (the layer simply becomes the page); otherwise both slide back. (A page that is not drawn yet: the
-  // page still follows the finger, and the turn draws it the usual way.) The old «turn on release» swipe is skipped.
+  // While a finger drags sideways the page moves with it and the next (or previous) one comes in beside it: the page
+  // already drawn in its layer (mlWarm) or, if it is not ready yet, a clean sheet with its number. Past a fifth of the
+  // screen, or with a flick, it turns; otherwise both slide back. A new touch during a slide completes it at once, so
+  // quick turns one after the other are never lost. The arrows use the very same slide.
+  var mlFlush = null, mlSlide = null;
   (function(){
     var vp = document.getElementById("mushafViewport"); if (!vp) return;
     var d = null;
@@ -12053,62 +12136,89 @@ const EVENING_ADHKAR = [
     function layer(n){
       var real = document.getElementById("mushafPageContent");
       var l = vp.querySelector('.ml-ready[data-ok][data-rp="' + n + '"]');
-      return l && real && l.getAttribute("data-key") === mlLayerKey(real) ? l : null;
+      return l && real && mlLayersOk(real) && l.getAttribute("data-key") === mlLayerKey(real) ? l : null;
     }
-    function place(dx){
-      d.el.style.transform = "translate3d(" + dx + "px,0,0)";
-      if (d.lay) d.lay.style.transform = "translate3d(" + (dx + (dx > 0 ? -d.W : d.W)) + "px,0,0)";
+    function sheet(n){
+      var b = document.createElement("div"); b.className = "mushaf-page ml-sheet"; b.setAttribute("aria-hidden", "true");
+      b.innerHTML = "<span>" + toArabicIndic(n) + "</span>"; vp.appendChild(b); return b;
     }
+    function front(){ return vp.querySelector(".ml-sheet.ml-front") || document.getElementById("mushafPageContent"); }
+    function take(n){ var l = layer(n) || sheet(n); l.style.transition = "none"; l.classList.add("ml-drag"); return l; }
+    function drop(l){ if (!l) return; l.classList.remove("ml-drag"); l.style.transition = ""; if (l.classList.contains("ml-sheet")) l.remove(); else mlPark(vp, mushafPageNum); }
+    function at(el, x){ el.style.transform = "translate3d(" + x + "px,0,0)"; }
+    // el goes out, lay comes in (sign 1: the next page, from the left); commit false = both go back
+    function slide(el, lay, n, sign, dx, commit){
+      var W = vp.clientWidth, t = 0, over = false;
+      mlBusy = true;
+      var finish = function(){
+        if (over) return; over = true; clearTimeout(t); mlFlush = null; mlBusy = false;
+        var pc = document.getElementById("mushafPageContent"); if (pc.style.visibility) pc.style.visibility = "";
+        var isSheet = lay && lay.classList.contains("ml-sheet");
+        if (commit){
+          if (isSheet){ lay.style.transition = "none"; lay.style.transform = ""; lay.classList.remove("ml-drag"); lay.classList.add("ml-front"); }
+          if (el.classList.contains("ml-front")) el.remove();
+          mlShow(n, isSheet ? lay : null);
+        } else drop(lay);
+        el.style.transition = ""; if (el.id || el.classList.contains("ml-front")) el.style.transform = ""; else if (el.parentNode) mlPark(vp, mushafPageNum);
+      };
+      mlFlush = finish;
+      if (still){ finish(); return; }
+      var left = commit ? W - Math.abs(dx) : Math.abs(dx), ms = Math.round(130 + 130 * Math.min(1, left / W)), tr = "transform " + ms + "ms cubic-bezier(.22,.7,.3,1)";
+      el.style.transition = tr; at(el, commit ? sign * W : 0);
+      if (lay){ lay.style.transition = tr; at(lay, commit ? 0 : -sign * W); }
+      t = setTimeout(finish, ms + 15);
+    }
+    mlSlide = function(n, sign){
+      var el = front(), lay = take(n), hid = document.getElementById("mushafPageContent");
+      if (el !== hid) hid.style.visibility = "hidden";
+      el.style.transition = "none"; at(el, 0); at(lay, -sign * vp.clientWidth); void lay.offsetWidth;
+      slide(el, lay, n, sign, 0, true);
+    };
     function pickSide(dx){   // dragging to the right brings the next page (an Arabic book), to the left the previous one
       var n = mushafPageNum + (dx > 0 ? 1 : -1);
       if (d.n === n) return;
-      if (d.lay){ d.lay.classList.remove("ml-drag"); d.lay.style.transform = ""; }
-      d.n = n; d.lay = n >= 1 && n <= 604 ? layer(n) : null;
-      if (d.lay) d.lay.classList.add("ml-drag");
+      drop(d.lay);
+      d.n = n; d.lay = n >= 1 && n <= 604 ? take(n) : null;
     }
     function end(commit){
-      var el = d.el, lay = d.lay, n = d.n, dx = d.dx, W = d.W, sign = dx > 0 ? 1 : -1;
-      d = null;
-      var finish = function(){
-        el.style.transition = ""; el.style.transform = "";
-        if (lay){ lay.style.transition = ""; lay.style.transform = ""; lay.classList.remove("ml-drag"); }
-        if (commit){ mlNoSlide = true; mushafGoTo(n, sign); mlNoSlide = false; }
-      };
-      if (still){ finish(); return; }
-      var ms = 170;
-      el.style.transition = "transform " + ms + "ms ease-out"; if (lay) lay.style.transition = el.style.transition;
-      el.style.transform = "translate3d(" + (commit ? sign * W : 0) + "px,0,0)";
-      if (lay) lay.style.transform = "translate3d(" + (commit ? 0 : -sign * W) + "px,0,0)";
-      setTimeout(finish, ms + 20);
+      var g = d; d = null;
+      slide(g.el, g.lay, g.n, g.n > mushafPageNum ? 1 : -1, g.dx, commit);
     }
     vp.addEventListener("pointerdown", function(e){
+      if (!e.isPrimary || e.button > 0){ return; }
+      if (mlFlush) mlFlush();
       var el = document.getElementById("mushafPageContent");
-      if (!el || !el.classList.contains("m15") || el.classList.contains("ml-zoomed") || el.classList.contains("ml-flow") || e.button > 0) return;
-      d = { x: e.clientX, y: e.clientY, t: Date.now(), el: el, W: vp.clientWidth, on: false, lay: null, n: 0, dx: 0 };
-      // the pages beside it no longer fit this screen (the phone was turned, the bars hidden…): drawn again at once
-      var p = mushafPageNum; if ((p < 604 && !layer(p + 1)) || (p > 1 && !layer(p - 1))) mlWarm(p);
+      if (!el || !el.classList.contains("m15") || el.classList.contains("ml-zoomed") || el.classList.contains("ml-flow")) return;
+      d = { id: e.pointerId, x: e.clientX, y: e.clientY, el: el, W: vp.clientWidth, on: false, lay: null, n: 0, dx: 0, lx: e.clientX, lt: e.timeStamp, v: 0 };
     }, true);
     vp.addEventListener("pointermove", function(e){
-      if (!d) return;
+      if (!d || e.pointerId !== d.id) return;
       var dx = e.clientX - d.x, dy = e.clientY - d.y;
       if (!d.on){
-        if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-        d.on = true; d.el.style.transition = "none";
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+        d.on = true; mlBusy = true; d.el.style.transition = "none";
+        d.x += dx > 0 ? 8 : -8; dx = e.clientX - d.x;   // starts from where it is: no small jump
+        try { vp.setPointerCapture(e.pointerId); } catch(x){}
+        d.el = front();   // (the page may have been swapped in since the touch began)
+        if (!d.el.id) document.getElementById("mushafPageContent").style.visibility = "hidden";
+        d.el.style.transition = "none";
       }
-      d.dx = dx; pickSide(dx); place(dx);
+      var dt = e.timeStamp - d.lt;
+      if (dt > 0){ d.v = d.v * 0.4 + (e.clientX - d.lx) / dt * 0.6; d.lx = e.clientX; d.lt = e.timeStamp; }
+      pickSide(dx || 1);
+      d.dx = d.lay ? dx : dx * 0.25;   // the first / last page: it only gives a little
+      at(d.el, d.dx); if (d.lay) at(d.lay, d.dx + (d.n > mushafPageNum ? -d.W : d.W));
     }, true);
-    var up = function(e){
-      if (!d) return;
+    vp.addEventListener("pointerup", function(e){
+      if (!d || e.pointerId !== d.id) return;
       if (!d.on){ d = null; return; }
       e.stopImmediatePropagation(); e.stopPropagation();   // (the old swipe-on-release must not turn the page a second time)
       swipedRecently = true; setTimeout(function(){ swipedRecently = false; }, 350);
-      var dt = Math.max(1, Date.now() - d.t), fast = Math.abs(d.dx) > 40 && Math.abs(d.dx) / dt > 0.45;
-      var ok = d.n >= 1 && d.n <= 604 && (Math.abs(d.dx) > d.W * 0.25 || fast);
-      end(ok);
-    };
-    vp.addEventListener("pointerup", up, true);
-    vp.addEventListener("pointercancel", function(){ if (d && d.on) end(false); else d = null; }, true);
-  })();
+      var v = e.timeStamp - d.lt > 90 ? 0 : d.v * (d.dx > 0 ? 1 : -1);   // the speed at the end, in the direction of the turn
+      end(!!d.lay && (v > 0.3 && Math.abs(d.dx) > 12 || Math.abs(d.dx) > d.W * 0.2 && v > -0.2));
+    }, true);
+    vp.addEventListener("pointercancel", function(e){ if (!d || e.pointerId !== d.id) return; if (d.on) end(false); else d = null; }, true);
+  })();;
 
   // ---------------- the mushaf: a page slider, and the pages kept on the phone ----------------
   // 1) A slider above the bottom buttons: drag it to go anywhere in the mushaf at once; while dragging a bubble
