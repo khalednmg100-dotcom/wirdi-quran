@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jP2U+FUBt1NH8Z/9vCc0wjYsXrDV+dNAArSsqUx8jKs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-AY39zlPJj05TjtP8TIp9XZ4oeur8Zrqw5f6E96vj8LQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1408,6 +1408,10 @@
   body.ts-mode .ml-ready .ml-wrap{opacity:0;}
 
 /*/WIRDI4-CSS*/
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
+  :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
+  html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
   html.wn-app{--sab:max(12px, var(--sab), var(--safe-area-inset-bottom, 0px));}
   :root{--sab:max(var(--sab), var(--safe-area-inset-bottom, 0px));}
@@ -7856,7 +7860,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "451376935c55", verChecked = 0;
+  var WIRDI_BUILD = "893f8aa82196", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -9958,7 +9962,7 @@ const EVENING_ADHKAR = [
   // ---------------- Ramadan: its own look, the day's fast, duas, preparations, a daily check and the khatm plan ----------------
   // Everything switches on by itself from the Hijri date (Umm al-Qura calendar on the phone, moved a day by the
   // control panel's config.json — remote.js — or by the user, since Egypt may start a day apart):
-  //   before   (the 40 days before): «باقي X يوم على رمضان» + the preparations and the khatm plan to set up;
+  //   before   (the rest of the year): «باقي X يوم على رمضان» + the preparations and the khatm plan to set up;
   //   ramadan  (day 1…29/30): the lanterns on the home screen, the day number, imsak / iftar with the time left,
   //            today's check (fast, prayers, taraweeh, wird, sadaqah) and the khatm wird of the day;
   //   eid      (1–3 Shawwal): «عيد مبارك», the takbir and a greeting to share.
@@ -9969,9 +9973,8 @@ const EVENING_ADHKAR = [
   // Storage (new keys): wirdi4-khatm, wirdi4-rm-prep-<hijri year>, wirdi4-rm-day-<hijri year>, wirdi4-rm-mine,
   // wirdi4-rm-shift, wirdi4-rm-notif.
   var STORE_KHATM = "wirdi4-khatm";
-  // Everything here stays hidden until the day before Ramadan 1448 (the control panel can move the day:
-  // config.json ramadan.showFrom). Seven taps on «السلام عليكم» show it on this phone only, to try it before.
-  var RM_LAUNCH = "2027-02-07";
+  // Open to everyone since 7 December 2026 (the control panel can still move the day: config.json ramadan.showFrom).
+  var RM_LAUNCH = "2026-12-07";
   function rmLaunchDay(){ var c = typeof remoteCfg === "function" ? remoteCfg() : null, d = c && c.ramadan && c.ramadan.showFrom; return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d || "") ? d : RM_LAUNCH; }
   function rmLaunched(date){
     if (loadJSON("wirdi4-rm-preview", false)) return true;
@@ -10018,7 +10021,7 @@ const EVENING_ADHKAR = [
         var len = 30, e = rmHijri(new Date(d.getTime() + 29 * RM_DAY_MS + 12 * 3600000));
         if (e && e.m === 10) len = 29;
         var shift = +loadJSON("wirdi4-rm-shift", 0) || 0;
-        var st = new Date(d.getTime() + shift * RM_DAY_MS);
+        var st = new Date(d.getTime() + 12 * 3600000); st = new Date(st.getFullYear(), st.getMonth(), st.getDate() + shift);   // (midnight, also across summer time)
         if (base.getTime() >= st.getTime() + (len + 3) * RM_DAY_MS) continue;   // this year's Ramadan and Eid are over
         return { start: st, days: len, y: h.y };
       }
@@ -10030,7 +10033,7 @@ const EVENING_ADHKAR = [
     var now = rmNow(), f = rmFindStart(now); if (!f) return { phase: null };
     var diff = Math.round((rmMid(now) - f.start) / RM_DAY_MS);
     var o = { start: f.start, days: f.days, y: f.y, phase: null, day: diff + 1, left: -diff };
-    if (diff < 0 && diff >= -40) o.phase = "before";
+    if (diff < 0) o.phase = "before";
     else if (diff >= 0 && diff < f.days) o.phase = "ramadan";
     else if (diff >= f.days && diff < f.days + 3) o.phase = "eid";
     var cfg = typeof remoteCfg === "function" ? remoteCfg() : null;
@@ -10282,7 +10285,7 @@ const EVENING_ADHKAR = [
   }
   function rmHeroHtml(st, big){
     var h = '<div class="rm-hero' + (big ? ' big' : '') + '"><div class="rm-lanterns" aria-hidden="true">' + RM_LANTERN + RM_LANTERN + RM_LANTERN + '</div>';
-    if (st.phase === "before") h += '<div class="rm-k">رمضان على الأبواب</div><div class="rm-big">باقي ' + rmDays(st.left) + '</div><div class="rm-s">' + st.start.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }) + ' بإذن الله</div>';
+    if (st.phase === "before") h += '<div class="rm-k">' + (st.left <= 30 ? "رمضان على الأبواب — باقي" : "باقي على رمضان") + '</div><div class="rm-big">' + rmDays(st.left) + '</div><div class="rm-s">' + st.start.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }) + ' بإذن الله، والعبرة برؤية الهلال<br>اللهم بلّغنا رمضان 🤍</div>';
     else if (st.phase === "ramadan") h += '<div class="rm-k">رمضان كريم 🌙</div><div class="rm-big">اليوم ' + rmNum(st.day) + '</div><div class="rm-s">' + (st.day > st.days - 10 ? "العشر الأواخر — تحرَّ ليلة القدر ✨" : "من " + rmNum(st.days) + " يوم") + '</div>';
     else if (st.phase === "eid") h += '<div class="rm-k">عيد مبارك 🎉</div><div class="rm-big">تقبّل الله منا ومنكم</div><div class="rm-s">الله أكبر الله أكبر، لا إله إلا الله، والله أكبر الله أكبر، ولله الحمد</div>';
     else h += '<div class="rm-k">شهر رمضان</div><div class="rm-big">' + (st.start ? "باقي " + rmDays(st.left) : "") + '</div>';
@@ -10331,7 +10334,7 @@ const EVENING_ADHKAR = [
     // setup: how many khatmas, over how many days, from when
     var st = rmState(), f = rm.form || (rm.form = {
       n: khatm ? khatm.n : 1, days: khatm ? khatm.days : (st.days || 30),
-      start: khatm ? khatm.start : (st.phase === "before" ? rmYmd(st.start) : rmYmd(rmNow())), split: khatm ? !!khatm.split : true
+      start: khatm ? khatm.start : (st.phase === "before" && st.left <= 70 ? rmYmd(st.start) : rmYmd(rmNow())), split: khatm ? !!khatm.split : true
     });
     var per = Math.round(604 * f.n / f.days);
     h += '<div class="hf-card rm-setup"><div class="hf-label">📗 خطة الختمة</div>' +
@@ -10474,7 +10477,7 @@ const EVENING_ADHKAR = [
     var hello = document.getElementById("greetingLine"), taps = 0, tapT = 0;
     if (hello) hello.addEventListener("click", function(){
       clearTimeout(tapT); tapT = setTimeout(function(){ taps = 0; }, 1500);
-      if (++taps < 7) return;
+      if (++taps < 7 || rmYmd(rmNow()) >= rmLaunchDay()) return;   // (already open to everyone)
       taps = 0; var on = !loadJSON("wirdi4-rm-preview", false); saveJSON("wirdi4-rm-preview", on);
       showToast(on ? "🌙 معاينة رمضان والختمة اتفتحت على موبايلك بس" : "معاينة رمضان اتقفلت"); rmHomeRender();
       if (window.__wirdiReschedule) window.__wirdiReschedule();
