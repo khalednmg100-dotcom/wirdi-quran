@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QuFdglHL1smldRUxKoYcC7nnfAmfbqXPQfo8RuyfC8o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-G6jVJWyfVLICt5QDkyJODTzTd+U/xvUB3RkUW3G87Wk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1523,6 +1523,71 @@
   body:has(#view-home:not([hidden])){background:linear-gradient(180deg, color-mix(in srgb, var(--sky-ink, var(--teal)) 20%, var(--paper)) 0, var(--paper) 440px) var(--paper) no-repeat;}
   #view-home .topbar{border-bottom:0; margin-bottom:6px;}
   #view-home > .topbar ~ *{margin-bottom:12px;}
+
+  /* ==== «اختبر حفظك» • «المتشابهات» • «دروس العقيدة» • «درجاتي» (learn.js) ==== */
+  #view-learn .quran, .ln-opt.quran{font-family:"KFGQPC Hafs","Amiri Quran","Amiri",serif;}
+  .ln-hero{display:flex; flex-direction:column; gap:6px; padding:16px; margin-bottom:14px; border-radius:20px; color:#fff; background:linear-gradient(135deg,var(--teal-deep),var(--teal)); box-shadow:0 6px 18px var(--shadow);}
+  .ln-hero b{font-size:1.15rem;} .ln-hero span{font-size:.86rem; line-height:1.8; opacity:.95;} .ln-hero small{font-size:.76rem; opacity:.85;}
+  .ln-hero .bar{background:rgba(255,255,255,.25);} .ln-hero .bar .fill{background:#FFE29A;}
+  .ln-row{display:flex; align-items:center; gap:12px; width:100%; margin-bottom:10px; padding:12px 14px; border:0; border-radius:18px; background:var(--paper-2); box-shadow:0 2px 10px rgba(20,40,35,.07); color:var(--ink); font:inherit; text-align:right;}
+  :root:not([data-theme="dark"]):not(.aurora) .ln-row, :root:not([data-theme="dark"]):not(.aurora) .ln-card, :root:not([data-theme="dark"]):not(.aurora) .ln-opt, :root:not([data-theme="dark"]):not(.aurora) .ln-ev, :root:not([data-theme="dark"]):not(.aurora) .ln-srow, :root:not([data-theme="dark"]):not(.aurora) .ln-cell, :root:not([data-theme="dark"]):not(.aurora) .ln-tile, :root:not([data-theme="dark"]):not(.aurora) .ln-hist, :root:not([data-theme="dark"]):not(.aurora) .ln-mut, :root:not([data-theme="dark"]):not(.aurora) .ln-rev{background:#fff;}
+  .ln-ic{flex:none; width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; background:var(--teal-tint);}
+  .ln-tx{flex:1; min-width:0;} .ln-tx b{display:block; font-size:.98rem; line-height:1.6;} .ln-tx small{display:block; font-size:.76rem; color:var(--ink-soft); line-height:1.6;}
+  .ln-go{flex:none; color:var(--ink-soft); font-size:1.3rem;}
+  .ln-search{width:100%; margin-bottom:10px; padding:11px 14px; border-radius:14px; border:1px solid var(--paper-3); background:var(--paper-2); color:var(--ink); font:inherit;}
+  .ln-list{display:grid; gap:8px;}
+  .ln-srow{display:flex; align-items:center; gap:10px; padding:10px 12px; border:0; border-radius:14px; background:var(--paper-2); color:var(--ink); font:inherit; text-align:right;} .ln-srow[hidden]{display:none;}
+  .ln-srow b{flex:1; font-family:"Amiri",serif; font-size:1.08rem;} .ln-srow small{color:var(--ink-soft); font-size:.74rem;}
+  .ln-num{flex:none; width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--teal-tint); color:var(--teal-deep); font-weight:800; font-size:.8rem;}
+  .ln-best{font-style:normal; font-size:.72rem; font-weight:800; color:#fff; background:var(--teal); border-radius:99px; padding:2px 8px;}
+  .ln-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px;}
+  .ln-cell{display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 2px; border:0; border-radius:14px; background:var(--paper-2); color:var(--ink); font:inherit;} .ln-cell b{font-size:1.1rem;} .ln-cell small{font-size:.62rem; color:var(--ink-soft);}
+  .ln-prog{display:flex; justify-content:space-between; font-size:.82rem; font-weight:700; color:var(--ink-soft); margin-bottom:6px;}
+  .ln-card{margin:14px 0 12px; padding:16px; border-radius:20px; background:var(--paper-2); box-shadow:0 2px 10px rgba(20,40,35,.07);}
+  .ln-lead{font-weight:800; color:var(--teal-deep); font-size:.92rem; margin-bottom:8px;}
+  .ln-qt{font-size:1.05rem; line-height:2;} .ln-qt.quran{font-size:1.3rem; line-height:2.2;}
+  .ln-opts{display:grid; gap:9px;}
+  .ln-opt{padding:12px 14px; border:2px solid transparent; border-radius:16px; background:var(--paper-2); color:var(--ink); font:inherit; font-size:.95rem; line-height:1.8; text-align:right; box-shadow:0 1px 6px rgba(20,40,35,.06); transition:transform .15s, background .2s, border-color .2s;}
+  .ln-opt.quran{font-size:1.18rem; line-height:2;}
+  .ln-opt:active{transform:scale(.98);}
+  .ln-opt.ok{border-color:#1E9E6A; background:rgba(30,158,106,.12) !important;} .ln-opt.bad{border-color:#D9534F; background:rgba(217,83,79,.1) !important; animation:lnShake .35s;}
+  .ln-opt.dim{opacity:.55;}
+  @keyframes lnShake{25%{transform:translateX(-5px);} 75%{transform:translateX(5px);}}
+  .ln-noteq{margin:12px 2px 0; font-size:.8rem; color:var(--ink-soft); line-height:1.7;}
+  .ln-next{margin-top:12px;}
+  .ln-score{display:flex; flex-direction:column; align-items:center; gap:8px; padding:18px 10px; text-align:center;}
+  .ln-ring{width:132px; height:132px; border-radius:50%; padding:10px; background:conic-gradient(var(--teal) calc(var(--p) * 1%), var(--paper-3) 0); animation:lnPop .5s cubic-bezier(.2,.8,.3,1.3);}
+  .ln-ring > span{display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; border-radius:50%; background:var(--paper);}
+  .ln-ring b{font-size:1.7rem; font-weight:800; color:var(--teal-deep);} .ln-ring small{font-size:.85rem; color:var(--ink-soft);}
+  .ln-grade{font-size:1.3rem;} .ln-score > span{font-size:.88rem; color:var(--ink-soft); line-height:1.8;}
+  @keyframes lnPop{from{transform:scale(.6); opacity:0;}}
+  .ln-acts{display:flex; gap:8px; margin:12px 0;} .ln-acts .btn{flex:1;}
+  .ln-rev{margin-bottom:10px; padding:12px 14px; border-radius:16px; background:var(--paper-2);} .ln-rev small{display:block; margin-top:4px; font-size:.74rem; color:var(--ink-soft);}
+  .ln-revok{margin-top:6px; color:#1E9E6A; font-weight:700; line-height:1.9;} .ln-revok.quran{font-size:1.1rem;}
+  .ln-note{font-size:.84rem; color:var(--ink-soft); line-height:1.8;}
+  .ln-mut{margin-bottom:12px; padding:6px 14px; border-radius:16px; background:var(--paper-2);}
+  .ln-mrow{padding:8px 0; border-bottom:1px dashed var(--paper-3);} .ln-mrow:last-child{border-bottom:0;}
+  .ln-mrow .quran{font-size:1.15rem; line-height:2.1;} .ln-mrow mark{background:rgba(212,160,23,.25); color:inherit; border-radius:6px; padding:0 3px;}
+  .ln-mrow small{font-size:.72rem; color:var(--ink-soft);} .ln-mrow.here small{color:var(--teal-deep); font-weight:800;}
+  .ln-points p{margin:0 0 10px; padding:12px 14px; border-radius:16px; background:var(--teal-tint); line-height:1.95; font-size:.95rem;}
+  .ln-ev{margin-bottom:10px; padding:14px; border-radius:16px; background:var(--paper-2); box-shadow:0 1px 6px rgba(20,40,35,.06);}
+  .ln-ev .quran{font-size:1.25rem; line-height:2.2;} .ln-ev small{display:block; margin-top:6px; font-size:.74rem; color:var(--gold); font-weight:700;}
+  .ln-who{display:block; font-size:.78rem; color:var(--ink-soft); margin-bottom:4px;} .ln-hd{font-family:"Amiri",serif; font-size:1.1rem; line-height:2.1;}
+  .ln-big{margin-top:8px;}
+  .ln-tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+  .ln-tile{padding:14px; border-radius:18px; background:var(--paper-2); text-align:center;} .ln-tile b{display:block; font-size:1.5rem; color:var(--teal-deep);} .ln-tile small{font-size:.76rem; color:var(--ink-soft);}
+  .ln-split{display:flex; justify-content:space-around; font-size:.85rem; font-weight:700; color:var(--ink-soft); margin-bottom:6px;}
+  .ln-hist{display:flex; align-items:center; gap:12px; margin-bottom:8px; padding:10px 12px; border-radius:14px; background:var(--paper-2);}
+  .ln-pct{flex:none; min-width:52px; padding:6px 0; border-radius:12px; text-align:center; font-weight:800; background:var(--paper-3);} .ln-pct.hi{background:rgba(30,158,106,.15); color:#1E9E6A;} .ln-pct.lo{background:rgba(217,83,79,.12); color:#C0392B;}
+  .ln-news{display:grid; gap:10px; margin:6px 0 14px; max-height:56vh; overflow:auto;}
+  .ln-nrow{display:flex; gap:12px; align-items:flex-start; text-align:right;} .ln-nrow > span{flex:none; width:40px; height:40px; border-radius:13px; display:flex; align-items:center; justify-content:center; background:var(--teal-tint); font-size:1.2rem;}
+  .ln-nrow b{display:block; font-size:.95rem;} .ln-nrow small{display:block; font-size:.8rem; color:var(--ink-soft); line-height:1.7;}
+  /* «ادعُ لحبايبك» (Wirdi) */
+  .md-set input{width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--paper-3); background:var(--paper); color:var(--ink); font:inherit;}
+  .md-chips{display:flex; gap:8px; margin-top:10px;} .md-chips span{flex:1; text-align:center; padding:9px 6px; border-radius:12px; border:1px solid var(--paper-3); font-size:.84rem; font-weight:700; cursor:pointer;}
+  .md-chips span.on{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .md-acts{display:flex; gap:8px; margin-top:12px;} .md-acts .btn{flex:1;} .md-acts .btn[hidden]{display:none;}
+  .my-dua .rh-names i{font-style:normal; font-weight:400; font-size:.78rem; color:var(--ink-soft);}
 
 /*/WIRDI4-CSS*/
   :root{--sab:max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));}
@@ -7859,7 +7924,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "ea32376cfc27", verChecked = 0;
+  var WIRDI_BUILD = "742bd3d9bb9e", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -12684,6 +12749,519 @@ const EVENING_ADHKAR = [
       wSave(); renderWirdCard();
       if (window.__wirdiReschedule) window.__wirdiReschedule();
     });
+  })();
+
+  // ---- generated by gen_aqeedah.js (do not edit here): the lessons of «التوحيد والعقيدة» ----
+  var AQ_HADITH = {"muadh":{"t":"يَا مُعَاذُ، هَلْ تَدْرِي حَقَّ اللَّهِ عَلَى عِبَادِهِ وَمَا حَقُّ الْعِبَادِ عَلَى اللَّهِ. قُلْتُ اللَّهُ وَرَسُولُهُ أَعْلَمُ. قَالَ فَإِنَّ حَقَّ اللَّهِ عَلَى الْعِبَادِ أَنْ يَعْبُدُوهُ وَلاَ يُشْرِكُوا بِهِ شَيْئًا، وَحَقَّ الْعِبَادِ عَلَى اللَّهِ أَنْ لاَ يُعَذِّبَ مَنْ لاَ يُشْرِكُ بِهِ شَيْئًا","r":"صحيح البخاري (٢٨٥٦)","w":"عن معاذ بن جبل رضي الله عنه"},"shafaa":{"t":"أَسْعَدُ النَّاسِ بِشَفَاعَتِي يَوْمَ الْقِيَامَةِ مَنْ قَالَ لاَ إِلَهَ إِلاَّ اللَّهُ، خَالِصًا مِنْ قَلْبِهِ أَوْ نَفْسِهِ","r":"صحيح البخاري (٩٩)","w":"عن أبي هريرة رضي الله عنه"},"names99":{"t":"إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مِائَةً إِلاَّ وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ","r":"صحيح البخاري (٧٣٩٢)","w":"عن أبي هريرة رضي الله عنه"},"niyyah":{"t":"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى","r":"صحيح البخاري (١)","w":"عن عمر بن الخطاب رضي الله عنه"},"biggest":{"t":"أَنْ تَجْعَلَ لِلَّهِ نِدًّا وَهْوَ خَلَقَكَ","r":"صحيح البخاري (٤٤٧٧)","w":"لما سأله ابن مسعود رضي الله عنه: أيّ الذنب أعظم عند الله؟"},"mujibat":{"t":"مَنْ مَاتَ لاَ يُشْرِكُ بِاللَّهِ شَيْئًا دَخَلَ الْجَنَّةَ وَمَنْ مَاتَ يُشْرِكُ بِاللَّهِ شَيْئًا دَخَلَ النَّارَ","r":"صحيح مسلم (٩٣)","w":"عن جابر رضي الله عنه"},"shuraka":{"t":"قَالَ اللَّهُ تَبَارَكَ وَتَعَالَى أَنَا أَغْنَى الشُّرَكَاءِ عَنِ الشِّرْكِ مَنْ عَمِلَ عَمَلاً أَشْرَكَ فِيهِ مَعِي غَيْرِي تَرَكْتُهُ وَشِرْكَهُ","r":"صحيح مسلم (٢٩٨٥)","w":"عن أبي هريرة رضي الله عنه"},"pillars":{"t":"بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ","r":"صحيح البخاري (٨)","w":"عن ابن عمر رضي الله عنهما"},"islam":{"t":"الإِسْلاَمُ أَنْ تَشْهَدَ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ وَتُقِيمَ الصَّلاَةَ وَتُؤْتِيَ الزَّكَاةَ وَتَصُومَ رَمَضَانَ وَتَحُجَّ الْبَيْتَ إِنِ اسْتَطَعْتَ إِلَيْهِ سَبِيلاً","r":"صحيح مسلم (٨)","w":"من حديث جبريل — عن عمر بن الخطاب رضي الله عنه"},"iman":{"t":"أَنْ تُؤْمِنَ بِاللَّهِ وَمَلاَئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ","r":"صحيح مسلم (٨)","w":"من حديث جبريل — عن عمر بن الخطاب رضي الله عنه"},"ihsan":{"t":"أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ","r":"صحيح مسلم (٨)","w":"من حديث جبريل — عن عمر بن الخطاب رضي الله عنه"},"jibril":{"t":"فَإِنَّهُ جِبْرِيلُ أَتَاكُمْ يُعَلِّمُكُمْ دِينَكُمْ","r":"صحيح مسلم (٨)","w":"من حديث جبريل — عن عمر بن الخطاب رضي الله عنه"},"angels":{"t":"خُلِقَتِ الْمَلاَئِكَةُ مِنْ نُورٍ وَخُلِقَ الْجَانُّ مِنْ مَارِجٍ مِنْ نَارٍ وَخُلِقَ آدَمُ مِمَّا وُصِفَ لَكُمْ","r":"صحيح مسلم (٢٩٩٦)","w":"عن عائشة رضي الله عنها"},"qadar":{"t":"كَتَبَ اللَّهُ مَقَادِيرَ الْخَلاَئِقِ قَبْلَ أَنْ يَخْلُقَ السَّمَوَاتِ وَالأَرْضَ بِخَمْسِينَ أَلْفَ سَنَةٍ","r":"صحيح مسلم (٢٦٥٣)","w":"عن عبد الله بن عمرو رضي الله عنهما"},"branches":{"t":"الإِيمَانُ بِضْعٌ وَسَبْعُونَ أَوْ بِضْعٌ وَسِتُّونَ شُعْبَةً فَأَفْضَلُهَا قَوْلُ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَدْنَاهَا إِمَاطَةُ الأَذَى عَنِ الطَّرِيقِ وَالْحَيَاءُ شُعْبَةٌ مِنَ الإِيمَانِ","r":"صحيح مسلم (٣٥)","w":"عن أبي هريرة رضي الله عنه"}};
+  var AQ_LESSONS = [{"id":"why","t":"ليه ربنا خلقنا؟","ic":"🌍","p":["ربنا سبحانه خلقنا لهدف واحد واضح: إننا نعبده وحده.","العبادة مش الصلاة بس — هي كل حاجة ربنا بيحبها: الصلاة، والدعاء، وبرّ الوالدين، والكلمة الحلوة، وحتى النية الطيبة في الشغل.","وعشان كده ربنا بعت الرسل كلهم برسالة واحدة: اعبدوا الله وحده وسيبوا عبادة أي حاجة غيره.","وده «حق الله على العباد». ومن عاش على كده ربنا وعده إنه ما يعذّبه."],"e":[{"q":[51,56,56]},{"q":[16,36,36]},{"h":"muadh"}],"x":[["ربنا خلق الجن والإنس ليه؟",["عشان يعبدوه وحده","عشان يشتغلوا ويكسبوا","من غير سبب"],0],["العبادة هي…",["الصلاة والصيام بس","كل قول وعمل ظاهر وباطن ربنا بيحبه ويرضاه","قراءة القرآن بس"],1],["إيه «حق الله على العباد» في حديث معاذ؟",["إنهم يصلّوا كتير","إنهم يعبدوه ولا يشركوا به شيئًا","إنهم يحجّوا كل سنة"],1]]},{"id":"shahada","t":"معنى «لا إله إلا الله»","ic":"☝️","p":["معناها: مفيش حد يستحق العبادة بحق غير الله.","فيها جزئين: «لا إله» تنفي العبادة عن أي حد غير الله، و«إلا الله» تثبتها لله وحده.","مش كفاية تتقال باللسان بس — لازم القلب يصدّقها والعمل يمشي عليها.","وأسعد الناس بشفاعة النبي ﷺ يوم القيامة اللي قالها خالصة من قلبه."],"e":[{"q":[47,19,19]},{"q":[2,256,256]},{"h":"shafaa"}],"x":[["معنى «لا إله إلا الله»…",["لا خالق إلا الله بس","لا معبود بحق إلا الله","الله موجود"],1],["«لا إله» في الشهادة بتعمل إيه؟",["بتنفي العبادة عن كل ما سوى الله","بتثبت العبادة لله","مالهاش معنى لوحدها"],0],["مين أسعد الناس بشفاعة النبي ﷺ؟",["اللي قال لا إله إلا الله خالصًا من قلبه","اللي عنده مال كتير","اللي اتولد في مكة"],0]]},{"id":"kinds","t":"التوحيد بأنواعه","ic":"💎","p":["العلماء بيشرحوا التوحيد في تلات أبواب عشان يبقى سهل نفهمه:","توحيد الربوبية: إن الله وحده الخالق والرازق والمدبّر لكل حاجة. وده حتى المشركين زمان كانوا مقرّين بيه.","توحيد الألوهية (العبادة): إننا نعبد الله وحده — الدعاء والذبح والنذر والخوف والرجاء والتوكل، كله لله. وده اللي الرسل جم عشانه.","توحيد الأسماء والصفات: إننا نؤمن بأسماء الله وصفاته اللي في القرآن والسنة، من غير ما نشبّهه بخلقه ولا ننكر حاجة منها."],"e":[{"q":[10,31,31]},{"q":[1,5,5]},{"q":[42,11,11]}],"x":[["الإيمان إن الله وحده الخالق والرازق اسمه…",["توحيد الربوبية","توحيد الألوهية","توحيد الأسماء والصفات"],0],["إن الدعاء والتوكل والنذر يبقوا لله وحده ده…",["توحيد الربوبية","توحيد الألوهية (العبادة)","مش من التوحيد"],1],["آية الشورى (١١) اللي بتقول إن ربنا مفيش حاجة زيه، أصل في…",["توحيد الأسماء والصفات","أركان الإسلام","أحكام الصيام"],0],["المشركين زمان كانوا مقرّين بإيه؟",["إن الله هو الخالق الرازق","إن العبادة لله وحده","بالبعث بعد الموت"],0]]},{"id":"names","t":"أسماء الله الحسنى وصفاته","ic":"✨","p":["ربنا ليه أسماء كلها حسنى، وصفات كلها كمال: الرحمن الرحيم، السميع البصير، العليم الحكيم…","بنثبتها زي ما جت في القرآن والسنة، ونعرف إن ربنا مش شبه أي حاجة من خلقه.","وبندعي ربنا بيها: «يا رحمن ارحمني»، «يا رزّاق ارزقني».","وفي الحديث: لله تسعة وتسعين اسمًا، اللي يحصيها — يحفظها ويفهمها ويعمل بيها — يدخل الجنة."],"e":[{"q":[7,180,180]},{"q":[112,1,4]},{"h":"names99"}],"x":[["أسماء الله سبحانه…",["كلها حسنى","بعضها حسنى","مالهاش معنى"],0],["بنتعامل مع صفات الله إزاي؟",["نثبتها من غير تشبيه ولا إنكار","نشبّهها بصفات البشر","ننكرها"],0],["في الحديث: مين يدخل الجنة؟",["اللي أحصى الأسماء التسعة والتسعين","اللي عدّها مرة واحدة بس","اللي كتبها على الحيطة"],0]]},{"id":"ikhlas","t":"العبادة والإخلاص","ic":"🤍","p":["أي عبادة عشان ربنا يقبلها لازم فيها شرطين: إخلاص لله، ومتابعة للنبي ﷺ.","الإخلاص: إنك تعمل الحاجة عشان ربنا، مش عشان الناس تشوفك.","والدعاء عبادة عظيمة — بنطلب من الله وحده، وهو وعد إنه يستجيب.","وحتى حياتك كلها ممكن تبقى عبادة بالنية: «قل إن صلاتي ونسكي ومحياي ومماتي لله رب العالمين»."],"e":[{"q":[98,5,5]},{"q":[6,162,163]},{"q":[40,60,60]},{"h":"niyyah"}],"x":[["شروط قبول العبادة…",["الإخلاص لله ومتابعة النبي ﷺ","إنها تكون كتير","إن الناس تشوفها"],0],["الدعاء…",["عبادة لازم تكون لله وحده","ممكن نطلبه من أي حد ميت","مش عبادة"],0],["«إنما الأعمال بالنيات» معناها…",["قيمة العمل على قد النية اللي وراه","النية مش مهمة","العمل الكتير أهم من النية"],0]]},{"id":"shirk","t":"الشرك وخطورته","ic":"⚠️","p":["الشرك إنك تجعل لله شريك في حاجة تخصّه — زي إنك تدعي حد غيره أو تذبح أو تنذر لغيره.","وهو أعظم ذنب، والنبي ﷺ قال إنه أكبر الذنوب: إنك تجعل لله ندّ وهو اللي خلقك.","والشرك الأكبر بيخرّج من الإسلام، وربنا ما بيغفرهوش لمن مات عليه.","وفيه شرك أصغر زي الرياء (إنك تعمل العمل عشان الناس) — وده بيضيّع ثواب العمل."],"e":[{"q":[4,48,48]},{"q":[31,13,13]},{"h":"biggest"},{"h":"mujibat"},{"h":"shuraka"}],"x":[["أعظم ذنب حسب الحديث…",["إنك تجعل لله ندًّا وهو خلقك","الكذب","ترك السنن"],0],["ربنا ما يغفرش…",["الشرك لمن مات عليه","أي ذنب","الذنوب الصغيرة"],0],["الرياء نوعه…",["شرك أصغر","مش ذنب","عبادة"],0],["اللي مات لا يشرك بالله شيئًا…",["يدخل الجنة","مالوش وعد","يدخل النار"],0]]},{"id":"islam5","t":"أركان الإسلام الخمسة","ic":"🕋","p":["الإسلام مبني على خمس أركان زي البيت اللي واقف على أعمدة:","١- الشهادتين: لا إله إلا الله، محمد رسول الله.  ٢- إقامة الصلاة: خمس صلوات في اليوم والليلة.","٣- إيتاء الزكاة: جزء صغير من المال للفقراء لما المال يبلغ النصاب ويحول عليه الحول.  ٤- صوم رمضان.","٥- حج البيت لمن استطاع — مرة واحدة في العمر."],"e":[{"h":"pillars"},{"h":"islam"},{"q":[2,43,43]},{"q":[2,183,183]},{"q":[3,97,97]}],"x":[["كام ركن للإسلام؟",["٣","٥","٦"],1],["أول ركن من أركان الإسلام…",["الصلاة","الشهادتان","الصوم"],1],["الحج واجب…",["على المستطيع مرة في العمر","كل سنة على الكل","مش ركن"],0],["كام صلاة مفروضة في اليوم والليلة؟",["٣","٥","٧"],1]]},{"id":"iman6","t":"أركان الإيمان الستة","ic":"🌟","p":["لما جبريل سأل النبي ﷺ عن الإيمان قال: إنك تؤمن بستة أركان:","بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.","الإيمان يعني تصديق بالقلب، وكلام باللسان، وعمل بالجوارح.","وكل ركن منهم ليه درس هنا — نمشي واحد واحد."],"e":[{"h":"iman"},{"q":[2,285,285]},{"q":[4,136,136]}],"x":[["كام ركن للإيمان؟",["٥","٦","٧"],1],["أي واحد من دول من أركان الإيمان؟",["الإيمان بالقدر خيره وشره","الزكاة","الحج"],0],["الإيمان هو…",["تصديق بالقلب وقول باللسان وعمل بالجوارح","كلام باللسان بس","إحساس في القلب بس"],0]]},{"id":"angels","t":"الإيمان بالملائكة","ic":"🕊️","p":["الملائكة خلق من خلق الله، اتخلقوا من نور، وما بيعصوش ربنا أبدًا.","منهم جبريل اللي بينزل بالوحي، وميكائيل الموكّل بالمطر، وإسرافيل الموكّل بالنفخ في الصور، وملك الموت.","ومنهم اللي بيكتبوا أعمالنا، واللي بيحفظونا بأمر الله.","بنؤمن بيهم كلهم: اللي نعرف اسمه بنؤمن بيه باسمه، والباقي بنؤمن بيهم جملة."],"e":[{"h":"angels"},{"q":[66,6,6]},{"q":[35,1,1]}],"x":[["الملائكة اتخلقوا من إيه؟",["من نور","من نار","من طين"],0],["الملك اللي بينزل بالوحي…",["جبريل","ميكائيل","إسرافيل"],0],["الملائكة…",["لا يعصون الله ما أمرهم","بيغلطوا زي البشر","مش موجودين"],0]]},{"id":"books","t":"الإيمان بالكتب والرسل","ic":"📜","p":["ربنا أنزل كتب على رسله: التوراة على موسى، والإنجيل على عيسى، والزبور على داود، وصحف إبراهيم، والقرآن على محمد ﷺ.","القرآن آخر الكتب، وربنا تكفّل بحفظه، وهو المهيمن على اللي قبله.","وربنا بعت رسل مبشّرين ومنذرين، أولهم نوح عليه السلام، وآخرهم محمد ﷺ خاتم النبيين.","بنؤمن بكل الرسل، ونحبهم، ونتبع آخرهم محمد ﷺ."],"e":[{"q":[4,163,163]},{"q":[4,165,165]},{"q":[33,40,40]},{"q":[15,9,9]}],"x":[["آخر الكتب السماوية…",["القرآن","الإنجيل","الزبور"],0],["الإنجيل نزل على…",["موسى","عيسى","داود"],1],["خاتم النبيين…",["محمد ﷺ","عيسى عليه السلام","نوح عليه السلام"],0],["مين اللي تكفّل بحفظ القرآن؟",["الله سبحانه","العلماء بس","محدش"],0]]},{"id":"akhira","t":"الإيمان باليوم الآخر","ic":"⚖️","p":["اليوم الآخر هو يوم القيامة، يوم ربنا يبعث الناس من قبورهم عشان الحساب.","بيدخل فيه الإيمان بكل اللي بعد الموت: القبر ونعيمه وعذابه، والبعث، والحساب، والميزان، والصراط، والجنة والنار.","ولا ذرة خير ولا ذرة شر بتضيع — كل حاجة هتتوزن.","والإيمان باليوم ده بيخلّي الواحد يحسب حساب كلامه وعمله، ويصبر على الدنيا."],"e":[{"q":[22,7,7]},{"q":[99,7,8]}],"x":[["اليوم الآخر هو…",["يوم القيامة","آخر يوم في السنة","يوم الجمعة"],0],["آخر آيتين في سورة الزلزلة معناهم…",["ولا ذرة خير بتضيع","الخير الصغير مالوش قيمة","الحساب على الكبير بس"],0],["من الإيمان باليوم الآخر…",["الإيمان بالميزان والصراط والجنة والنار","الإيمان بالأبراج","مفيش حساب"],0]]},{"id":"qadar","t":"الإيمان بالقدر","ic":"🌙","p":["إنك تؤمن إن ربنا عالم بكل حاجة، وكتبها قبل ما يخلق السماوات والأرض بخمسين ألف سنة.","وإن مفيش حاجة بتحصل إلا بمشيئته، وهو خالق كل شيء.","ومع كده الإنسان ليه اختيار ومشيئة، وهيتحاسب على اختياره — فبناخد بالأسباب ونتوكل على الله.","ولما يحصل حاجة مش على هوانا نقول «قدّر الله وما شاء فعل»، فيرتاح القلب."],"e":[{"q":[54,49,49]},{"q":[57,22,22]},{"q":[81,29,29]},{"h":"qadar"}],"x":[["ربنا كتب مقادير الخلائق إمتى؟",["قبل خلق السماوات والأرض بخمسين ألف سنة","يوم ما الإنسان بيتولد","محدش يعرف"],0],["الإيمان بالقدر معناه إننا…",["نسيب الشغل ونقعد","ناخد بالأسباب ونتوكل على الله","نلوم القدر على ذنوبنا"],1],["الإنسان ليه مشيئة؟",["أيوه، وهي تحت مشيئة الله","لأ خالص","مشيئته فوق مشيئة الله"],0]]},{"id":"ihsan","t":"الإحسان وزيادة الإيمان","ic":"🌱","p":["أعلى درجة في الدين: الإحسان — إنك تعبد الله كأنك شايفه، فإن ما كنتش شايفه فهو شايفك.","الدين تلات درجات زي ما في حديث جبريل: الإسلام، والإيمان، والإحسان.","والإيمان بيزيد بالطاعة وبينقص بالمعصية — عشان كده دايمًا نجدّده بالذكر والقرآن والعمل الصالح.","والإيمان شُعَب كتير: أفضلها «لا إله إلا الله»، وأدناها إماطة الأذى عن الطريق، والحياء شعبة من الإيمان."],"e":[{"h":"ihsan"},{"h":"jibril"},{"q":[48,4,4]},{"h":"branches"}],"x":[["الإحسان هو…",["إنك تعبد الله كأنك تراه","إنك تتصدق بس","إنك تحفظ القرآن"],0],["درجات الدين في حديث جبريل…",["الإسلام ثم الإيمان ثم الإحسان","الصلاة ثم الصوم","مفيش درجات"],0],["الإيمان…",["بيزيد بالطاعة وينقص بالمعصية","ثابت ما بيتغيرش","بيزيد بالمال"],0],["الحياء…",["شعبة من الإيمان","ضعف","مالوش علاقة بالدين"],0]]}];
+
+  // ---------------- «اختبر حفظك» • «المتشابهات» • «دروس التوحيد والعقيدة» • «درجاتي» • «الجديد في التطبيق» ----------------
+  // Every Quran question is made on the phone from the app's own verified Hafs text (QURAN_AYAHS): next ayah, the ayah
+  // before, finish the ayah, which surah, and the similar ayahs (المتشابهات: ayahs that begin alike and go on differently).
+  // The lessons and their questions come from aqeedah_data.js (gen_aqeedah.js). Scores stay on the phone (wirdi4-quiz-log).
+  var LN_ATHAR = /أَثَر/.test("وِرْدِي");   // (the Athar build turns the app's name into «أَثَر» everywhere, this line too)
+  var LN_LOG = "wirdi4-quiz-log", LN_READ = "wirdi4-aq-read";
+  var LN_N = 10;   // questions in a test
+
+  // ---- the words of an ayah, and a plain form for comparing (no marks, one alif) ----
+  function lnPlain(w){ return w.replace(/[ً-ٰٟۖ-ۭـ]/g, "").replace(/[ٱأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
+  var lnWordsMemo = {};
+  function lnWords(s, a){   // → { o: the words as written, p: their plain form }
+    var k = s + ":" + a; if (lnWordsMemo[k]) return lnWordsMemo[k];
+    var o = [], p = [];
+    String(QURAN_AYAHS[s - 1][a - 1]).split(/\s+/).forEach(function(w){ var q = lnPlain(w); if (q){ o.push(w); p.push(q); } });
+    return (lnWordsMemo[k] = { o: o, p: p });
+  }
+  function lnText(s, a){ return QURAN_AYAHS[s - 1][a - 1]; }
+  function lnCut(words, n, fromEnd){   // at most n words, «…» where it was cut
+    if (words.length <= n) return words.join(" ");
+    return fromEnd ? "… " + words.slice(-n).join(" ") : words.slice(0, n).join(" ") + " …";
+  }
+  function lnRef(s, a){ return "سورة " + surahName(s) + " • آية " + toArabicIndic(a); }
+  function lnShuffle(x){ for (var i = x.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = x[i]; x[i] = x[j]; x[j] = t; } return x; }
+  function lnPick(x){ return x[Math.floor(Math.random() * x.length)]; }
+  function lnEsc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ---- the similar ayahs: the same first three words, a different ayah after (small groups only) ----
+  var lnMut = null;
+  function lnMutIndex(){
+    if (lnMut) return lnMut;
+    var by = {}, groups = [], ofAyah = {};
+    for (var s = 1; s <= 114; s++) for (var a = 1; a <= ayahCount(s); a++){
+      var w = lnWords(s, a); if (w.p.length < 4) continue;
+      var k = w.p.slice(0, 3).join(" "); (by[k] = by[k] || []).push([s, a]);
+    }
+    Object.keys(by).forEach(function(k){
+      var g = by[k]; if (g.length < 2 || g.length > 6) return;
+      var texts = {}; g.forEach(function(x){ texts[lnWords(x[0], x[1]).p.join(" ")] = 1; });
+      if (Object.keys(texts).length < 2) return;   // the very same ayah repeated: nothing to tell apart
+      // how many words they share from the start
+      var c = 3, w0 = lnWords(g[0][0], g[0][1]).p;
+      while (g.every(function(x){ var p = lnWords(x[0], x[1]).p; return p.length > c && p[c] === w0[c]; })) c++;
+      var gi = groups.length; groups.push({ m: g, c: c });
+      g.forEach(function(x){ (ofAyah[x[0] + ":" + x[1]] = ofAyah[x[0] + ":" + x[1]] || []).push(gi); });
+    });
+    return (lnMut = { g: groups, of: ofAyah });
+  }
+  function lnMutFor(scope){   // the groups with at least one ayah in the scope
+    var M = lnMutIndex(), seen = {}, out = [];
+    scope.forEach(function(x){ (M.of[x[0] + ":" + x[1]] || []).forEach(function(gi){ if (!seen[gi]){ seen[gi] = 1; out.push(M.g[gi]); } }); });
+    return out;
+  }
+  // a surah's text in plain words appears in other surahs too? (then «which surah» has more than one right answer)
+  var lnWhere = null;
+  function lnSurahsOf(s, a){
+    if (!lnWhere){ lnWhere = {}; for (var i = 1; i <= 114; i++) for (var j = 1; j <= ayahCount(i); j++){ var t = lnWords(i, j).p.join(" "); (lnWhere[t] = lnWhere[t] || {})[i] = 1; } }
+    return Object.keys(lnWhere[lnWords(s, a).p.join(" ")] || {});
+  }
+
+  // ---- the scope of a test: a surah, a juz or the whole mushaf → [[s, a], …] ----
+  function lnScope(kind, ref){
+    var out = [];
+    if (kind === "surah"){ for (var a = 1; a <= ayahCount(ref); a++) out.push([ref, a]); }
+    else if (kind === "juz"){ JUZ[ref - 1].segments.forEach(function(g){ for (var a = g.from; a <= g.to; a++) out.push([g.surah, a]); }); }
+    else for (var s = 1; s <= 114; s++) for (var b = 1; b <= ayahCount(s); b++) out.push([s, b]);
+    return out;
+  }
+  function lnScopeName(kind, ref){ return kind === "surah" ? "سورة " + surahName(ref) : kind === "juz" ? "الجزء " + JUZ_ORDINALS[ref - 1] : "المصحف كله"; }
+  // other ayahs to put beside the right one: near it first (harder), then from the scope, then from the whole mushaf
+  function lnOthers(scope, s, a, n, ok){
+    var near = [], far = [], used = {};
+    used[lnWords(s, a).p.join(" ")] = 1;
+    for (var d = 2; d <= 14; d++) [a - d, a + d].forEach(function(x){ if (x >= 1 && x <= ayahCount(s)) near.push([s, x]); });
+    lnShuffle(near); far = lnShuffle(scope.slice()).slice(0, 300);
+    var out = [], pool = near.concat(far);
+    for (var i = 0; i < pool.length && out.length < n; i++){
+      var x = pool[i], t = lnWords(x[0], x[1]).p.join(" ");
+      if (used[t] || (ok && !ok(x))) continue; used[t] = 1; out.push(x);
+    }
+    while (out.length < n){ var r = [1 + Math.floor(Math.random() * 114)]; r.push(1 + Math.floor(Math.random() * ayahCount(r[0]))); var tt = lnWords(r[0], r[1]).p.join(" "); if (!used[tt]){ used[tt] = 1; out.push(r); } }
+    return out;
+  }
+  function lnQ(type, lead, text, right, wrong, note){   // → a question with its options mixed
+    var opts = lnShuffle([right].concat(wrong));
+    return { type: type, lead: lead, text: text, opts: opts, right: opts.indexOf(right), note: note };
+  }
+  var LN_TYPES = { next: "أكمل الآية اللي بعدها", prev: "إيه الآية اللي قبلها؟", end: "كمّل الآية", surah: "الآية دي في أنهي سورة؟", mut: "المتشابهات" };
+  function lnMake(type, scope){
+    var x, w, i;
+    if (type === "next" || type === "prev"){
+      var cand = scope.filter(function(y){ return type === "next" ? y[1] < ayahCount(y[0]) : y[1] > 1; }); if (!cand.length) return null;
+      x = lnPick(cand); var t = [x[0], x[1] + (type === "next" ? 1 : -1)];
+      w = lnOthers(scope, t[0], t[1], 3, function(y){ return !(y[0] === x[0] && y[1] === x[1]); });
+      return lnQ(type, LN_TYPES[type], lnCut(lnWords(x[0], x[1]).o, 22, type === "next"),
+        lnCut(lnWords(t[0], t[1]).o, 14), w.map(function(y){ return lnCut(lnWords(y[0], y[1]).o, 14); }), lnRef(x[0], x[1]) + " ← " + (type === "next" ? "اللي بعدها" : "اللي قبلها") + " آية " + toArabicIndic(t[1]));
+    }
+    if (type === "end"){
+      var c2 = scope.filter(function(y){ return lnWords(y[0], y[1]).p.length >= 6; }); if (!c2.length) return null;
+      x = lnPick(c2); w = lnWords(x[0], x[1]); i = Math.max(3, Math.floor(w.o.length / 2));
+      var tail = function(y){ var o = lnWords(y[0], y[1]).o; return lnCut(o.slice(Math.max(2, Math.floor(o.length / 2))), 12); };
+      var rt = lnCut(w.o.slice(i), 12), others = lnOthers(scope, x[0], x[1], 6, function(y){ return lnWords(y[0], y[1]).p.length >= 5; }).map(tail).filter(function(t){ return t !== rt; });
+      others = others.filter(function(t, k){ return others.indexOf(t) === k; }).slice(0, 3); if (others.length < 3) return null;
+      return lnQ(type, LN_TYPES.end, lnCut(w.o.slice(0, i), 16, true) + " …", rt, others, lnRef(x[0], x[1]));
+    }
+    if (type === "surah"){
+      for (var tries = 0; tries < 20; tries++){
+        x = lnPick(scope); if (lnWords(x[0], x[1]).p.length < 4 || lnSurahsOf(x[0], x[1]).length > 1) continue;
+        var near2 = []; scope.forEach(function(y){ if (y[0] !== x[0] && near2.indexOf(y[0]) === -1) near2.push(y[0]); });
+        var picks = lnShuffle(near2).slice(0, 3);
+        while (picks.length < 3){ var r = 1 + Math.floor(Math.random() * 114); if (r !== x[0] && picks.indexOf(r) === -1) picks.push(r); }
+        return lnQ(type, LN_TYPES.surah, lnCut(lnWords(x[0], x[1]).o, 26), "سورة " + surahName(x[0]), picks.map(function(r){ return "سورة " + surahName(r); }), lnRef(x[0], x[1]));
+      }
+      return null;
+    }
+    if (type === "mut"){
+      var gs = lnShuffle(lnMutFor(scope));
+      for (var k = 0; k < gs.length; k++){
+        var g = gs[k]; if (g.c < 4) continue;   // (three words alike, like «إن الله لا», are too common to tell a surah by)
+        var inScope = g.m.filter(function(y){ return scope.some(function(z){ return z[0] === y[0] && z[1] === y[1]; }); });
+        // the one asked about: its surah must hold only it in this group, so the surah tells which ending is right
+        var asked = lnShuffle(inScope.slice()).filter(function(y){ return g.m.filter(function(z){ return z[0] === y[0]; }).length === 1; })[0];
+        if (!asked) continue;
+        var cont = function(y){ return lnCut(lnWords(y[0], y[1]).o.slice(g.c), 10); };
+        var right = cont(asked); if (!right) continue;
+        var wrong = []; g.m.forEach(function(y){ var c = cont(y); if (y !== asked && c && c !== right && wrong.indexOf(c) === -1) wrong.push(c); });
+        if (!wrong.length) continue;
+        lnOthers(scope, asked[0], asked[1], 6).forEach(function(y){ var o = lnWords(y[0], y[1]).o; var c = lnCut(o.slice(Math.min(g.c, o.length - 2)), 10); if (wrong.length < 3 && c && c !== right && wrong.indexOf(c) === -1) wrong.push(c); });
+        var where = g.m.filter(function(y){ return y !== asked; }).map(function(y){ return surahName(y[0]) + " " + toArabicIndic(y[1]); }).join(" • ");
+        return lnQ(type, "🔁 في سورة " + surahName(asked[0]) + " — كمّل:", lnWords(asked[0], asked[1]).o.slice(0, g.c).join(" ") + " …", right, wrong.slice(0, 3), lnRef(asked[0], asked[1]) + " — وشبهها: " + where);
+      }
+      return null;
+    }
+    return null;
+  }
+  function lnQuran(kind, ref, onlyMut){
+    var scope = lnScope(kind, ref), types = onlyMut ? ["mut"] : kind === "surah" ? ["next", "next", "prev", "end", "end", "mut"] : ["next", "end", "surah", "surah", "mut", "prev"];
+    var qs = [], guard = 0;
+    while (qs.length < LN_N && guard++ < 80){
+      var q = lnMake(types[qs.length % types.length], scope) || lnMake(onlyMut ? "mut" : "next", scope);
+      if (q && !qs.some(function(o){ return o.text === q.text; })) qs.push(q);
+    }
+    return qs;
+  }
+
+  // ---- scores ----
+  function lnLog(){ var l = loadJSON(LN_LOG, []); return Array.isArray(l) ? l : []; }
+  function lnSave(r){ var l = lnLog(); l.push(r); if (l.length > 400) l = l.slice(-400); saveJSON(LN_LOG, l); }
+  function lnBest(kind, ref){ var b = -1; lnLog().forEach(function(r){ if (r.k === kind && r.r === ref) b = Math.max(b, Math.round(r.s / r.n * 100)); }); return b; }
+  function lnGrade(p){ return p >= 90 ? ["ممتاز", "🏆"] : p >= 75 ? ["جيد جدًا", "🌟"] : p >= 60 ? ["جيد", "👍"] : p >= 40 ? ["مقبول", "💪"] : ["محتاج مراجعة", "📖"]; }
+
+  // ---------------- the screens ----------------
+  var ln = { el: null, stack: [], quiz: null };
+  function lnBuild(){
+    if (ln.el) return ln.el;
+    var m = document.createElement("main"); m.id = "view-learn"; m.className = "view"; m.hidden = true;
+    m.innerHTML = '<div class="view-header"><span class="view-title" id="lnTitle"></span></div><div id="lnBody"></div>';
+    var ref = document.getElementById("view-duas"); (ref ? ref.parentNode : document.body).insertBefore(m, ref ? ref.nextSibling : null);
+    if (VIEW_IDS.indexOf("learn") === -1) VIEW_IDS.push("learn");
+    m.addEventListener("click", lnClick); m.addEventListener("input", lnInput);
+    ln.el = m; return m;
+  }
+  function lnGo(screen, arg, replace){
+    lnBuild(); if (replace) ln.stack.pop(); ln.stack.push([screen, arg]);
+    if (currentView !== "learn") showView("learn");
+    lnRender(); scrollTo(0, 0);
+  }
+  function lnOpen(screen, arg){ ln.stack = []; lnGo(screen, arg); }
+  function lnBack(){ if (ln.stack.length > 1){ ln.stack.pop(); if (ln.stack[ln.stack.length - 1][0] === "quiz") ln.stack.pop(); lnRender(); scrollTo(0, 0); return true; } return false; }
+  function lnTitle(t){ document.getElementById("lnTitle").textContent = t; }
+  function lnRender(){
+    var top = ln.stack[ln.stack.length - 1], body = document.getElementById("lnBody"), s = top[0], a = top[1];
+    if (s === "hifz") { lnTitle("🧠 اختبر حفظك"); body.innerHTML = lnHifzHtml(); }
+    else if (s === "pick") { lnTitle(a === "juz" ? "اختار الجزء" : a === "mutStudy" ? "🔁 المتشابهات — اختار السورة" : "اختار السورة"); body.innerHTML = lnPickHtml(a); }
+    else if (s === "mutStudy") { lnTitle("🔁 متشابهات سورة " + surahName(a)); body.innerHTML = lnMutHtml(a); }
+    else if (s === "quiz") { lnTitle(ln.quiz.title); body.innerHTML = lnQuizHtml(); }
+    else if (s === "result") { lnTitle(ln.quiz.title); body.innerHTML = lnResultHtml(); }
+    else if (s === "aq") { lnTitle("🕌 التوحيد والعقيدة"); body.innerHTML = lnAqHtml(); }
+    else if (s === "lesson") { lnTitle(AQ_LESSONS[a].ic + " " + AQ_LESSONS[a].t); body.innerHTML = lnLessonHtml(a); }
+    else if (s === "scores") { lnTitle("🏆 درجاتي"); body.innerHTML = lnScoresHtml(); }
+  }
+  function lnHifzHtml(){
+    var row = function(act, ic, t, sub){ return '<button type="button" class="ln-row" data-ln="' + act + '"><span class="ln-ic">' + ic + '</span><span class="ln-tx"><b>' + t + '</b><small>' + sub + '</small></span><span class="ln-go">‹</span></button>'; };
+    var l = lnLog().filter(function(r){ return r.k !== "aq"; });
+    return '<div class="ln-hero"><b>اختبر حفظك 🤍</b><span>١٠ أسئلة: أكمل الآية، الآية اللي قبلها، كمّل الآية، في أنهي سورة، والمتشابهات — وكل اختبار بدرجته.</span>' +
+      (l.length ? '<small>عملت ' + toArabicIndic(l.length) + ' اختبار — متوسطك ' + toArabicIndic(Math.round(l.reduce(function(s, r){ return s + r.s / r.n; }, 0) / l.length * 100)) + '٪</small>' : '') + '</div>' +
+      row("pickSurah", "📖", "اختبار سورة", "اختار السورة اللي حافظها") + row("pickJuz", "🕌", "اختبار جزء", "من الجزء الأول للثلاثين") +
+      row("all", "🌍", "اختبار المصحف كله", "أسئلة من أي مكان في القرآن") + row("mutQuiz", "🔁", "اختبار المتشابهات", "آيات بدايتها واحدة — في السورة دي بتكمل إزاي؟") +
+      row("pickMut", "🔍", "ذاكر المتشابهات", "شوف الآيات المتشابهة في أي سورة والفرق بينها") + row("scores", "🏆", "درجاتي", "كل اختباراتك ودرجاتها");
+  }
+  function lnPickHtml(mode){
+    if (mode === "juz"){
+      var h = '<div class="ln-grid">';
+      for (var j = 1; j <= 30; j++){ var b = lnBest("juz", j); h += '<button type="button" class="ln-cell" data-ln="juz" data-v="' + j + '"><b>' + toArabicIndic(j) + '</b><small>' + (b >= 0 ? b + "٪" : JUZ_ORDINALS[j - 1]) + '</small></button>'; }
+      return h + '</div>';
+    }
+    var act = mode === "mutStudy" ? "mutStudy" : "surah", rows = "";
+    for (var s = 1; s <= 114; s++){
+      var n = mode === "mutStudy" ? lnMutFor(lnScope("surah", s)).length : 0, best = mode === "mutStudy" ? -1 : lnBest("surah", s);
+      if (mode === "mutStudy" && !n) continue;
+      rows += '<button type="button" class="ln-srow" data-ln="' + act + '" data-v="' + s + '" data-name="' + surahName(s) + '"><span class="ln-num">' + toArabicIndic(s) + '</span><b>' + surahName(s) + '</b><small>' +
+        (mode === "mutStudy" ? toArabicIndic(n) + " متشابه" : toArabicIndic(ayahCount(s)) + " آية") + '</small>' + (best >= 0 ? '<i class="ln-best">' + best + '٪</i>' : '') + '</button>';
+    }
+    return '<input type="search" class="ln-search" placeholder="🔍 دوّر على سورة…" data-lnsearch="1">' + '<div class="ln-list">' + rows + '</div>';
+  }
+  function lnMutHtml(s){
+    var gs = lnMutFor(lnScope("surah", s)), h = '<p class="ln-note">آيات بتبدأ بنفس الكلام وبتكمل بشكل مختلف — الكلام اللي بيفرق ملوّن 🎨</p>';
+    gs.forEach(function(g){
+      h += '<div class="ln-mut">' + g.m.map(function(y){
+        var o = lnWords(y[0], y[1]).o;
+        return '<div class="ln-mrow' + (y[0] === s ? ' here' : '') + '"><div class="quran">' + o.slice(0, g.c).join(" ") + ' <mark>' + lnCut(o.slice(g.c), 18) + '</mark></div><small>' + lnRef(y[0], y[1]) + '</small></div>';
+      }).join("") + '</div>';
+    });
+    return h + '<button type="button" class="btn primary block" data-ln="mutQuizSurah" data-v="' + s + '">🔁 اختبرني في متشابهات السورة</button>';
+  }
+  function lnStart(kind, ref, title, qs){
+    if (!qs.length){ showToast("مفيش أسئلة كفاية هنا — جرّب سورة أطول"); return; }
+    ln.quiz = { k: kind, r: ref, title: title, qs: qs, i: 0, s: 0, picked: [] };
+    lnGo("quiz");
+  }
+  function lnQuizHtml(){
+    var z = ln.quiz, q = z.qs[z.i], done = z.picked[z.i] !== undefined, quran = z.k !== "aq";
+    var h = '<div class="ln-prog"><span>سؤال ' + toArabicIndic(z.i + 1) + ' من ' + toArabicIndic(z.qs.length) + '</span><span>✓ ' + toArabicIndic(z.s) + '</span></div><div class="bar"><div class="fill" style="width:' + (z.i / z.qs.length * 100) + '%"></div></div>' +
+      '<div class="ln-card"><div class="ln-lead">' + q.lead + '</div>' + (q.text ? '<div class="ln-qt' + (quran ? ' quran' : '') + '">' + q.text + '</div>' : '') + '</div><div class="ln-opts">';
+    q.opts.forEach(function(o, i){
+      var c = done ? (i === q.right ? " ok" : i === z.picked[z.i] ? " bad" : " dim") : "";
+      h += '<button type="button" class="ln-opt' + (quran ? ' quran' : '') + c + '" data-ln="ans" data-v="' + i + '"' + (done ? ' disabled' : '') + '>' + o + '</button>';
+    });
+    h += '</div>';
+    if (done) h += (q.note ? '<div class="ln-noteq">' + q.note + '</div>' : '') + '<button type="button" class="btn primary block ln-next" data-ln="next">' + (z.i + 1 < z.qs.length ? "السؤال اللي بعده ‹" : "شوف درجتك 🏁") + '</button>';
+    return h;
+  }
+  function lnResultHtml(){
+    var z = ln.quiz, p = Math.round(z.s / z.qs.length * 100), g = lnGrade(p), wrong = [];
+    z.qs.forEach(function(q, i){ if (z.picked[i] !== q.right) wrong.push(q); });
+    var h = '<div class="ln-score"><div class="ln-ring" style="--p:' + p + '"><span><b>' + toArabicIndic(z.s) + '/' + toArabicIndic(z.qs.length) + '</b><small>' + toArabicIndic(p) + '٪</small></span></div><b class="ln-grade">' + g[1] + ' ' + g[0] + '</b>' +
+      '<span>' + (p >= 90 ? "ما شاء الله تبارك الله — ربنا يثبّتك 🤍" : p >= 60 ? "كويس جدًا، كمّل وراجع اللي غلطت فيه" : "ولا يهمك، راجع وجرّب تاني — كل مرة هتبقى أحسن") + '</span></div>' +
+      '<div class="ln-acts"><button type="button" class="btn primary" data-ln="again">🔄 اختبار تاني</button><button type="button" class="btn ghost" data-ln="scores">🏆 درجاتي</button></div>';
+    if (wrong.length){
+      h += '<div class="home-sec-title">📝 راجع اللي غلطت فيه</div>';
+      wrong.forEach(function(q){ h += '<div class="ln-rev"><div class="ln-lead">' + q.lead + '</div>' + (q.text ? '<div class="ln-qt' + (z.k !== "aq" ? ' quran' : '') + '">' + q.text + '</div>' : '') + '<div class="ln-revok' + (z.k !== "aq" ? ' quran' : '') + '">✓ ' + q.opts[q.right] + '</div>' + (q.note ? '<small>' + q.note + '</small>' : '') + '</div>'; });
+    }
+    return h;
+  }
+  function lnAqHtml(){
+    var read = loadJSON(LN_READ, {}), n = AQ_LESSONS.filter(function(l){ return read[l.id]; }).length;
+    var h = '<div class="ln-hero aq"><b>التوحيد والعقيدة ببساطة 🌿</b><span>' + toArabicIndic(AQ_LESSONS.length) + ' درس قصير: كل درس فيه الكلام سهل، والدليل من القرآن ومن صحيح البخاري ومسلم، وفي الآخر اختبار صغير.</span>' +
+      '<div class="bar"><div class="fill" style="width:' + (n / AQ_LESSONS.length * 100) + '%"></div></div><small>قريت ' + toArabicIndic(n) + ' من ' + toArabicIndic(AQ_LESSONS.length) + '</small></div>';
+    AQ_LESSONS.forEach(function(l, i){
+      var b = lnBest("aq", l.id);
+      h += '<button type="button" class="ln-row" data-ln="lesson" data-v="' + i + '"><span class="ln-ic">' + l.ic + '</span><span class="ln-tx"><b>' + toArabicIndic(i + 1) + '. ' + l.t + '</b><small>' + (read[l.id] ? "✓ قريته" : "لسه") + (b >= 0 ? " • درجتك " + toArabicIndic(b) + "٪" : "") + '</small></span><span class="ln-go">‹</span></button>';
+    });
+    return h + '<button type="button" class="btn primary block ln-big" data-ln="aqAll">🏆 الاختبار الشامل — ١٥ سؤال من كل الدروس</button>';
+  }
+  function lnLessonHtml(i){
+    var l = AQ_LESSONS[i], read = loadJSON(LN_READ, {}); if (!read[l.id]){ read[l.id] = 1; saveJSON(LN_READ, read); }
+    var h = '<div class="ln-points">' + l.p.map(function(p){ return '<p>' + p + '</p>'; }).join("") + '</div><div class="home-sec-title">📌 الدليل</div>';
+    l.e.forEach(function(e){
+      if (e.q){
+        var t = []; for (var a = e.q[1]; a <= e.q[2]; a++) t.push(lnText(e.q[0], a) + ' ﴿' + toArabicIndic(a) + '﴾');
+        h += '<div class="ln-ev"><div class="quran">' + t.join(" ") + '</div><small>سورة ' + surahName(e.q[0]) + ' — ' + (e.q[1] === e.q[2] ? "آية " + toArabicIndic(e.q[1]) : "الآيات " + toArabicIndic(e.q[1]) + "–" + toArabicIndic(e.q[2])) + '</small></div>';
+      } else {
+        var d = AQ_HADITH[e.h];
+        h += '<div class="ln-ev hd"><span class="ln-who">' + d.w + ' — قال رسول الله ﷺ:</span><div class="ln-hd">«' + d.t + '»</div><small>' + d.r + '</small></div>';
+      }
+    });
+    h += '<div class="ln-acts"><button type="button" class="btn primary" data-ln="aqQuiz" data-v="' + i + '">✅ اختبر نفسك في الدرس</button>' + (i + 1 < AQ_LESSONS.length ? '<button type="button" class="btn ghost" data-ln="lesson" data-v="' + (i + 1) + '" data-rep="1">الدرس اللي بعده ‹</button>' : '') + '</div>';
+    return h;
+  }
+  function lnAqQs(list){ return list.map(function(x){ return lnQ("aq", x[0], "", x[1][x[2]], x[1].filter(function(o, k){ return k !== x[2]; }), ""); }); }
+  function lnScoresHtml(){
+    var l = lnLog();
+    if (!l.length) return '<div class="ln-hero"><b>لسه ما عملتش اختبارات 🙂</b><span>ابدأ باختبار سورة حافظها، أو درس من دروس العقيدة — ودرجاتك هتتسجل هنا.</span></div><div class="ln-acts"><button type="button" class="btn primary" data-ln="hifzHub">🧠 اختبر حفظك</button><button type="button" class="btn ghost" data-ln="aqHub">🕌 دروس العقيدة</button></div>';
+    var avg = Math.round(l.reduce(function(s, r){ return s + r.s / r.n; }, 0) / l.length * 100), best = Math.max.apply(null, l.map(function(r){ return Math.round(r.s / r.n * 100); }));
+    var full = l.filter(function(r){ return r.s === r.n; }).length, q = l.filter(function(r){ return r.k !== "aq"; }).length;
+    var tile = function(v, t){ return '<div class="ln-tile"><b>' + v + '</b><small>' + t + '</small></div>'; };
+    var h = '<div class="ln-tiles">' + tile(toArabicIndic(l.length), "اختبار") + tile(toArabicIndic(avg) + "٪", "متوسط درجاتك") + tile(toArabicIndic(best) + "٪", "أعلى درجة") + tile(toArabicIndic(full), "الدرجة النهائية") + '</div>' +
+      '<div class="ln-split"><span>🧠 حفظ: ' + toArabicIndic(q) + '</span><span>🕌 عقيدة: ' + toArabicIndic(l.length - q) + '</span></div><div class="home-sec-title">🕒 آخر اختباراتك</div>';
+    l.slice(-25).reverse().forEach(function(r){
+      var p = Math.round(r.s / r.n * 100), d = new Date(r.at);
+      h += '<div class="ln-hist"><span class="ln-pct' + (p >= 75 ? " hi" : p < 50 ? " lo" : "") + '">' + toArabicIndic(p) + '٪</span><span class="ln-tx"><b>' + lnEsc(r.t) + '</b><small>' + toArabicIndic(r.s) + ' من ' + toArabicIndic(r.n) + ' • ' + d.toLocaleDateString("ar-EG", { day: "numeric", month: "short" }) + '</small></span></div>';
+    });
+    return h;
+  }
+
+  function lnInput(e){
+    var f = e.target.closest("[data-lnsearch]"); if (!f) return;
+    var q = lnPlain(f.value.trim());
+    ln.el.querySelectorAll(".ln-srow").forEach(function(b){ b.hidden = !!q && lnPlain(b.getAttribute("data-name")).indexOf(q) === -1 && b.getAttribute("data-v") !== String(+f.value); });
+  }
+  function lnClick(e){
+    var b = e.target.closest("[data-ln]"); if (!b || b.disabled) return;
+    var a = b.getAttribute("data-ln"), v = +b.getAttribute("data-v"), z = ln.quiz;
+    if (a === "pickSurah") lnGo("pick", "surah");
+    else if (a === "pickJuz") lnGo("pick", "juz");
+    else if (a === "pickMut") lnGo("pick", "mutStudy");
+    else if (a === "surah") lnStart("surah", v, "اختبار سورة " + surahName(v), lnQuran("surah", v));
+    else if (a === "juz") lnStart("juz", v, "اختبار الجزء " + JUZ_ORDINALS[v - 1], lnQuran("juz", v));
+    else if (a === "all") lnStart("all", 0, "اختبار المصحف كله", lnQuran("all", 0));
+    else if (a === "mutQuiz") lnStart("mut", 0, "اختبار المتشابهات", lnQuran("all", 0, true));
+    else if (a === "mutQuizSurah") lnStart("mut", v, "متشابهات سورة " + surahName(v), lnQuran("surah", v, true));
+    else if (a === "mutStudy") lnGo("mutStudy", v);
+    else if (a === "scores") lnGo("scores");
+    else if (a === "hifzHub") lnOpen("hifz");
+    else if (a === "aqHub") lnOpen("aq");
+    else if (a === "lesson") lnGo("lesson", v, !!b.getAttribute("data-rep"));
+    else if (a === "aqQuiz") lnStart("aq", AQ_LESSONS[v].id, "اختبار: " + AQ_LESSONS[v].t, lnShuffle(lnAqQs(AQ_LESSONS[v].x)));
+    else if (a === "aqAll"){ var all = []; AQ_LESSONS.forEach(function(l){ all = all.concat(l.x); }); lnStart("aq", "all", "الاختبار الشامل في العقيدة", lnShuffle(lnAqQs(lnShuffle(all).slice(0, 15)))); }
+    else if (a === "ans" && z && z.picked[z.i] === undefined){
+      z.picked[z.i] = v; if (v === z.qs[z.i].right) z.s++;
+      try { if (navigator.vibrate) navigator.vibrate(v === z.qs[z.i].right ? 15 : [30, 40, 30]); } catch(err){}
+      lnRender();
+      var nx = ln.el.querySelector(".ln-next"); if (nx) nx.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    else if (a === "next" && z){
+      if (z.i + 1 < z.qs.length){ z.i++; lnRender(); scrollTo(0, 0); }
+      else { lnSave({ k: z.k, r: z.r, t: z.title, s: z.s, n: z.qs.length, at: Date.now() }); lnGo("result", null, true); }
+    }
+    else if (a === "again" && z){
+      var qs = z.k === "aq" ? (z.r === "all" ? (function(){ var all2 = []; AQ_LESSONS.forEach(function(l){ all2 = all2.concat(l.x); }); return lnAqQs(lnShuffle(all2).slice(0, 15)); })() : lnAqQs(AQ_LESSONS.filter(function(l){ return l.id === z.r; })[0].x))
+        : z.k === "mut" ? lnQuran(z.r ? "surah" : "all", z.r, true) : lnQuran(z.k, z.r);
+      ln.stack.pop(); lnStart(z.k, z.r, z.title, lnShuffle(qs));
+    }
+  }
+  // ---- the home screen: two shortcuts with the Quran ones, and a «دروس التوحيد والعقيدة» section (added here: the
+  // home's markup is built once, so new shortcuts come in at run time and take the tab of the section they join) ----
+  (function(){
+    var home = document.getElementById("view-home"); if (!home || home.querySelector('[data-nav="quizHifz"]')) return;
+    var btn = function(nav, em, t){ var b = document.createElement("button"); b.type = "button"; b.className = "quick-btn"; b.setAttribute("data-nav", nav); b.innerHTML = '<span class="emoji">' + em + '</span>' + t; b.addEventListener("click", function(){ handleNav(nav); }); return b; };
+    var prog = home.querySelector('.quick-btn[data-nav="progress"]');
+    if (prog){ prog.insertAdjacentElement("afterend", btn("mutash", "🔁", "المتشابهات")); prog.insertAdjacentElement("afterend", btn("quizHifz", "🧠", "اختبر حفظك")); }
+    var stories = [].filter.call(home.querySelectorAll(".home-sec-title"), function(t){ return /قصص/.test(t.textContent); })[0];
+    if (!stories) return;
+    var title = stories.cloneNode(false); title.textContent = (LN_ATHAR ? "" : "🕌 ") + "دروس التوحيد والعقيدة";   // (Athar's titles carry no emoji)
+    var grid = document.createElement("div"); grid.className = "quick-grid g2";
+    ["data-ht", "data-at"].forEach(function(k){ if (stories.hasAttribute(k)){ title.setAttribute(k, stories.getAttribute(k)); grid.setAttribute(k, stories.getAttribute(k)); } });
+    grid.appendChild(btn("aqeedah", "📘", "دروس العقيدة")); grid.appendChild(btn("scores", "🏆", "درجاتي"));
+    stories.insertAdjacentElement("beforebegin", title); title.insertAdjacentElement("afterend", grid);
+  })();
+  // back: one screen at a time inside, then home
+  (function(){
+    var bb = document.getElementById("bottomBackBtn");
+    if (bb) bb.addEventListener("click", function(e){ if (currentView === "learn" && lnBack()) e.stopImmediatePropagation(); }, true);
+    var gb = goBack; goBack = function(){ if (currentView === "learn" && lnBack()) return; return gb.apply(this, arguments); };
+    var hn = handleNav; handleNav = function(name){
+      if (name === "quizHifz") return lnOpen("hifz");
+      if (name === "mutash") return lnOpen("pick", "mutStudy");
+      if (name === "aqeedah") return lnOpen("aq");
+      if (name === "scores") return lnOpen("scores");
+      return hn.apply(this, arguments);
+    };
+  })();
+
+  // ---------------- «شارك التطبيق»: a button at the top of the home screen and in the settings ----------------
+  // A picture of the app with what is in it, and its link (Wirdi: Google Play; Athar: its site, which the app opens),
+  // to send anywhere — WhatsApp, a status, Facebook, Telegram… (shareSheet, share.js).
+  function lnAppLink(){ return LN_ATHAR ? location.origin + "/" : "https://play.google.com/store/apps/details?id=" + RATE_PKG; }
+  function lnShareApp(){
+    var name = "وِرْدِي", lines = ["📖 المصحف كامل بخط واضح وتلاوات كبار القرّاء", "🌅 أذكار الصباح والمساء والنوم", "🕌 مواقيت الصلاة والأذان والقبلة", "🧠 اختبر حفظك والمتشابهات", "🌿 دروس التوحيد والعقيدة", "📗 خطة الختمة وورد اليوم"];
+    shareSheet("🤍 تطبيق " + name + " — رفيقك اليومي مع كتاب الله\n\n" + lines.join("\n") + "\n\nمجاني ومن غير إعلانات — صدقة جارية 🤍\n📲 " + lnAppLink(),
+      { kicker: "🤍 جرّب تطبيق " + name, body: lines.join("\n"), ref: "", quran: false, foot: "مجاني ومن غير إعلانات — صدقة جارية 🤍" });
+  }
+  (function(){
+    var search = document.getElementById("openSearchBtn");
+    if (search && !document.getElementById("shareAppBtn")){
+      var b = document.createElement("button"); b.className = "icon-btn"; b.id = "shareAppBtn"; b.type = "button"; b.setAttribute("aria-label", "شارك التطبيق");
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+      b.addEventListener("click", lnShareApp);
+      search.insertAdjacentElement("beforebegin", b);
+    }
+    var about = Array.prototype.filter.call(document.querySelectorAll(".settings-section h3"), function(h){ return h.textContent.indexOf("عن وِرْدِي") !== -1; })[0];
+    if (about && !document.getElementById("shareAppSet")){
+      var sec = document.createElement("div"); sec.className = "settings-section";
+      sec.innerHTML = '<h3>📤 شارك التطبيق</h3><div class="settings-row"><div><label>ابعته لحد بتحبه</label><span class="hint">واتساب، حالة، فيسبوك، تليجرام… وأجره ليك إن شاء الله 🤍</span></div><button class="btn primary" id="shareAppSet">شارك</button></div>';
+      about.parentNode.parentNode.insertBefore(sec, about.parentNode);
+      document.getElementById("shareAppSet").addEventListener("click", lnShareApp);
+    }
+  })();
+
+  // ---------------- «الجديد في التطبيق»: once after an update, and any time from the settings ----------------
+  var LN_NEWS = { id: 1, items: [
+    ["🧠", "اختبر حفظك", "اختبار لكل سورة، أو جزء، أو المصحف كله — أكمل الآية، اللي قبلها، في أنهي سورة… وكل اختبار بدرجته."],
+    ["🔁", "المتشابهات", "الآيات اللي بدايتها واحدة وبتكمل بشكل مختلف: ذاكرها والفرق ملوّن، واختبر نفسك فيها."],
+    ["🕌", "دروس التوحيد والعقيدة", "دروس قصيرة وبسيطة: أركان الإسلام والإيمان، معنى لا إله إلا الله، الشرك، القدر… بالدليل من القرآن والبخاري ومسلم."],
+    ["🏆", "درجاتي", "عدد اختباراتك، ومتوسطك، وأعلى درجة، وآخر اختباراتك."],
+    ["🤲", "ادعُ لحبايبك", "من الإعدادات: اكتب اسم حد بتحبه — عايش أو متوفي — ويبقى ليه كارت دعاء على موبايلك إنت بس.", 1],
+    ["📖", "ورد اليوم بقى آيات محددة", "الإشعار بيفتحلك آياتك بالظبط، ولما تخلّص ينقلك للي بعدها."],
+    ["🌤️", "الرئيسية بلون السما", "«السلام عليكم» والصلاة بيتلوّنوا مع الوقت: الفجر، الضهر، المغرب، والليل."]
+  ] };
+  // the news as a picture and words: Wirdi's page on Google Play, Athar's site (the app opens from there)
+  function lnNewsShare(){
+    var items = LN_NEWS.items.filter(function(x){ return !(x[3] && LN_ATHAR); }), link = lnAppLink();
+    var kick = "🆕 الجديد في وِرْدِي";
+    shareSheet(kick + "\n\n" + items.map(function(x){ return x[0] + " " + x[1] + " — " + x[2]; }).join("\n\n") + "\n\n📲 " + link,
+      { kicker: kick, body: items.map(function(x){ return x[0] + " " + x[1]; }).join("\n"), ref: "", quran: false, foot: "صدقة جارية — حمّله وانشره 🤍" });
+  }
+  function lnNews(){
+    var h = '<h3>🆕 الجديد في وِرْدِي</h3><div class="ln-news">' + LN_NEWS.items.filter(function(x){ return !(x[3] && LN_ATHAR); }).map(function(x){ return '<div class="ln-nrow"><span>' + x[0] + '</span><div><b>' + x[1] + '</b><small>' + x[2] + '</small></div></div>'; }).join("") + '</div>' +
+      '<button type="button" class="btn primary block" data-news="go">🧠 جرّب اختبر حفظك</button><div class="ln-acts"><button type="button" class="btn ghost" data-news="share">📤 شارك الجديد</button><button type="button" class="btn ghost" data-news="x">تمام، شكرًا 🤍</button></div>';
+    var s = ptSheet(h);
+    s.addEventListener("click", function(e){
+      var b = e.target.closest("[data-news]"); if (!b) return; var a = b.getAttribute("data-news");
+      ptSheetClose();
+      if (a === "go") lnOpen("hifz");
+      else if (a === "share") setTimeout(lnNewsShare, 250);   // (after this sheet has closed: the share sheet takes its place)
+    });
+    saveJSON("wirdi4-news", LN_NEWS.id);
+  }
+  (function(){
+    // the settings: the row that opens it again
+    var about = Array.prototype.filter.call(document.querySelectorAll(".settings-section h3"), function(h){ return h.textContent.indexOf("عن وِرْدِي") !== -1; })[0];
+    if (about && !document.getElementById("newsBtn")){
+      var sec = document.createElement("div"); sec.className = "settings-section";
+      sec.innerHTML = '<h3>🆕 الجديد في التطبيق</h3><div class="settings-row"><div><label>كل التحديثات الأخيرة</label><span class="hint">اختبارات الحفظ، دروس العقيدة، والمزيد</span></div><button class="btn primary" id="newsBtn">اعرض</button></div>';
+      about.parentNode.parentNode.insertBefore(sec, about.parentNode);
+      document.getElementById("newsBtn").addEventListener("click", lnNews);
+    }
+    // once for everyone, on the first time the app opens after the update (after the opening and welcome screens)
+    if (loadJSON("wirdi4-news", 0) >= LN_NEWS.id) return;
+    var tries = 0, t = setInterval(function(){
+      if (++tries > 400){ clearInterval(t); return; }   // (waits for the opening screens, as long as they take)
+      var sp = document.getElementById("splashScreen");
+      if ((sp && sp.isConnected && !sp.hidden) || document.querySelector(".wl, .gift-ov, #ptSheet") || currentView !== "home") return;
+      clearInterval(t); lnNews();
+    }, 1500);
+  })();
+
+  // ---------------- «وِرْدِي» only: «ادعُ لحبايبك» — a dua card for someone the user loves, on this phone only ----------------
+  // From the settings: a name, man or woman, alive or passed away. The card sits under the family cards on the home
+  // screen with a dua for that person (the words fit him / her), «آمين» with its count, and the dua shared as a picture.
+  // Nothing leaves the phone (wirdi4-mydua). Not part of the Athar build.
+  var MYDUA_KEY = "wirdi4-mydua";
+  var MYDUA = {
+    am: ["اللهم احفظه بحفظك، وبارك له في عمره وصحته ورزقه", "اللهم اشفِه شفاءً لا يغادر سقمًا، وألبسه ثوب الصحة والعافية", "اللهم اجعله من أهل القرآن، واهده وسدّده، واختم له بخير", "اللهم اغفر له وارحمه، واجعل الجنة داره وقراره", "اللهم أسعده في الدنيا والآخرة، واكفه ما أهمّه"],
+    af: ["اللهم احفظها بحفظك، وبارك لها في عمرها وصحتها ورزقها", "اللهم اشفِها شفاءً لا يغادر سقمًا، وألبسها ثوب الصحة والعافية", "اللهم اجعلها من أهل القرآن، واهدها وسدّدها، واختم لها بخير", "اللهم اغفر لها وارحمها، واجعل الجنة دارها وقرارها", "اللهم أسعدها في الدنيا والآخرة، واكفها ما أهمّها"],
+    dm: ["اللهم اغفر له وارحمه، وعافه واعفُ عنه، وأكرم نُزُله، ووسّع مُدخله", "اللهم اغسله بالماء والثلج والبَرَد، ونقِّه من الخطايا كما يُنقّى الثوب الأبيض من الدنس", "اللهم أبدله دارًا خيرًا من داره، وأدخله الجنة، وأعذه من عذاب القبر ومن عذاب النار", "اللهم اجعل قبره روضةً من رياض الجنة، ونوّر له فيه", "اللهم ارحمه رحمةً واسعة، واجمعنا به في جنات النعيم"],
+    df: ["اللهم اغفر لها وارحمها، وعافها واعفُ عنها، وأكرم نُزُلها، ووسّع مُدخلها", "اللهم اغسلها بالماء والثلج والبَرَد، ونقِّها من الخطايا كما يُنقّى الثوب الأبيض من الدنس", "اللهم أبدلها دارًا خيرًا من دارها، وأدخلها الجنة، وأعذها من عذاب القبر ومن عذاب النار", "اللهم اجعل قبرها روضةً من رياض الجنة، ونوّر لها فيه", "اللهم ارحمها رحمةً واسعة، واجمعنا بها في جنات النعيم"]
+  };
+  function myDua(){ var d = loadJSON(MYDUA_KEY, null); return d && d.name ? d : null; }
+  function myDuaList(d){ return MYDUA[(d.dead ? "d" : "a") + (d.g === "f" ? "f" : "m")]; }
+  function myDuaSub(d){ return d.dead ? (d.g === "f" ? "رحمها الله" : "رحمه الله") : (d.g === "f" ? "حفظها الله" : "حفظه الله"); }
+  var myDuaI = Math.floor(Date.now() / 3600000);
+  function myDuaRender(){
+    var home = document.getElementById("view-home"); if (!home) return;
+    var d = myDua(), card = document.getElementById("myDuaCard");
+    if (!d){ if (card) card.remove(); return; }
+    if (!card){
+      card = document.createElement("div"); card.className = "rahma-card my-dua"; card.id = "myDuaCard";
+      card.addEventListener("click", function(e){
+        var b = e.target.closest("[data-md]"), dd = myDua(); if (!b || !dd) return;
+        var L = myDuaList(dd), t = L[myDuaI % L.length];
+        if (b.getAttribute("data-md") === "amen"){
+          dd.n = (dd.n || 0) + 1; saveJSON(MYDUA_KEY, dd);
+          var el = card.querySelector(".rh-dua"); el.classList.add("swap");
+          setTimeout(function(){ myDuaI++; myDuaRender(); }, 220);
+          showToast("تقبّل الله دعاءك 🤍");
+        } else {
+          var kick = "🤲 ادعُ لـ" + dd.name + " — " + myDuaSub(dd);
+          shareSheet(kick + "\n\n" + t + "\n\nاللهم آمين 🤍", { kicker: kick, body: t, ref: "", quran: false, foot: "اللهم آمين 🤍" });
+        }
+      });
+    }
+    var after = document.getElementById("rahmaCard") || document.getElementById("momCard") || document.getElementById("helloCard");
+    if (after && after.nextElementSibling !== card) after.insertAdjacentElement("afterend", card);
+    var L = myDuaList(d), n = d.n || 0;
+    card.innerHTML = '<div class="rh-names"><span></span><i></i></div><div class="rh-dua">' + L[myDuaI % L.length] + '</div>' +
+      '<div class="rh-row"><span class="rh-count">' + (n ? "دعوتَ " + toArabicIndic(n) + (n === 1 ? " مرة" : n <= 10 ? " مرات" : " مرة") : "على موبايلك إنت بس 🤍") + '</span><span class="mc-acts"><button class="mc-sh" type="button" data-md="share" aria-label="شارك الدعاء صورة">📤</button><button class="rh-amen" type="button" data-md="amen">🤲 آمين</button></span></div>';
+    card.querySelector(".rh-names span").textContent = d.name;   // (typed by the person: set as text, never as HTML)
+    card.querySelector(".rh-names i").textContent = myDuaSub(d);
+  }
+  (function(){
+    // the settings: above «عندك اقتراح؟»
+    var anchor = document.getElementById("suggestBtn"), sec0 = anchor && anchor.closest(".settings-section");
+    if (!sec0 || document.getElementById("mdName")) return;
+    var sec = document.createElement("div"); sec.className = "settings-section md-set";
+    sec.innerHTML = '<h3>🤲 ادعُ لحبايبك</h3><p class="hint" style="margin:0 0 10px">اكتب اسم حد بتحبه، ويبقى ليه كارت دعاء في الرئيسية — على موبايلك إنت بس.</p>' +
+      '<input id="mdName" type="text" maxlength="40" placeholder="الاسم — مثلًا: أبويا محمد" autocomplete="off">' +
+      '<div class="md-chips"><span data-mdg="m">👨 راجل</span><span data-mdg="f">👩 ست</span></div>' +
+      '<div class="md-chips"><span data-mdd="0">🤍 على قيد الحياة</span><span data-mdd="1">🕊️ متوفّى — رحمه الله</span></div>' +
+      '<div class="md-acts"><button class="btn primary" id="mdSave" type="button">حفظ الكارت</button><button class="btn ghost" id="mdDel" type="button">امسح الكارت</button></div>';
+    sec0.parentNode.insertBefore(sec, sec0);
+    var st = myDua() || { g: "m", dead: false };
+    var paint = function(){
+      sec.querySelectorAll("[data-mdg]").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-mdg") === st.g); });
+      sec.querySelectorAll("[data-mdd]").forEach(function(x){ x.classList.toggle("on", (x.getAttribute("data-mdd") === "1") === !!st.dead); });
+      sec.querySelector('[data-mdd="1"]').textContent = st.g === "f" ? "🕊️ متوفّاة — رحمها الله" : "🕊️ متوفّى — رحمه الله";
+      document.getElementById("mdDel").hidden = !myDua();
+    };
+    document.getElementById("mdName").value = st.name || "";
+    sec.addEventListener("click", function(e){
+      var g = e.target.closest("[data-mdg]"), dd = e.target.closest("[data-mdd]");
+      if (g){ st.g = g.getAttribute("data-mdg"); paint(); }
+      if (dd){ st.dead = dd.getAttribute("data-mdd") === "1"; paint(); }
+    });
+    document.getElementById("mdSave").addEventListener("click", function(){
+      var name = document.getElementById("mdName").value.replace(/\s+/g, " ").trim().slice(0, 40);
+      if (!name){ showToast("اكتب الاسم الأول"); return; }
+      var old = myDua(); st.name = name; st.n = old && old.name === name ? old.n || 0 : 0;
+      saveJSON(MYDUA_KEY, { name: st.name, g: st.g, dead: !!st.dead, n: st.n });
+      myDuaRender(); paint(); showToast("اتحفظ ✓ الكارت في الرئيسية 🤍");
+    });
+    document.getElementById("mdDel").addEventListener("click", function(){
+      if (!confirm("تمسح كارت الدعاء ده؟")) return;
+      try { localStorage.removeItem(MYDUA_KEY); } catch(e){}
+      st = { g: "m", dead: false }; document.getElementById("mdName").value = ""; myDuaRender(); paint();
+    });
+    paint(); myDuaRender();
   })();
 
   // ---------------- Native Android app (Capacitor) ----------------
