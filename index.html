@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-p+OQKqD2GM4jvxTxWeEOcFRsmZURHg9ScM/qe3fAYe8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TRtVmoBnkzLBJhKcPuqzQdJRVKr4Y/FkR0NN2oVWB/c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -3453,8 +3453,7 @@ const EVENING_ADHKAR = [
 
   function openReadPosition(){
     var pg = loadJSON(STORE_MUSHAF_PAGE, 1);
-    var pos = loadJSON("wirdi2-read-pos", null);
-    if (pos && pos.page) pg = pos.page;
+    var pos = loadJSON("wirdi2-read-pos", null);   // (only marked when it is on that page)
     openMushaf(pg, "home");
     if (pos && pos.page === mushafPageNum && typeof markSelected === "function"){ selectedAyah = { surah: pos.surah, ayah: pos.ayah, verseKey: pos.verseKey }; markSelected(selectedAyah); var el = document.querySelector('.ayah-text[data-surah="' + pos.surah + '"][data-ayah="' + pos.ayah + '"]'); if (el) el.scrollIntoView({ block: "nearest" }); }
   }
@@ -7924,7 +7923,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "d8cc1d0a2ef1", verChecked = 0;
+  var WIRDI_BUILD = "ecc93b9634a2", verChecked = 0;
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -10003,7 +10002,7 @@ const EVENING_ADHKAR = [
     }
     function heroRender(){
       if (!hero) return;
-      var pos = loadJSON("wirdi2-read-pos", null), p = pos && pos.page ? pos.page : loadJSON(STORE_MUSHAF_PAGE, 1);
+      var p = loadJSON(STORE_MUSHAF_PAGE, 1);   // the last page that was open
       p = Math.max(1, Math.min(604, +p || 1));
       var pg = MUSHAF_PAGES[p - 1];
       hero.innerHTML = '<span class="qt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6z"/><path d="M12 6v14.5"/></svg></span>' +
@@ -10074,7 +10073,14 @@ const EVENING_ADHKAR = [
     return n;
   }
   var rmFmt = null;
+  // (the same days are asked many times while the home is drawn — each answer is kept: Intl is slow on a phone)
+  var rmHijriMemo = {};
   function rmHijri(d){
+    var k = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    if (k in rmHijriMemo) return rmHijriMemo[k];
+    return (rmHijriMemo[k] = rmHijri0(d));
+  }
+  function rmHijri0(d){
     try {
       if (!rmFmt) rmFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
       var o = {}; rmFmt.formatToParts(d).forEach(function(p){ o[p.type] = p.value; });
@@ -11471,7 +11477,7 @@ const EVENING_ADHKAR = [
     if (qcfKept.length <= 40) return;
     for (var i = 0; i < qcfKept.length - 12; i++){
       var k = qcfKept[i];
-      if (k.p === 1 || Math.abs(k.p - mushafPageNum) < 8 || (typeof msc !== "undefined" && msc && msc.el && !msc.el.hidden)) continue;
+      if (k.p === 1 || Math.abs(k.p - mushafPageNum) <= 8 || (typeof msc !== "undefined" && msc && msc.el && !msc.el.hidden)) continue;
       document.fonts.delete(k.f); delete qcfState[k.fam]; delete qcfWait[k.fam]; qcfKept.splice(i, 1); return;
     }
   }
@@ -11498,6 +11504,28 @@ const EVENING_ADHKAR = [
     var next = function(){ if (list.length) qcfLoad(list.shift()).then(function(){ setTimeout(next, 150); }); };
     next();
   }, 2500);
+  // ---- the fonts of the coming pages, before they are needed ----
+  // Every page has its own font file (~190 KB). It used to be fetched at the moment of the turn, so on mobile data
+  // each turn waited one to several seconds for it. Now, while a page is open, the fonts of the next 6 pages (in the
+  // direction he is reading) and the 2 behind are fetched one after another in the background — two at a time, never
+  // while a page is moving. The phone keeps them (sw.js), so a page read once opens at once afterwards.
+  var qcfAheadT = 0, qcfAheadRun = 0;
+  function qcfAhead(p){
+    if (mushafStyle() === "red") return;
+    clearTimeout(qcfAheadT);
+    qcfAheadT = setTimeout(function(){
+      var run = ++qcfAheadRun, list = [], add = function(n){ if (n >= 1 && n <= 604) qcfPages(n).forEach(function(x){ if (!qcfState[qcfFam(x)] && list.indexOf(x) === -1) list.push(x); }); };
+      for (var k = 1; k <= 6; k++) add(p + k * mlDir);
+      add(p - mlDir); add(p - 2 * mlDir);
+      var next = function(){
+        if (run !== qcfAheadRun || !list.length || currentView !== "mushaf") return;
+        var x = list.shift();
+        if (qcfState[qcfFam(x)]) { next(); return; }
+        qcfLoad(x).then(function(){ setTimeout(next, 40); });
+      };
+      next(); next();
+    }, 300);
+  }
   // ---- turning a page ----
   // One movement for every turn — a swipe, the arrows, the slider: the page slides out and the new one slides in
   // beside it (mlSlide, below). mlShow then makes it THE page. When its font is still on the way the clean sheet
@@ -11515,6 +11543,7 @@ const EVENING_ADHKAR = [
     cancelQueueIfSurahLeft(n);
     mlDir = n > mushafPageNum ? 1 : -1;
     mushafPageNum = n;
+    saveJSON(STORE_MUSHAF_PAGE, n);   // remembered the moment the page turns (even before it is drawn)
     var draw = function(){
       if (done) return; done = true;
       if (mlWant && mlWant.ask === ask) mlWant = null;
@@ -11683,6 +11712,7 @@ const EVENING_ADHKAR = [
     if (!mushaf15On()) return null;
     var red = mushafStyle() === "red", qcf = !red && qcfReady(p);
     if (!red){ if (!qcf) qcfPrepare(p); else setTimeout(function(){ qcfPrepare(p); }, 0); }
+    if (p === mushafPageNum) qcfAhead(p);
     var dim = mlDim && (qcf || mlFontReady()) && (mushafZoom || 1) <= 1.01 ? mlDim : null;
     var lines = MUSHAF_LINES[p - 1], h = '<div class="ml-wrap' + (qcf ? ' ml-qcf' + (qcfTajweed() ? ' ml-tajweed' : '') : (red ? ' ml-red' : '')) + '">';
     lines.forEach(function(L, li){
@@ -12042,7 +12072,7 @@ const EVENING_ADHKAR = [
     }
     [].forEach.call(box.querySelectorAll(".msc-fb"), function(sec){ if (qcfReady(+sec.getAttribute("data-p"))) mscRender(sec); });
     var sec = mscTopSection(), p = sec ? +sec.getAttribute("data-p") : msc.cur;
-    if (p !== msc.cur){ msc.cur = p; mscUi(); }
+    if (p !== msc.cur){ msc.cur = p; mscUi(); saveJSON(STORE_MUSHAF_PAGE, p); }
   }
   // ---- the motion ----
   // The strip of pages GLIDES: one long, even animation that the phone's compositor runs by itself, frame by frame,
@@ -12111,6 +12141,26 @@ const EVENING_ADHKAR = [
     msc.el.hidden = true; document.body.classList.remove("msc-open");
     if (currentView === "mushaf" && msc.cur !== mushafPageNum){ mushafPageNum = msc.cur; renderMushafPage(); }
   }
+  // ---- the screen stays on while the mushaf is open ----
+  // (it used to go dark in the middle of a page). In the browser: the Screen Wake Lock; in the phone app the same
+  // request, and from the next app version also the window flag itself (WirdiNative.keepScreenOn). It is let go as
+  // soon as the mushaf is left or the app goes to the background, and asked again when he comes back to it.
+  var mkWake = null;
+  function mushafKeepOn(on){
+    try {
+      var WN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WirdiNative;
+      if (WN && WN.keepScreenOn) WN.keepScreenOn({ on: !!on }).catch(function(){});
+      if (on && !mkWake && navigator.wakeLock && document.visibilityState === "visible")
+        navigator.wakeLock.request("screen").then(function(w){ mkWake = w; w.addEventListener("release", function(){ mkWake = null; }); }).catch(function(){});
+      if (!on && mkWake){ mkWake.release(); mkWake = null; }
+    } catch(e){}
+  }
+  (function(){
+    var view = document.getElementById("view-mushaf"); if (!view) return;
+    var sync = function(){ mushafKeepOn(!view.hidden && document.visibilityState === "visible"); };
+    new MutationObserver(sync).observe(view, { attributes: true, attributeFilter: ["hidden"] });
+    document.addEventListener("visibilitychange", sync);
+  })();
   // leaving the mushaf (or the app going to the background) never leaves the scroll running
   (function(){
     var view = document.getElementById("view-mushaf");
