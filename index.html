@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JJntTBcLRKOZXVf6BTLtaUYxzKr+5cwkR/5ViPZSnP8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2IDqkyOKDJWyjHfUcgN4MyyFjOElh2QzXLIqmNk86ao='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -908,8 +908,9 @@
   .mq-foot > button:last-of-type{margin-right:28px;}
   .mq-foot .ts-open{width:auto; height:28px; padding:0 11px; white-space:nowrap; background:#0E7A69; color:#fff; border-radius:99px; font-size:.82rem; direction:rtl;}
   .mq-foot .mqf-scroll{padding:0 10px; flex:none;}
-  #view-mushaf .mushaf-page.m15.ml-flow{display:block; overflow-y:auto !important; overflow-x:hidden !important; -webkit-overflow-scrolling:touch;}
+  #view-mushaf .mushaf-page.m15.ml-flow{display:block; overflow-y:auto !important; overflow-x:hidden !important; -webkit-overflow-scrolling:touch; touch-action:pan-y; padding-left:14px !important; padding-right:14px !important;}
   .mushaf-page.m15.ml-flow .ml-wrap{display:block; width:auto !important; transform:none !important; text-align:justify; line-height:2.2;}
+  .mushaf-page.m15.ml-flowc .ml-wrap{text-align:center;}
   .mushaf-page.m15.ml-flow .ml{display:inline; height:auto; white-space:normal; line-height:inherit;}
   .mushaf-page.m15.ml-flow .ml-head, .mushaf-page.m15.ml-flow .ml-basm{display:block; text-align:center; margin:0.35em 0;}
   #view-mushaf .msc .mushaf-page.m15.ml-flow{overflow:visible !important;}
@@ -1294,6 +1295,10 @@
   /* the basmala: the printed calligraphy, large, «الله» in red */
   .mushaf-page.m15 .ml-bsq{font-family:qcf1; font-size:calc(var(--ml-row, 2.2em) * 0.58 / var(--ml-tz, 1)); justify-content:center; gap:0.12em; color:#140F06; -webkit-text-stroke:0.018em currentColor; overflow:hidden;}
   .mushaf-page.m15 .ml-bsq .bsq-allah{color:#C0392B;}
+  /* bigger text: the basmala and the surah's name grow with it, but never past the width of the phone */
+  .mushaf-page.m15.ml-flow .ml-bsq{display:flex; font-size:min(1.5em, calc(15vw / var(--ml-tz, 1))); overflow:visible; line-height:1.7;}
+  .mushaf-page.m15.ml-flow .ml-head{font-size:min(1em, calc(8vw / var(--ml-tz, 1)));}
+  .mushaf-page.m15.ml-flow .ml-basm:not(.ml-bsq){font-size:min(1em, calc(7vw / var(--ml-tz, 1)));}
   /* the surah title: a framed band with ornaments, like the printed mushaf */
   .mushaf-page.m15 .ml-head{justify-content:center;}
   .mushaf-page.m15 .ml-head span{position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:86%; box-sizing:border-box;
@@ -1600,6 +1605,31 @@
   .md-chips span.on{background:var(--teal); border-color:var(--teal); color:#fff;}
   .md-acts{display:flex; gap:8px; margin-top:12px;} .md-acts .btn{flex:1;} .md-acts .btn[hidden]{display:none;}
   .my-dua .rh-names i{font-style:normal; font-weight:400; font-size:.78rem; color:var(--ink-soft);}
+  /* ---- the head of the home (topbar.js): one panel of sky from the top of the screen, the bar stays while scrolling ---- */
+  #view-home.has-tb2{position:relative; isolation:isolate;}
+  #view-home.has-tb2::before{content:""; position:absolute; z-index:-1; top:-16px; left:-16px; right:-16px; height:var(--hp-h, 236px); background:var(--sky, linear-gradient(135deg, var(--teal-deep), var(--teal))); border-radius:0 0 28px 28px; box-shadow:0 8px 24px rgba(10,20,45,.18);}
+  #view-home .topbar.tb2, html.rm-on #view-home .topbar.tb2{position:sticky; top:0; z-index:30; margin:-16px -16px 4px; padding:calc(12px + env(safe-area-inset-top, 0px)) 16px 10px; gap:8px; border:0; background:none; color:#fff; transition:box-shadow .2s;}
+  #view-home .topbar.tb2::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--sky, var(--teal-deep)); border-radius:0 0 20px 20px; box-shadow:0 6px 18px rgba(10,20,45,.25); opacity:0; transition:opacity .2s;}
+  #view-home .topbar.tb2.stuck::before{opacity:1;}
+  .tb2 .brand{flex:1; min-width:0; gap:10px;}
+  .tb2 .tb-ic{flex:none; width:44px; height:44px; border-radius:13px; box-shadow:0 0 0 1.5px rgba(255,255,255,.35), 0 4px 12px rgba(0,0,0,.25);}
+  .tb2 .tb-tx{min-width:0;}
+  #view-home .tb2 h1{margin:0; font-size:1.45rem; line-height:1.25; color:#fff !important; -webkit-text-fill-color:#fff; background:none !important; white-space:nowrap;}
+  .tb2 .tb-sub{display:flex; align-items:center; gap:6px; min-width:0; font-size:.74rem; line-height:1.5; color:rgba(255,255,255,.88);}
+  .tb2 .tb-date{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  #view-home .tb2 .streak-chip{flex:none; border:0; background:rgba(255,255,255,.2); color:#fff; font-size:.72rem; padding:1px 8px; line-height:1.6;}
+  .tb2 .tb-acts{flex:none; display:flex; align-items:center; gap:0;}
+  #view-home .tb2 .icon-btn{width:38px; height:42px; border:0; border-radius:50%; background:none; box-shadow:none; color:#fff;}
+  #view-home .tb2 .icon-btn svg{width:22px; height:22px; color:#fff;}
+  #view-home .tb2 .gift-top .gt-dot{top:7px; right:5px; box-shadow:none;}
+  .tb2 .gt-ic{display:flex;}
+  #view-home.has-tb2 > .hello-card{background:none !important; box-shadow:none !important; border-radius:0; overflow:visible; padding:10px 4px 0; margin-bottom:34px;}
+  #view-home.has-tb2 > .hello-card .hello-art{inset:-6px -16px -18px; overflow:hidden; border-radius:0 0 28px 28px;}
+  #view-home.has-tb2 > .hello-card .ha-orb{left:26px;}
+  #view-home.has-tb2:not([data-tab="home"])::before{display:none;}
+  #view-home.has-tb2:not([data-tab="home"]) .topbar.tb2{margin-bottom:14px;}
+  #view-home.has-tb2:not([data-tab="home"]) .topbar.tb2::before{opacity:1;}
+  @media (max-width:359px){ .tb2 .tb-ic{width:38px; height:38px;} #view-home .tb2 .icon-btn{width:33px;} #view-home .tb2 .icon-btn svg{width:20px; height:20px;} #view-home .topbar.tb2{padding-left:12px; padding-right:12px;} }
 
 /*/WIRDI4-CSS*/
   :root{--sab:max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));}
@@ -8041,7 +8071,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "71a78d478c8c", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "56f4a31fb46d", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -10018,7 +10048,7 @@ const EVENING_ADHKAR = [
     card.className = "icon-btn gift-top" + (shut ? " new" : "");
     card.setAttribute("aria-label", shut ? "افتح رسالتك اليوم" : "رسالتك اليوم");
     card.title = shut ? (guess ? guess.hint : "رسالة ليك مستنياك 🤍") : "رسالتك اليوم";
-    card.innerHTML = '<span class="gt-ic">' + (shut ? "🎁" : "💌") + '</span>' + (shut ? '<i class="gt-dot"></i>' : '');
+    card.innerHTML = '<span class="gt-ic">' + (shut ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h17v4h-17zM5 12.5V20h14v-7.5M12 8.5V20M12 8.5C9.5 8.5 7 7.6 7 5.700 7 4.300 8.100 3.500 9.200 3.500 11 3.500 12 6 12 8.500zM12 8.500c2.500 0 5-.900 5-2.800 0-1.400-1.100-2.200-2.200-2.200C13 3.500 12 6 12 8.500z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 6h17v12.500h-17zM4 6.500l8 6.500 8-6.500"/></svg>') + '</span>' + (shut ? '<i class="gt-dot"></i>' : '');
   }
   // ---- opening ----
   var giftAudio = null;
@@ -11987,7 +12017,7 @@ const EVENING_ADHKAR = [
   // The page is FIXED like the printed mushaf: one font size for every page (from the screen size only), the
   // page always fits the screen, and text-size settings / pinch never change it or move it.
   // A typical full line is about EM em wide in each font (measured over the whole mushaf).
-  var ML_EM = { red: 18, plain: 19.5, tajweed: 20 }, ML_ZOOM_MAX = 1.75;
+  var ML_EM = { red: 18, plain: 19.5, tajweed: 20 }, ML_ZOOM_MAX = 2.5;
   // the text size only became visible with أ+ / أ− in the mushaf: a size saved by older versions starts from 100%
   if (!loadJSON("wirdi4-zoom-v2", false)){
     saveJSON("wirdi4-zoom-v2", true);
@@ -12017,31 +12047,30 @@ const EVENING_ADHKAR = [
         wFit = Math.floor(mx * f / f0 / 0.985);
       }
     }
-    // أ+ / أ−: the SAME page — its 15 lines, each one edge to edge — only bigger, like looking closer at a printed
-    // page; it scrolls down and sideways. (It used to melt into a paragraph with uneven gaps between the words.)
+    // أ+ / أ−: the same page's words, bigger; what no longer fits the width goes DOWN to the next line and the page
+    // scrolls down only — never past the side of the screen (as the owner asked; it used to pan sideways)
     rowH = Math.min(rowH, f * (qcf ? 2.7 : 2.12));   // (the King Fahd look: the lines spread over the page like the printed one)   // the printed page: lines about twice the text apart (a tall phone used to spread them out)
     // a wide screen (tablet, phone on its side, computer): the text size comes from the height, so the lines would be
     // much shorter than the screen and their words pushed far apart — the page keeps the printed page's width instead
     var wNat = wFit || Math.floor(f * em / 0.985);
     if (wNat < W - 2) W = wNat;
-    var z = Math.min(ML_ZOOM_MAX, mushafZoom || 1), zoomed = z > 1.01, flow = false;
-    if (zoomed){ W = Math.floor(W * z); f = Math.round(f * z * 10) / 10; rowH = rowH * z; }
+    var z = Math.min(ML_ZOOM_MAX, mushafZoom || 1), flow = z > 1.01;
+    if (flow) f = Math.round(f * z * 10) / 10;
     var fs = mlPx(f), row = Math.floor(rowH) + "px";
     if (wrap){ var ww = W + "px"; /* (always set: without it the box grew with a long line, and the safety net below never saw one) */ if (wrap.style.width !== ww) wrap.style.width = ww; if (wrap.style.transform) wrap.style.transform = ""; }
     if (content.style.fontSize !== fs) content.style.fontSize = fs;
     if (content.style.getPropertyValue("--ml-row") !== row) content.style.setProperty("--ml-row", row);
     content.classList.toggle("ml-short", rows.length < 15);
-    content.classList.toggle("ml-zoomed", zoomed);
-    if (zoomed && content.id === "mushafPageContent" && content._mlp !== mushafPageNum){ content.scrollTop = 0; content.scrollLeft = 0; content._mlp = mushafPageNum; }
     // a bigger text size (أ+): the same words, font and colours, but the lines wrap and the page scrolls down
     content.classList.toggle("ml-flow", flow);
+    content.classList.toggle("ml-flowc", flow && W / f < 14);   // few words in a line: together in the middle, not pulled apart to both edges
+    if (content.id === "mushafPageContent") content.setAttribute("data-page", mushafPageNum);
     if (flow){
       rows.forEach(function(r){ if (r.style.fontSize) r.style.fontSize = ""; });
       if (content.id === "mushafPageContent" && content._mlp !== mushafPageNum){ content.scrollTop = 0; content._mlp = mushafPageNum; }
       return;
     }
-    if (content.id === "mushafPageContent") content.setAttribute("data-page", mushafPageNum);
-    if (content.id === "mushafPageContent" && !zoomed){
+    if (content.id === "mushafPageContent"){
       mlDim = { W: W, f: f };
       var lk = mlLayerKey(content);   // the screen changed (bars hidden, phone turned): the neighbours are drawn again for it
       if (lk !== mlLastKey){ mlLastKey = lk; clearTimeout(mlKeyT); mlKeyT = setTimeout(function(){ if (currentView === "mushaf") mlWarm(mushafPageNum); }, 150); }
@@ -12526,7 +12555,7 @@ const EVENING_ADHKAR = [
       if (!e.isPrimary || e.button > 0){ return; }
       if (mlFlush) mlFlush();
       var el = document.getElementById("mushafPageContent");
-      if (!el || !el.classList.contains("m15") || el.classList.contains("ml-zoomed") || el.classList.contains("ml-flow")) return;
+      if (!el || !el.classList.contains("m15") || el.classList.contains("ml-flow")) return;   // (bigger text: the plain swipe of the page turns it)
       d = { id: e.pointerId, x: e.clientX, y: e.clientY, el: el, W: vp.clientWidth, on: false, lay: null, n: 0, dx: 0, lx: e.clientX, lt: e.timeStamp, v: 0 };
     }, true);
     vp.addEventListener("pointermove", function(e){
@@ -13431,7 +13460,8 @@ const EVENING_ADHKAR = [
 
   // ---------------- «الجديد في التطبيق»: once after an update, and any time from the settings ----------------
   var LN_NEWS = { id: 2, items: [
-    ["📖", "المصحف مظبوط على كل الشاشات", "كان بيطلع بره الشاشة في الموبايلات اللي مكبّرة حجم الخط (زي ريدمي). دلوقتي الصفحة جوه الشاشة دايمًا، مهما كان حجم الخط."],
+    ["✨", "واجهة جديدة للرئيسية", "لوحة واحدة بلون السماء من أول الشاشة: التاريخ الهجري جنب اسم التطبيق، والبحث والإعدادات فاضلين قدامك وإنت بتنزل."],
+    ["📖", "المصحف مظبوط على كل الشاشات", "كان بيطلع بره الشاشة في الموبايلات اللي مكبّرة حجم الخط (زي ريدمي). دلوقتي الصفحة جوه الشاشة دايمًا. ولو كبّرت الخط بزرار «+»، الكلام بينزل لتحت وما بيطلعش من الجنب."],
     ["🔎", "بحث أدق", "اكتب «اولياء» يطلعلك «أولياء» بس، بهمزة أو من غيرها، والكلمة نفسها هي اللي بتتعلّم."],
     ["🕊️", "صلِّ على النبي ﷺ بالوقت اللي يناسبك", "من الإعدادات: كل ربع ساعة لحد كل ٦ ساعات، من الساعة كام لكام، بالصوت أو من غيره."],
     ["🔔", "الإشعارات على ريدمي وباقي الموبايلات", "بتتفعّل من غير ما تتنقل بين شاشات كتير، و«الإشعارات مش بتوصل؟» في الإعدادات بتوريك الناقص خطوة خطوة."],
@@ -13445,24 +13475,17 @@ const EVENING_ADHKAR = [
     ["📖", "ورد اليوم بقى آيات محددة", "الإشعار بيفتحلك آياتك بالظبط، ولما تخلّص ينقلك للي بعدها."],
     ["🌤️", "الرئيسية بلون السما", "«السلام عليكم» والصلاة بيتلوّنوا مع الوقت: الفجر، الضهر، المغرب، والليل."]
   ] };
-  // the news as a picture and words: Wirdi's page on Google Play, Athar's site (the app opens from there)
-  function lnNewsShare(){
-    var items = LN_NEWS.items.filter(function(x){ return !(x[3] && LN_ATHAR); }), link = lnAppLink();
-    var kick = "🆕 الجديد في وِرْدِي";
-    shareSheet(kick + "\n\n" + items.map(function(x){ return x[0] + " " + x[1] + " — " + x[2]; }).join("\n\n") + "\n\n📲 " + link,
-      { kicker: kick, body: items.map(function(x){ return x[0] + " " + x[1]; }).join("\n"), ref: "", quran: false, foot: "صدقة جارية — حمّله وانشره 🤍" });
-  }
   function lnNewsRows(a){ return a.filter(function(x){ return !(x[3] && LN_ATHAR); }).map(function(x){ return '<div class="ln-nrow"><span>' + x[0] + '</span><div><b>' + x[1] + '</b><small>' + x[2] + '</small></div></div>'; }).join(""); }
   function lnNews(){
     var h = '<h3>🆕 الجديد في وِرْدِي</h3><div class="ln-news">' + lnNewsRows(LN_NEWS.items) + '</div>' +
       (LN_NEWS.old ? '<details class="ln-old"><summary>التحديثات اللي قبلها</summary><div class="ln-news">' + lnNewsRows(LN_NEWS.old) + '</div></details>' : '') +
-      '<button type="button" class="btn primary block" data-news="go">📖 افتح المصحف</button><div class="ln-acts"><button type="button" class="btn ghost" data-news="share">📤 شارك الجديد</button><button type="button" class="btn ghost" data-news="x">تمام، شكرًا 🤍</button></div>';
+      '<button type="button" class="btn primary block" data-news="go">📖 افتح المصحف</button><div class="ln-acts"><button type="button" class="btn ghost" data-news="share">📤 شارك التطبيق</button><button type="button" class="btn ghost" data-news="x">تمام، شكرًا 🤍</button></div>';
     var s = ptSheet(h);
     s.addEventListener("click", function(e){
       var b = e.target.closest("[data-news]"); if (!b) return; var a = b.getAttribute("data-news");
       ptSheetClose();
       if (a === "go") setTimeout(function(){ openMushaf(+loadJSON(STORE_MUSHAF_PAGE, 1) || 1, "home"); }, 250);
-      else if (a === "share") setTimeout(lnNewsShare, 250);   // (after this sheet has closed: the share sheet takes its place)
+      else if (a === "share") setTimeout(lnShareApp, 250);   // (after this sheet has closed: the share sheet takes its place)
     });
     saveJSON("wirdi4-news", LN_NEWS.id);
   }
@@ -14074,6 +14097,45 @@ const EVENING_ADHKAR = [
   })();
   // leaving the page stops the reading
   (function(){ var sv = showView; showView = function(n){ if (String(n).toLowerCase() !== "asma") asmaStop(); return sv.apply(this, arguments); }; })();
+
+  // ---------------- the head of the home: one panel in the colour of the sky, from the very top of the screen ----------------
+  // (it was a small name beside four white boxes — it looked like a website.) The app's icon, its name, today and the
+  // date, plain icons, and the greeting under them on the same panel; the bar stays in place while the page scrolls.
+  // Styles: «the head of the home» in styles.css.
+  (function(){
+    var home = document.getElementById("view-home"), bar = home && home.querySelector(".topbar"), hello = document.getElementById("helloCard");
+    if (!bar || !hello || bar.classList.contains("tb2")) return;
+    bar.classList.add("tb2"); home.classList.add("has-tb2");
+    var brand = bar.querySelector(".brand"), name = brand.querySelector("h1"), chip = document.getElementById("streakChip");
+    var acts = bar.lastElementChild; acts.removeAttribute("style"); acts.className = "tb-acts";
+    var ic = document.createElement("img"); ic.className = "tb-ic"; ic.src = "icon-192.png"; ic.alt = ""; ic.width = ic.height = 44;
+    var tx = document.createElement("div"); tx.className = "tb-tx";
+    var sub = document.createElement("div"); sub.className = "tb-sub";
+    var date = document.createElement("span"); date.className = "tb-date";
+    brand.insertBefore(ic, brand.firstChild); brand.appendChild(tx); tx.appendChild(name); tx.appendChild(sub); sub.appendChild(date); if (chip) sub.appendChild(chip);
+    var DAYS = ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
+    var MONTHS = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+    function draw(){
+      var now = typeof rmNow === "function" ? rmNow() : new Date(), h = typeof rmHijri === "function" ? rmHijri(now) : null;
+      var t = DAYS[now.getDay()] + (h && MONTHS[h.m - 1] ? " " + toArabicIndic(h.d) + " " + MONTHS[h.m - 1] : "");
+      if (date.textContent !== t) date.textContent = t;
+    }
+    // the panel reaches the end of the greeting
+    function size(){
+      if (home.hidden) return;
+      var on = hello.offsetHeight > 0;
+      if (!on) return;   // (the other tabs have the bar alone)
+      var h = Math.round(hello.offsetTop + hello.offsetHeight + 16 + 18) + "px";
+      if (home.style.getPropertyValue("--hp-h") !== h) home.style.setProperty("--hp-h", h);
+    }
+    draw(); size();
+    if (window.ResizeObserver){ var ro = new ResizeObserver(size); ro.observe(home); ro.observe(hello); ro.observe(bar); }
+    new MutationObserver(function(){ draw(); size(); }).observe(home, { attributes: true, attributeFilter: ["hidden", "data-tab", "data-sky"] });
+    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") draw(); });
+    // scrolled: the bar gets its own colour and a soft shadow
+    var stuck = false;
+    window.addEventListener("scroll", function(){ var s = window.scrollY > 12; if (s !== stuck){ stuck = s; bar.classList.toggle("stuck", s); } }, { passive: true });
+  })();
 
   // the King Fahd page fonts («مصحف المدينة», like the printed page) become everyone's look once
   (function(){
