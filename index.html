@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TRtVmoBnkzLBJhKcPuqzQdJRVKr4Y/FkR0NN2oVWB/c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JJntTBcLRKOZXVf6BTLtaUYxzKr+5cwkR/5ViPZSnP8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1274,13 +1274,25 @@
   .wl-dots i.on{width:24px; background:#E6C76A;}
   .wl .wl-next{width:100%; max-width:360px; padding:14px; font-size:1.05rem;}
 
+  .settings-row[hidden], #salawatMore[hidden]{display:none !important;}
+  .ln-old{margin:4px 0 12px;} .ln-old summary{cursor:pointer; font-weight:700; color:var(--teal-deep); padding:8px 2px;}
+  /* ---- the salawat reminder's own settings (salawat.js), the notification steps (native.js) ---- */
+  .salawat-set{border:1.5px solid var(--teal); border-radius:16px; padding:8px 8px 0; margin-bottom:8px; background:var(--teal-tint);}
+  .salawat-set select{min-width:8.5em;}
+  .salawat-hours{display:grid; grid-template-columns:auto minmax(0, 11em); justify-content:space-between; align-items:center;}
+  .nh-list{display:flex; flex-direction:column; gap:8px; margin:10px 0 12px;}
+  .nh-step{display:flex; align-items:center; gap:10px; width:100%; text-align:start; font:inherit; color:var(--ink); background:var(--paper-2); border:1px solid var(--paper-3); border-radius:14px; padding:11px 12px; cursor:pointer;}
+  .nh-step i{flex:none; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:800; color:#fff; background:var(--teal);}
+  .nh-step span{flex:1; min-width:0;} .nh-step b{display:block;} .nh-step small{display:block; margin-top:2px; color:var(--ink-soft); line-height:1.6;}
+  .nh-step em{flex:none; font-style:normal; font-weight:800; font-size:.85rem; color:var(--teal);}
+  .nh-step.ok{background:var(--teal-tint); border-color:var(--teal);}
   /* ---- the mushaf page like the printed one ---- */
   /* the 15 lines sit together in the middle of the screen, inside a thin gold-and-green frame */
   .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow){justify-content:center; padding-left:16px !important; padding-right:16px !important;}
   .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow) .ml-wrap{box-shadow:0 0 0 9px #FDF8EC, 0 0 0 11px #C9A24E, 0 0 0 13px #FDF8EC, 0 0 0 14px #0E6E5F; border-radius:2px;}
   .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow){padding-left:18px !important; padding-right:18px !important;}
   /* the basmala: the printed calligraphy, large, «الله» in red */
-  .mushaf-page.m15 .ml-bsq{font-family:qcf1; font-size:calc(var(--ml-row, 2.2em) * 0.58); justify-content:center; gap:0.12em; color:#140F06; -webkit-text-stroke:0.018em currentColor; overflow:hidden;}
+  .mushaf-page.m15 .ml-bsq{font-family:qcf1; font-size:calc(var(--ml-row, 2.2em) * 0.58 / var(--ml-tz, 1)); justify-content:center; gap:0.12em; color:#140F06; -webkit-text-stroke:0.018em currentColor; overflow:hidden;}
   .mushaf-page.m15 .ml-bsq .bsq-allah{color:#C0392B;}
   /* the surah title: a framed band with ornaments, like the printed mushaf */
   .mushaf-page.m15 .ml-head{justify-content:center;}
@@ -4654,7 +4666,7 @@ const EVENING_ADHKAR = [
       Notification.requestPermission().then(function(perm){
         appSettings.notificationsEnabled = (perm === "granted");
         saveSettings();
-        if (perm !== "granted"){ showToast("الإشعارات مقفولة — اسمح بيها لوردي من إعدادات الموبايل"); }
+        if (perm !== "granted" && window.__wnNotifHelp) __wnNotifHelp(); else if (perm !== "granted"){ showToast("الإشعارات مقفولة — اسمح بيها لوردي من إعدادات الموبايل"); }
         renderSettings();
       });
     } else {
@@ -6569,7 +6581,7 @@ const EVENING_ADHKAR = [
     if (!window.caches) return;
     var meta = { lastVisit: todayStr(), streak: visitStreak(), enabled: reminderEnabled(), hour: 17,
       duaOn: typeof duaRemindOn === "function" ? duaRemindOn() : true, duaAt: typeof duaLast === "function" ? duaLast() : 0,
-      dhikrOn: typeof dhikrRemindOn === "function" ? dhikrRemindOn() : true };
+      dhikrOn: typeof salawatOn === "function" ? salawatOn() || dhikrRemindOn() : true };
     caches.open("wirdi-meta").then(function(c){
       return c.put("meta.json", new Response(JSON.stringify(meta), { headers: { "Content-Type": "application/json" } }));
     }).catch(function(){});
@@ -7233,13 +7245,106 @@ const EVENING_ADHKAR = [
     }
     return -1;
   }
-  var qsrIndex = null;   // [{s, a, k}] built once on first search (≈ 6236 ayahs, a few ms)
-  function qsrBuild(){
-    if (qsrIndex) return qsrIndex;
-    qsrIndex = [];
-    for (var s = 1; s <= 114; s++){ var arr = QURAN_AYAHS[s - 1]; for (var a = 0; a < arr.length; a++) qsrIndex.push({ s: s, a: a + 1, sk: qsrSkeleton(arr[a]) }); }
-    return qsrIndex;
+  // ---- the match itself: WORD by word ----
+  // The skeleton above drops every alef, hamza and space, so «اولياء» became «ولي» and lit up «وإلى», «ولا يـ»…
+  // Now the ayah is encoded word by word, keeping its letters, and the typed words are looked for as words:
+  // hamza or no hamza is the same (أولياء = اولياء), and what the Uthmani script writes differently is known:
+  //   º dagger alef (typed as ا: العالمين)   ¹ dagger alef nobody types (ذلك، هذا، الرحمن)   W وٰ (الصلوٰة)   Y ىٰ inside a word
+  //   ^ a hamza with no seat (شيـٔا)   ~ silent alef (ءامنواْ)   L the lam written once (ٱلَّيل)   | a place a word may begin
+  //   (after و ف ب ل ك س / ال — told from the word's own letters by their vowel)
+  var QSR_MARK = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08FF]/;
+  function qsrEncode(text){
+    var enc = "", map = [], i = 0, n = text.length;
+    var put = function(c, p){ enc += c; map.push(p); };
+    while (i < n){
+      if (/\s/.test(text[i])){ i++; continue; }
+      var L = [];
+      while (i < n && !/\s/.test(text[i])){
+        var c = text[i];
+        if (QSR_MARK.test(c)){ if (c === "\u0640") L.push({ c: "", m: "", p: i }); else if (L.length) L[L.length - 1].m += c; }
+        else if (/[\u0621-\u064A\u0671\u06CC]/.test(c)) L.push({ c: c, m: "", p: i });
+        i++;
+      }
+      if (!L.some(function(x){ return x.c; })) continue;
+      if (enc) put(" ", L[0].p);
+      var R = L.filter(function(x){ return x.c; }), rasm = R.map(function(x){ return x.c; }).join("").replace(/[أإآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, "");
+      var quiet = /ذلك|لكن|هذ|هولا|الرحمن|رحمن|اوليك|هكذا|ههنا|^[وفبلك]*اله/.test(rasm);
+      // where the word may begin
+      var st = [R[0]], k = 0, has = function(x, re){ return x && re.test(x.m) && !/\u0670/.test(x.m); };
+      var FAT = /\u064E/, KAS = /\u0650/, SUK = /[\u0652\u06E1]/;
+      if (R[0].c === "أ" && has(R[0], FAT) && R[1] && /[وف]/.test(R[1].c) && has(R[1], FAT)){ k = 1; st.push(R[1]); }
+      var con = R[k] && /[وف]/.test(R[k].c) && has(R[k], FAT) && !/\u0651/.test(R[k].m);
+      if (con && R.length - k > 2){ k++; st.push(R[k]); }
+      var x = R[k], lam = false;
+      if (R.length - k > 2 && ((x.c === "ب" && has(x, KAS)) || (x.c === "ك" && has(x, FAT)) || (x.c === "ل" && (has(x, KAS) || has(x, FAT) || (con && has(x, SUK)))) || (x.c === "س" && has(x, FAT) && /[يتنأ]/.test(R[k + 1].c)))){ lam = x.c === "ل"; k++; st.push(R[k]); }
+      if (R.length - k > 3 && R[k].c === "ٱ" && R[k + 1].c === "ل") st.push(R[k + 2]);
+      else if (lam && R.length - k > 2 && R[k].c === "ل") st.push(R[k + 1]);
+      L.forEach(function(x, j){
+        if (st.indexOf(x) !== -1) put("|", x.p);
+        var c = x.c, m = x.m, nx = L[j + 1], end = R[R.length - 1] === x, dag = m.indexOf("\u0670") !== -1;
+        if (c === "ء" && nx && /[اأ]/.test(nx.c)) c = "";
+        else if (/[أإآٱ]/.test(c)) c = "ا";
+        else if (c === "ى") c = end ? "ى" : "ي";
+        else if (c === "ی") c = "ي";
+        else if (c === "ة") c = "ه";
+        if (c === "ا" && /[\u0652\u06E0\u06DF]/.test(m) && x.c === "ا") c = "~";
+        if (x.c === "و" && /^\u0670/.test(m)){ c = "W"; dag = false; }
+        else if (x.c === "ى" && dag){ c = end ? "ى" : "Y"; dag = false; }
+        if (x.c === "ل" && j && L[j - 1].c === "ٱ" && /\u0651/.test(m)) put("L", x.p);
+        if (c) put(c, x.p);
+        if (dag) put(quiet ? "¹" : "º", x.p);
+        if (/[\u0654\u0655]/.test(m)) put("^", x.p);
+        // small waw / yaa inside a word are letters (دَاوُۥدَ، إِبۡرَٰهِـۧمَ); at its end they only lengthen a pronoun
+        if (/[\u06E5\u06E6\u06E7]/.test(m) && !end) put(/\u06E5/.test(m) ? (x.c === "و" ? "~" : "و") : "ي", x.p);
+      });
+    }
+    return { e: enc, map: map };
   }
+  // what is typed → the letters looked for
+  function qsrWords(q){
+    var w = q.replace(new RegExp(QSR_MARK.source, "g"), "").replace(/ءا/g, "ا").replace(/[أإآٱ]/g, "ا").replace(/[ىی]/g, "ي").replace(/ة/g, "ه").replace(/[^\u0621-\u064A\s]/g, " ").trim().split(/\s+/).filter(Boolean), out = [];
+    for (var i = 0; i < w.length; i++){ if (/^[وف]?يا$/.test(w[i]) && w[i + 1]){ w[i + 1] = w[i] + w[i + 1]; continue; } out.push(w[i] === "شي" ? "شيء" : w[i]); }   // «يا أيها» is one word there
+    return out;
+  }
+  var QSR_CLS = { "ا": "[ا~º¹WY^]", "و": "[وWؤ^]", "ي": "[يىYئء^]", "ؤ": "[ؤوء^]", "ئ": "[ئيء^]", "ل": "[لL]", "ء": "[ءؤئ^]" };
+  // the ways to match, best first: 0 the word itself (with a pronoun after it or not) • 1 the same, forgiving a hamza at the
+  // end or an alef that was not typed (شي، سما، العلمين) • 2 / 3 words that only begin with these letters
+  function qsrRegex(words, level){
+    var skip = "[" + (level % 2 ? "º" + "ء" : "") + "¹~^L|]*", body = [];
+    words.forEach(function(w, wi){
+      var last = wi === words.length - 1;
+      var one = function(t){ return t.split("").map(function(c, i){ var r = c === "ا" && t[i + 1] === "ء" ? "[اº¹WY^]" : QSR_CLS[c] || c; return i && i === t.length - 1 && c === "ا" && t[i - 1] === "و" ? "(?:" + r + ")?" : r; }).join(skip); };
+      var alt = [one(w)];
+      if (wi === 0 && /^الل/.test(w)) alt.push(one("ل" + w.slice(2))); else if (wi === 0 && /^ال../.test(w)) alt.push(one("لل" + w.slice(2)));   // المتقين → للمتقين
+      var r = alt.length > 1 ? "(?:" + alt.join("|") + ")" : alt[0];
+      if (!last) r += skip + "(?= )";
+      else if (level < 2) r += "(?:" + skip + (w.length > 2 && /ا$/.test(w) ? "ء?" : "") + "(?= |$)|[¹~^L|" + (/ء$/.test(w) || (w.length > 2 && /ا$/.test(w)) ? "ؤئءº" : "") + "]*(?:هما|هم|هن|ها|ه|كما|كم|كن|ك|ن[اº]|ني|ي)" + "[~¹|]*(?= |$))";
+      body.push(r);
+    });
+    return new RegExp("\\|" + body.join(" \\|"), "g");
+  }
+  function qsrPlain(t){ return t.replace(new RegExp(QSR_MARK.source, "g"), "").replace(/[أإآٱ]/g, "ا").replace(/[ىئی]/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه").replace(/ء/g, ""); }
+  var qsrIndex = null;   // [{s, a, en}]: every ayah's words, encoded
+  var qsrMemo = {}, qsrAt = { s: 1, a: 0, list: [] };   // (the Quran's 78 000 words are ~18 000 different ones: each is encoded once)
+  function qsrEnc(text){
+    var w = text.split(/\s+/), out = [];
+    for (var i = 0; i < w.length; i++){ var e = qsrMemo[w[i]]; if (e === undefined) e = qsrMemo[w[i]] = qsrEncode(w[i]).e; if (e) out.push(e); }
+    return out.join(" ");
+  }
+  // builds until it is done, or for `ms` milliseconds (the search page opened: a slice at a time, so nothing freezes)
+  function qsrBuild(ms){
+    if (qsrIndex) return qsrIndex;
+    var t0 = Date.now(), n = 0, c = qsrAt;
+    while (c.s <= 114){
+      var arr = QURAN_AYAHS[c.s - 1];
+      if (c.a >= arr.length){ c.s++; c.a = 0; continue; }
+      c.list.push({ s: c.s, a: c.a + 1, en: qsrEnc(arr[c.a]) }); c.a++;
+      if (ms && ++n % 20 === 0 && Date.now() - t0 > ms) return null;
+    }
+    qsrMemo = {};
+    return (qsrIndex = c.list);
+  }
+  function qsrWarm(){ if (!qsrBuild(10)) setTimeout(qsrWarm, 16); }
   function qsrJuzOf(s, a){
     for (var j = 0; j < JUZ_BOUNDS.length; j++){
       var b = JUZ_BOUNDS[j];
@@ -7249,17 +7354,23 @@ const EVENING_ADHKAR = [
   }
   function qsrEsc(t){ return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   // ayah text with every occurrence of the skeleton query highlighted
-  function qsrHighlight(text, qk){
-    var sk = qsrSkeleton(text), ranges = [], from = 0, at;
-    while ((at = qsrFind(sk, qk, from)) !== -1){
-      var st = sk.map[at], en = sk.map[at + qk.length - 1] + 1;
-      while (en < text.length && /[ً-ٰٟۖ-ۭ]/.test(text[en])) en++;   // keep the last letter's marks
-      ranges.push([st, en]); from = at + qk.length;
+  function qsrHighlight(text, st){
+    var ranges = [], h = "", p = 0;
+    if (st.re){
+      var en = qsrEncode(text), m; st.re.lastIndex = 0;
+      while ((m = st.re.exec(en.e))){ if (!m[0]) break; ranges.push([en.map[m.index], en.map[m.index + m[0].length - 1] + 1]); }
+    } else {
+      var sk = qsrSkeleton(text), from = 0, at;
+      while ((at = qsrFind(sk, st.qk, from)) !== -1){ ranges.push([sk.map[at], sk.map[at + st.qk.length - 1] + 1]); from = at + st.qk.length; }
     }
-    var h = "", p = 0;
-    ranges.forEach(function(r){ h += qsrEsc(text.slice(p, r[0])) + "<mark>" + qsrEsc(text.slice(r[0], r[1])) + "</mark>"; p = r[1]; });
+    ranges.forEach(function(r){
+      while (r[1] < text.length && QSR_MARK.test(text[r[1]])) r[1]++;   // keep the last letter's marks
+      h += qsrEsc(text.slice(p, r[0])) + "<mark>" + qsrEsc(text.slice(r[0], r[1])) + "</mark>"; p = r[1];
+    });
     return h + qsrEsc(text.slice(p));
   }
+  // the ayahs of a level (null: none)
+  function qsrHits(re){ return qsrBuild().filter(function(x){ re.lastIndex = 0; return re.test(x.en); }); }
   // Arabic count wording: آية واحدة / آيتين / ٥ آيات / ٥٧ آية
   function qsrCount(n, one, two, few, many){ return n === 1 ? one : n === 2 ? two : toArabicIndic(n) + " " + (n <= 10 ? few : many); }
   var qsrState = { q: "", hits: [], shown: 0 };
@@ -7273,31 +7384,36 @@ const EVENING_ADHKAR = [
         h += '<div class="qsr-surah">سورة ' + surahName(x.s) + ' <span>' + qsrCount(n, "موضع واحد", "موضعين", "مواضع", "موضعًا") + '</span></div>';
         lastS = x.s;
       }
-      h += '<button class="search-result qsr-hit" data-qsr="' + x.s + ',' + x.a + '"><div class="qsr-text">' + qsrHighlight(QURAN_AYAHS[x.s - 1][x.a - 1], qsrState.qk) + ' <span class="ayah-num">' + toArabicIndic(x.a) + '</span></div>' +
+      h += '<button class="search-result qsr-hit" data-qsr="' + x.s + ',' + x.a + '"><div class="qsr-text">' + qsrHighlight(QURAN_AYAHS[x.s - 1][x.a - 1], qsrState) + ' <span class="ayah-num">' + toArabicIndic(x.a) + '</span></div>' +
         '<div class="qsr-meta">سورة ' + surahName(x.s) + ' • آية ' + toArabicIndic(x.a) + ' • صفحة ' + toArabicIndic(pageOf(x.s, x.a)) + ' • الجزء ' + toArabicIndic(qsrJuzOf(x.s, x.a)) + '</div></button>';
     }
     qsrState.shown = end;
     var more = results.querySelector(".qsr-more"); if (more) more.remove();
     results.insertAdjacentHTML("beforeend", h + (end < hits.length ? '<button class="btn ghost qsr-more" style="width:100%;">عرض المزيد (' + toArabicIndic(hits.length - end) + ')</button>' : ''));
   }
-  function quranSearchInput(raw){
+  function quranSearchInput(raw, wide){
     var q = String(raw || "").trim(), results = document.getElementById("searchResults");
     if (!q){ results.innerHTML = ""; return; }
-    var html = "", qNum = /^\d+$/.test(q) ? parseInt(q, 10) : NaN, qk = qsrSkeleton(q).k;
+    var html = "", qNum = /^\d+$/.test(q) ? parseInt(q, 10) : NaN, qk = qsrSkeleton(q).k, words = qsrWords(q), qn = qsrPlain(q);
     if (qNum >= 1 && qNum <= 30) html += '<button class="search-result" data-goto-juz="' + qNum + '">جزء رقم <b>' + qNum + '</b> — الجزء ' + JUZ_ORDINALS[qNum - 1] + '</button>';
     for (var i = 1; i <= 114; i++){
-      if (qNum === i || (qk.length >= 2 && qsrSkeleton(surahName(i)).k.indexOf(qk) !== -1))
+      if (qNum === i || (qn.length >= 2 && qsrPlain(surahName(i)).indexOf(qn) !== -1))
         html += '<button class="search-result" data-goto-surah="' + i + '">سورة <b>' + surahName(i) + '</b> (' + i + ') — ' + ayahCount(i) + ' آية</button>';
     }
     qsrState = { q: q, qk: qk, hits: [], shown: 0, perSurah: {} };
-    if (qk.length >= 2){
-      qsrBuild().forEach(function(x){ if (qsrFind(x.sk, qk, 0) !== -1){ qsrState.hits.push(x); qsrState.perSurah[x.s] = (qsrState.perSurah[x.s] || 0) + 1; } });
+    var enough = words.join("").length >= 2, wider = 0;
+    if (enough){
+      for (var lv = wide ? 2 : 0; lv < 4 && !qsrState.hits.length; lv++){ qsrState.re = qsrRegex(words, lv); qsrState.hits = qsrHits(qsrState.re); }
+      if (!wide && qsrState.hits.length && lv <= 2) wider = qsrHits(qsrRegex(words, 2)).length - qsrState.hits.length;
+      // a sentence typed with another spelling: the old, looser search — never for a short word
+      if (!qsrState.hits.length && qk.length >= 6){ qsrState.re = null; qsrState.hits = qsrBuild().filter(function(x){ x.sk = x.sk || qsrSkeleton(QURAN_AYAHS[x.s - 1][x.a - 1]); return qsrFind(x.sk, qk, 0) !== -1; }); }
+      qsrState.hits.forEach(function(x){ qsrState.perSurah[x.s] = (qsrState.perSurah[x.s] || 0) + 1; });
       var nh = qsrState.hits.length, ns = Object.keys(qsrState.perSurah).length;
-      if (nh) html += '<div class="qsr-summary">🔎 «' + qsrEsc(q) + '» موجودة في <b>' + qsrCount(nh, "آية واحدة", "آيتين", "آيات", "آية") + '</b> في <b>' + qsrCount(ns, "سورة واحدة", "سورتين", "سور", "سورة") + '</b></div>';
+      if (nh) html += '<div class="qsr-summary">🔎 «' + qsrEsc(q) + '» موجودة في <b>' + qsrCount(nh, "آية واحدة", "آيتين", "آيات", "آية") + '</b> في <b>' + qsrCount(ns, "سورة واحدة", "سورتين", "سور", "سورة") + '</b></div>' + (wider > 0 ? '<button class="btn ghost qsr-wide" style="width:100%; margin-bottom:10px;">➕ اعرض كمان الكلمات اللي بتبدأ بـ«' + qsrEsc(q) + '»</button>' : '');
     }
     results.innerHTML = html;
     if (qsrState.hits.length) qsrRenderHits(results, false);
-    if (!results.innerHTML) results.innerHTML = '<div class="empty-state">' + (qk.length < 2 ? 'اكتب حرفين على الأقل' : 'لا توجد نتائج — جرّب كلمة أقل أو تأكد من الإملاء') + '</div>';
+    if (!results.innerHTML) results.innerHTML = '<div class="empty-state">' + (!enough ? 'اكتب حرفين على الأقل' : 'لا توجد نتائج — جرّب كلمة أقل أو تأكد من الإملاء') + '</div>';
   }
   // open the mushaf on the ayah and mark it (selected = play button starts from it)
   function qsrOpenAyah(s, a){
@@ -7314,12 +7430,14 @@ const EVENING_ADHKAR = [
     var results = document.getElementById("searchResults"), timer = null;
     document.getElementById("searchInput").addEventListener("keydown", function(e){ if (e.key === "Enter") e.target.blur(); });
     results.addEventListener("click", function(e){
-      var b = e.target.closest("[data-qsr], .qsr-more, [data-goto-surah], [data-goto-juz]"); if (!b) return;
+      var b = e.target.closest("[data-qsr], .qsr-more, .qsr-wide, [data-goto-surah], [data-goto-juz]"); if (!b) return;
       if (b.classList.contains("qsr-more")){ qsrRenderHits(results, true); return; }
+      if (b.classList.contains("qsr-wide")){ quranSearchInput(document.getElementById("searchInput").value, true); return; }
       if (b.hasAttribute("data-qsr")){ var p = b.getAttribute("data-qsr").split(",").map(Number); qsrOpenAyah(p[0], p[1]); return; }
       if (b.hasAttribute("data-goto-surah")){ var no = +b.getAttribute("data-goto-surah"); document.getElementById("searchModal").hidden = true; openMushaf(pageOf(no, 1), "surahs", no); return; }
       var idx = +b.getAttribute("data-goto-juz"); document.getElementById("searchModal").hidden = true; showView("juzdetail"); openJuzDetail(idx);
     });
+    document.getElementById("searchInput").addEventListener("focus", qsrWarm, { once: true });
     window.__wirdiSearchDebounce = function(v){ clearTimeout(timer); timer = setTimeout(function(){ quranSearchInput(v); }, 120); };
   })();
 
@@ -7923,7 +8041,8 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "ecc93b9634a2", verChecked = 0;
+  var WIRDI_BUILD = "71a78d478c8c", verChecked = 0, verTouched = false;
+  document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
     if (typeof quranPlayers !== "undefined") list = list.concat(quranPlayers);
@@ -7939,8 +8058,16 @@ const EVENING_ADHKAR = [
       if (!/^[0-9a-f]{12}$/.test(v) || v === WIRDI_BUILD || wirdiAudioBusy()) return;
       // one reload per new version at most — if the page is still old after it, never loop
       var key = "wirdi-reloaded-for", done = "";
-      try { done = sessionStorage.getItem(key) || ""; sessionStorage.setItem(key, v); } catch(e){ return; }
-      if (done !== v) location.reload();
+      try { done = sessionStorage.getItem(key) || ""; } catch(e){ return; }
+      if (done === v) return;
+      // the new page is brought in first, in the background (sw.js «wnfresh»); then the app opens again on it — now, if he
+      // has not touched anything yet, otherwise when he leaves the app: never in the middle of a page
+      return fetch("./?wnfresh=" + v, { cache: "no-store" }).then(function(r){
+        if (!r.ok) return;
+        var go = function(){ if (wirdiAudioBusy()) return false; try { sessionStorage.setItem(key, v); } catch(e){ return false; } location.reload(); return true; };
+        if (!verTouched && currentView === "home" && document.visibilityState === "visible" && go()) return;
+        document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") go(); });
+      });
     }).catch(function(){});
   }
   document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") checkNewVersion(); });
@@ -8579,7 +8706,7 @@ const EVENING_ADHKAR = [
     "يا رب، في كل ليلة تنزل فيها رحمتك، اجعل لأميرة منها النصيب الأكبر",
     "يا الله، قلب أميرة كبير، فاجعل جزاءها عندك أكبر"
   ];
-  var STORE_DUA_LAST = "wirdi4-dua-last", STORE_DHIKR_LAST = "wirdi4-dhikr-last", DUA_HOURS = [10, 21];
+  var STORE_DUA_LAST = "wirdi4-dua-last", STORE_DHIKR_LAST = "wirdi4-dhikr-last", STORE_SALAWAT_LAST = "wirdi4-salawat-last", DUA_HOURS = [10, 21];
   function duaRemindOn(){ return appSettings.duaRemind !== false; }
   function dhikrRemindOn(){ return appSettings.dhikrRemind !== false; }
   function stamp(k){ try { return +localStorage.getItem(k) || 0; } catch(e){ return 0; } }
@@ -8619,23 +8746,23 @@ const EVENING_ADHKAR = [
   }
   function remindNow(){
     var h = new Date().getHours();
-    if (h < 8 || h >= 23) return;
-    var dua = DUA_HOURS.indexOf(h) !== -1 && duaRemindOn() && duaLast() < hourStart();
-    var dhikr = !dua && dhikrRemindOn() && stamp(STORE_DHIKR_LAST) < hourStart();
+    var day = h >= 8 && h < 23, dua = day && DUA_HOURS.indexOf(h) !== -1 && duaRemindOn() && duaLast() < hourStart();
+    var sal = !dua && salawatDue(stamp(STORE_SALAWAT_LAST));   // (salawat.js: how often, from when to when)
+    var dhikr = sal || (day && !dua && h % 2 === 0 && !(isFriday() && fridayOn()) && dhikrRemindOn() && stamp(STORE_DHIKR_LAST) < hourStart());
     if (!dua && !dhikr) return;
     var visible = document.visibilityState === "visible", splash = document.getElementById("splashScreen");
     if (visible && splash && splash.isConnected && !splash.hidden && getComputedStyle(splash).display !== "none") return;   // not over the splash
     if (!visible && !appSettings.notificationsEnabled) return;
-    setStamp(dua ? STORE_DUA_LAST : STORE_DHIKR_LAST);
+    setStamp(dua ? STORE_DUA_LAST : sal ? STORE_SALAWAT_LAST : STORE_DHIKR_LAST);
     if (dua){
       if (visible) remindCard("🤍 لا تنسَ الدعاء لأميرة حامد عبد الفتاح", duaPick(), "", "آمين 🤍", "تقبّل الله دعاءك 🤍");
       else wirdiNotify("🤍 لا تنسَ الدعاء لأميرة حامد عبد الفتاح", duaPick(), "dua-amira");
     } else {
-      var d = dhikrPick();
+      var from = sal ? SALAWAT_SAY : DHIKR_SAY, d = from[Math.floor(Date.now() / 60000 / (sal ? salawatEvery() : 120)) % from.length];
       if (visible){
         if (!remindCard("📿 " + d.title, d.say, "قال رسول الله ﷺ: «" + d.text + "» — " + d.ref, "قلتها ✓", "جزاك الله خيرًا 🤍")) return;
         // «صلِّ على محمد» is also said aloud (unless something is already playing)
-        if (dhikrIsSalawat(d) && !(typeof quranAlive === "function" && quranAlive()) && !(typeof ruq !== "undefined" && ruq.all)){
+        if (sal && salawatVoiceOn() && !(typeof quranAlive === "function" && quranAlive()) && !(typeof ruq !== "undefined" && ruq.all)){
           try { salawatAudio = salawatAudio || new Audio("audio/salawat.mp3"); salawatAudio.currentTime = 0; salawatAudio.play().catch(function(){}); } catch(e){}
         }
       }
@@ -8704,7 +8831,7 @@ const EVENING_ADHKAR = [
   // the salah upon the Prophet ﷺ every 10 minutes on Friday (d = that day, t = its prayer times or null)
   var FRIDAY_EVERY_MIN = 20;
   function fridaySalawatTimes(d, t){
-    if (d.getDay() !== 5) return [];
+    if (d.getDay() !== 5 || !salawatOn() || !salawatFridayMore()) return [];
     var busy = fridayNotes(d, t).map(function(n){ return n.at.getTime(); }), near = [];
     if (t) ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(function(k){ var p = String(t[k] || "").slice(0, 5).split(":"); if (!isNaN(+p[0]) && p[1] !== undefined) near.push(new Date(d.getFullYear(), d.getMonth(), d.getDate(), +p[0], +p[1], 0).getTime()); });
     var out = [];
@@ -8744,7 +8871,7 @@ const EVENING_ADHKAR = [
   // app open on Friday: a card (and the voice) every 20 minutes; the hourly dhikr is then not shown again
   var STORE_FRIDAY_SALAWAT = "wirdi4-friday-salawat", fridayVoice = null;
   function fridaySalawatNow(){
-    if (!isFriday() || !fridayOn() || document.visibilityState !== "visible") return;
+    if (!isFriday() || !fridayOn() || !salawatOn() || !salawatFridayMore() || document.visibilityState !== "visible") return;
     var now = new Date(), h = now.getHours();
     if (h < 8 || h >= 22 || (now.getMinutes() < 10 && DUA_HOURS.indexOf(h) !== -1)) return;
     var slot = Math.floor(now.getTime() / (FRIDAY_EVERY_MIN * 60000));
@@ -8757,7 +8884,7 @@ const EVENING_ADHKAR = [
     var d = FRIDAY_SALAWAT[slot % FRIDAY_SALAWAT.length];
     if (!remindCard("📿 " + d.title, d.say, "قال رسول الله ﷺ: «" + d.text + "» — " + d.ref, "صليت عليه ﷺ ✓", "جزاك الله خيرًا 🤍")) return;
     // said aloud too — unless the Quran or the ruqyah is playing
-    if (!(typeof quranAlive === "function" && quranAlive()) && !(typeof ruq !== "undefined" && ruq.all)){
+    if (salawatVoiceOn() && !(typeof quranAlive === "function" && quranAlive()) && !(typeof ruq !== "undefined" && ruq.all)){
       try { fridayVoice = fridayVoice || new Audio("audio/salawat.mp3"); fridayVoice.currentTime = 0; fridayVoice.play().catch(function(){}); } catch(e){}
     }
   }
@@ -8771,7 +8898,7 @@ const EVENING_ADHKAR = [
     var ref = document.getElementById("dhikrRemindToggle"), row = ref && ref.closest(".settings-row");
     if (!row || document.getElementById("fridayRemindToggle")) return;
     var r = document.createElement("div"); r.className = "settings-row";
-    r.innerHTML = '<div><label>🕌 تذكيرات يوم الجمعة</label><span class="hint">يوم الجمعة: الصلاة على النبي ﷺ كل ٢٠ دقيقة، وتذكير بسورة الكهف (دوسة وتشتغل)، وأحاديث عن فضل اليوم وساعة الاستجابة</span></div>' +
+    r.innerHTML = '<div><label>🕌 تذكيرات يوم الجمعة</label><span class="hint">يوم الجمعة: تذكير بسورة الكهف (دوسة وتشتغل)، وأحاديث عن فضل اليوم وساعة الاستجابة</span></div>' +
       '<label class="switch"><input type="checkbox" id="fridayRemindToggle"><span class="slider"></span></label>';
     row.insertAdjacentElement("afterend", r);
     var el = document.getElementById("fridayRemindToggle");
@@ -8784,6 +8911,85 @@ const EVENING_ADHKAR = [
     var fe = document.getElementById("fastRemindToggle");
     fe.checked = fastOn();
     fe.addEventListener("change", function(){ appSettings.fastRemind = fe.checked; saveSettings(); });
+  })();
+
+  // ---------------- «صلِّ على النبي ﷺ»: its own reminder — how often, from when to when, aloud or silent ----------------
+  // It used to come every two hours, tied to the hourly dhikr, with nothing to choose. Now it has its own switch and
+  // times in the settings; the dhikr from the Sunnah keeps its own switch (every two hours). native.js schedules both
+  // on the phone; in a browser the card of duaremind.js follows the same times.
+  var SALAWAT_EVERY = [[15, "كل ربع ساعة"], [30, "كل نص ساعة"], [60, "كل ساعة"], [120, "كل ساعتين"], [180, "كل ٣ ساعات"], [240, "كل ٤ ساعات"], [360, "كل ٦ ساعات"]];
+  function salawatOn(){ return appSettings.salawatRemind === undefined ? dhikrRemindOn() : appSettings.salawatRemind !== false; }
+  function salawatEvery(){ var m = +appSettings.salawatEvery; return SALAWAT_EVERY.some(function(x){ return x[0] === m; }) ? m : 120; }
+  function salawatVoiceOn(){ return appSettings.salawatVoice !== false; }
+  function salawatFridayMore(){ return appSettings.salawatFriday !== false; }   // Friday: every 20 minutes (friday.js)
+  function salawatHm(k, def){ var p = /^(\d{1,2}):(\d{2})$/.exec(appSettings[k] || ""); return p && +p[1] < 24 && +p[2] < 60 ? +p[1] * 60 + +p[2] : def; }
+  function salawatFrom(){ return salawatHm("salawatFrom", 9 * 60); }
+  function salawatTo(){ return salawatHm("salawatTo", 22 * 60); }
+  // the times that belong to day d (an end earlier than the start means «after midnight»)
+  function salawatTimes(d){
+    var a = salawatFrom(), b = salawatTo(), out = []; if (b <= a) b += 1440;
+    for (var m = a; m <= b && m < a + 1440; m += salawatEvery()) out.push(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, m, 0));
+    return out;
+  }
+  function salawatIsFriday(w){ return isFriday(w) && fridayOn() && salawatFridayMore() && w.getHours() >= 8 && w.getHours() < 22; }   // friday.js has these hours
+  function salawatCount(n){ return n === 1 ? "مرة واحدة" : n === 2 ? "مرتين" : toArabicIndic(n) + (n < 11 ? " مرات" : " مرة"); }
+  var SALAWAT_SAY = HOURLY_DHIKR.filter(dhikrIsSalawat), DHIKR_SAY = HOURLY_DHIKR.filter(function(x){ return !dhikrIsSalawat(x); });
+  // the coming reminders of both kinds, for native.js: [{at, title, body, salawat}] — as many days as fit in `max`
+  function salawatNotes(now, max){
+    var day0 = new Date(now), out = [], taken = {}, i, d;
+    var push = function(w, dk, sal){ var t = w.getTime(); if (t <= now || taken[t]) return; taken[t] = 1; out.push({ at: w, title: "📿 " + dk.title, body: dk.say + " — «" + dk.text + "»", salawat: sal }); };
+    for (i = -1; i < 7; i++){
+      d = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i);
+      if (salawatOn()) salawatTimes(d).forEach(function(w){
+        if (salawatIsFriday(w) || (duaRemindOn() && w.getMinutes() === 0 && DUA_HOURS.indexOf(w.getHours()) !== -1)) return;
+        push(w, SALAWAT_SAY[Math.floor(w.getTime() / 60000 / salawatEvery()) % SALAWAT_SAY.length], true);
+      });
+      if (dhikrRemindOn()) for (var h = 8; h <= 22; h += 2){
+        var w = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, 0, 0);
+        if ((isFriday(w) && fridayOn()) || (duaRemindOn() && DUA_HOURS.indexOf(h) !== -1)) continue;
+        if (salawatOn()) w = new Date(w.getTime() + 40 * 60000);   // never at the same minute as the salah upon him ﷺ
+        push(w, DHIKR_SAY[Math.floor(w.getTime() / 7200000) % DHIKR_SAY.length], false);
+      }
+    }
+    return out.sort(function(x, y){ return x.at - y.at; }).slice(0, max);
+  }
+  // the browser's card: a time of today came and was not shown yet
+  function salawatDue(last){
+    if (!salawatOn() || salawatIsFriday(new Date())) return false;
+    var now = Date.now(), y = new Date(now - 86400000);
+    return salawatTimes(y).concat(salawatTimes(new Date(now))).some(function(w){ var t = w.getTime(); return t <= now && now - t < 10 * 60000 && last < t; });
+  }
+  (function(){
+    var ref = document.getElementById("dhikrRemindToggle"), row = ref && ref.closest(".settings-row"); if (!row || document.getElementById("salawatToggle")) return;
+    row.querySelector("label").textContent = "📿 ذكر من السنة كل ساعتين";
+    row.querySelector(".hint").textContent = "من ٨ الصبح لـ ١٠ بالليل: ذكر قصير مع فضله";
+    var pad = function(m){ return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + m % 60).slice(-2); };
+    var box = document.createElement("div"); box.className = "salawat-set";
+    box.innerHTML = '<div class="settings-row"><div><label>🕊️ صلِّ على النبي ﷺ</label><span class="hint" id="salawatHint"></span></div><label class="switch"><input type="checkbox" id="salawatToggle"><span class="slider"></span></label></div>' +
+      '<div id="salawatMore">' +
+      '<div class="settings-row"><label for="salawatEverySel">⏱️ كل قد إيه؟</label><select id="salawatEverySel">' + SALAWAT_EVERY.map(function(x){ return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join("") + '</select></div>' +
+      '<div class="settings-row salawat-hours"><label for="salawatFromIn">من الساعة</label><input type="time" id="salawatFromIn"><label for="salawatToIn">لحد</label><input type="time" id="salawatToIn"></div>' +
+      '<div class="settings-row"><div><label>🔊 بالصوت</label><span class="hint">يتقال «صلِّ على محمد»، ولو القرآن شغال بييجي من غير صوت</span></div><label class="switch"><input type="checkbox" id="salawatVoiceT"><span class="slider"></span></label></div>' +
+      '<div class="settings-row" id="salawatFriRow"><div><label>🕌 الجمعة أكتر (كل ٢٠ دقيقة)</label><span class="hint">لو قفلتها، الجمعة تبقى زي باقي الأيام</span></div><label class="switch"><input type="checkbox" id="salawatFriT"><span class="slider"></span></label></div></div>';
+    row.parentNode.insertBefore(box, row);
+    var $ = function(id){ return document.getElementById(id); };
+    function ui(){
+      $("salawatToggle").checked = salawatOn(); $("salawatMore").hidden = !salawatOn();
+      $("salawatEverySel").value = String(salawatEvery()); $("salawatFromIn").value = pad(salawatFrom()); $("salawatToIn").value = pad(salawatTo());
+      $("salawatVoiceT").checked = salawatVoiceOn(); $("salawatFriT").checked = salawatFridayMore(); $("salawatFriRow").hidden = !fridayOn();
+      $("salawatHint").textContent = salawatOn() ? SALAWAT_EVERY.filter(function(x){ return x[0] === salawatEvery(); })[0][1] + " • " + salawatCount(salawatTimes(new Date()).length) + " في اليوم" : "مقفول";
+    }
+    box.addEventListener("change", function(){
+      appSettings.salawatRemind = $("salawatToggle").checked; appSettings.salawatEvery = +$("salawatEverySel").value;
+      if ($("salawatFromIn").value) appSettings.salawatFrom = $("salawatFromIn").value;
+      if ($("salawatToIn").value) appSettings.salawatTo = $("salawatToIn").value;
+      appSettings.salawatVoice = $("salawatVoiceT").checked; appSettings.salawatFriday = $("salawatFriT").checked;
+      saveSettings(); ui(); if (typeof syncReminderMeta === "function") syncReminderMeta();
+    });   // (native.js hears the same change on the settings page and schedules again)
+    // the dhikr switch had both in one: turning it off must not silence the other
+    ref.addEventListener("change", function(){ if (appSettings.salawatRemind === undefined){ appSettings.salawatRemind = !ref.checked; saveSettings(); } ui(); });
+    var fr = $("fridayRemindToggle"); if (fr) fr.addEventListener("change", ui);
+    ui();
   })();
 
   // ---------------- أذكار النوم ----------------
@@ -11412,6 +11618,33 @@ const EVENING_ADHKAR = [
   // glyphs as the printed Madinah mushaf); until a page's font has loaded (or offline before it was ever
   // fetched) the page is drawn with the KFGQPC Hafs text instead, then redrawn.
   // The page size is fixed (see fit15): zoom / pinch never change it.
+  // ---- the phone's own text size ----
+  // Android's «font size» setting (many Redmi phones ship with it raised) makes the WebView draw EVERY text bigger
+  // than the size the page asked for. The mushaf works its size out from the screen, so its lines came out 15–50 %
+  // too wide and ran off the edge. The enlargement is measured on a hidden box and divided out of every size
+  // written on the page (mlPx): the page always fits, whatever the phone's setting is.
+  var mlTz = 1, mlCv = 1;   // mlTz: how much bigger the phone draws; mlCv: the same for the canvas that measures words
+  function mlTzRead(){
+    try {
+      var s = document.createElement("span"); s.setAttribute("aria-hidden", "true"); s.textContent = "0000000000";
+      s.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:nowrap;display:inline-block;padding:0;border:0;font:100px/1 monospace";
+      document.body.appendChild(s);
+      var b = s.getBoundingClientRect(), z = b.height / 100 || parseFloat(getComputedStyle(s).fontSize) / 100, w = b.width; s.remove();
+      if (!(z > 0.3 && z < 5)) z = 1;
+      z = Math.abs(z - 1) < 0.015 ? 1 : Math.round(z * 1000) / 1000;
+      var c = document.createElement("canvas").getContext("2d"); c.font = "100px monospace";
+      var k = w ? c.measureText("0000000000").width / (w / z) : 1;
+      mlCv = k > 1.03 || k < 0.97 ? k : 1;
+      if (z === mlTz) return false;
+      mlTz = z; document.documentElement.style.setProperty("--ml-tz", z);
+      return true;
+    } catch(e){ return false; }
+  }
+  function mlPx(v){ return (mlTz === 1 ? v : Math.floor(v / mlTz * 100) / 100) + "px"; }
+  mlTzRead();
+  document.addEventListener("visibilitychange", function(){   // changed in the phone's settings, then back to the app
+    if (document.visibilityState === "visible" && mlTzRead()){ mlWMemo = {}; if (currentView === "mushaf") renderMushafPage(); }
+  });
   function mushaf15On(){ return typeof MUSHAF_LINES !== "undefined"; }
   // Three looks (settings / mushaf tools), always the same 15-line page:
   //   "red"     heavy black letters with the tashkeel in red — KFGQPC Hafs text drawn twice: the full text in red,
@@ -11569,7 +11802,7 @@ const EVENING_ADHKAR = [
     if (w === undefined){
       if (!mlWCtx) mlWCtx = document.createElement("canvas").getContext("2d");
       if (mlWCtx._fam !== fam){ mlWCtx.font = "100px " + fam; mlWCtx._fam = fam; }   // (setting it is the slow part)
-      w = mlWMemo[k] = mlWCtx.measureText(t).width;
+      w = mlWMemo[k] = mlWCtx.measureText(t).width / mlCv;
     }
     return w;
   }
@@ -11606,7 +11839,7 @@ const EVENING_ADHKAR = [
   // of lines at a time in hidden layers of exactly the same size; a turn then only shows the layer (mlAdopt) and
   // nothing is laid out. A layer that does not fit the screen / look any more is thrown away.
   var mlSkip = {}, mlWarmT = 0, mlDir = 1, mlLastKey = "", mlKeyT = 0;
-  function mlLayerKey(real){ return mushafStyle() + "|" + real.clientWidth + "|" + real.parentNode.clientHeight; }   // (each page has its own text size: the screen is what must match)
+  function mlLayerKey(real){ return mushafStyle() + "|" + real.clientWidth + "|" + real.parentNode.clientHeight + "|" + mlTz; }   // (each page has its own text size: the screen is what must match)
   function mlLayersOk(real){ return !!mlDim && (mushafZoom || 1) <= 1.01 && real.classList.contains("m15") && !real.classList.contains("ml-flow"); }
   // One worker, a few milliseconds at a time. A turn does not restart it: the page it is drawing is finished if it is
   // still near, then it goes on with what the new place needs (the page just left stays as a layer: mlAdopt).
@@ -11723,7 +11956,7 @@ const EVENING_ADHKAR = [
       if (L[0] === "b"){
         // (the basmala is wider than the page on a narrow phone: it gets its own size too, so the page keeps its width)
         var bs = dim ? mlRowSize([[BISMILLAH, ML_RED_FAM, 0]], dim.W, dim.f * 0.95, true, false) : 0;
-        h += '<div class="ml ml-basm"' + (bs ? ' style="font-size:' + bs + 'px"' : '') + '>' + BISMILLAH + '</div>'; return;
+        h += '<div class="ml ml-basm"' + (bs ? ' style="font-size:' + mlPx(bs) + '"' : '') + '>' + BISMILLAH + '</div>'; return;
       }
       var toks = [], at0 = h.length;
       h += '<div class="ml">';
@@ -11745,7 +11978,7 @@ const EVENING_ADHKAR = [
       if (dim || qcf){
         var rs = 0; mlRowLoose = false;
         if (dim) rs = mlRowSize(toks, dim.W, dim.f, qcf, lines.length < 15);
-        if (rs || mlRowLoose || qcf) h = h.slice(0, at0) + '<div class="ml' + (mlRowLoose ? ' ml-loose' : '') + '"' + (qcf ? ' data-w="' + toks.w + '"' : '') + (rs ? ' style="font-size:' + rs + 'px"' : '') + '>' + h.slice(at0 + 16);
+        if (rs || mlRowLoose || qcf) h = h.slice(0, at0) + '<div class="ml' + (mlRowLoose ? ' ml-loose' : '') + '"' + (qcf ? ' data-w="' + toks.w + '"' : '') + (rs ? ' style="font-size:' + mlPx(rs) + '"' : '') + '>' + h.slice(at0 + 16);
       }
     });
     if (p === mushafPageNum && currentView === "mushaf") setTimeout(function(){ if (p === mushafPageNum) mlWarm(p); }, 0);
@@ -11793,8 +12026,8 @@ const EVENING_ADHKAR = [
     if (wNat < W - 2) W = wNat;
     var z = Math.min(ML_ZOOM_MAX, mushafZoom || 1), zoomed = z > 1.01, flow = false;
     if (zoomed){ W = Math.floor(W * z); f = Math.round(f * z * 10) / 10; rowH = rowH * z; }
-    var fs = f + "px", row = Math.floor(rowH) + "px";
-    if (wrap){ var ww = (zoomed || W < content.clientWidth - padX - 2) ? W + "px" : ""; if (wrap.style.width !== ww) wrap.style.width = ww; if (wrap.style.transform) wrap.style.transform = ""; }
+    var fs = mlPx(f), row = Math.floor(rowH) + "px";
+    if (wrap){ var ww = W + "px"; /* (always set: without it the box grew with a long line, and the safety net below never saw one) */ if (wrap.style.width !== ww) wrap.style.width = ww; if (wrap.style.transform) wrap.style.transform = ""; }
     if (content.style.fontSize !== fs) content.style.fontSize = fs;
     if (content.style.getPropertyValue("--ml-row") !== row) content.style.setProperty("--ml-row", row);
     content.classList.toggle("ml-short", rows.length < 15);
@@ -11818,10 +12051,10 @@ const EVENING_ADHKAR = [
     rows.forEach(function(r){
       var want = "";
       if (r.classList.contains("ml-bsq")){ want = ""; }
-      else if (canMeasure && r.classList.contains("ml-basm")){ var bs = mlRowSize([[r.textContent, ML_RED_FAM, 0]], W, f * 0.95, true, false); want = bs ? bs + "px" : ""; }
+      else if (canMeasure && r.classList.contains("ml-basm")){ var bs = mlRowSize([[r.textContent, ML_RED_FAM, 0]], W, f * 0.95, true, false); want = bs ? mlPx(bs) : ""; }
       else if (canMeasure && !r.classList.contains("ml-head")){
         var toks = [].map.call(r.children, function(sp){ return [sp.textContent, sp.style.fontFamily || ML_RED_FAM, sp.classList.contains("ml-end")]; }); toks.w = +r.getAttribute("data-w") || 0;
-        var rs = mlRowSize(toks, W, f, qcf, rows.length < 15); want = rs ? rs + "px" : "";
+        var rs = mlRowSize(toks, W, f, qcf, rows.length < 15); want = rs ? mlPx(rs) : "";
         if (r.classList.contains("ml-loose") !== mlRowLoose) r.classList.toggle("ml-loose", mlRowLoose);
       }
       if (r.style.fontSize !== want) r.style.fontSize = want;
@@ -11829,7 +12062,7 @@ const EVENING_ADHKAR = [
     // the safety net: a line that still runs past the page (a font that was not in yet) is narrowed on the page
     var over = [];
     text.forEach(function(r){ var sw = r.scrollWidth; if (sw > r.clientWidth + 1) over.push([r, sw]); });
-    over.forEach(function(o){ o[0].style.fontSize = ((parseFloat(o[0].style.fontSize) || f) * o[0].clientWidth * 0.985 / o[1]).toFixed(2) + "px"; });
+    over.forEach(function(o){ o[0].style.fontSize = ((parseFloat(o[0].style.fontSize) || f / mlTz) * o[0].clientWidth * 0.985 / o[1]).toFixed(2) + "px"; });
   }
   // the look of the mushaf: settings select + the three buttons in the mushaf tools sheet
   var ML_STYLE_NAMES = { red: "الخط التقيل بتشكيل أحمر", tajweed: "الخط التقيل بتشكيل أحمر", plain: "مصحف المدينة" };
@@ -12199,6 +12432,7 @@ const EVENING_ADHKAR = [
     function arm(){ if (inApp() && !(history.state && history.state.wirdi)) history.pushState({ wirdi: true }, ""); }
     window.addEventListener("popstate", function(){
       if (!inApp()) return;
+      if (history.state && history.state.wirdi) return;   // only a sheet above this screen was closed (ptSheet): stay here
       var sheet = document.querySelector(".modal-overlay:not([hidden])");
       if (sheet){ sheet.hidden = true; arm(); return; }           // first close an open sheet
       document.getElementById("bottomBackBtn").click();
@@ -13196,7 +13430,13 @@ const EVENING_ADHKAR = [
   })();
 
   // ---------------- «الجديد في التطبيق»: once after an update, and any time from the settings ----------------
-  var LN_NEWS = { id: 1, items: [
+  var LN_NEWS = { id: 2, items: [
+    ["📖", "المصحف مظبوط على كل الشاشات", "كان بيطلع بره الشاشة في الموبايلات اللي مكبّرة حجم الخط (زي ريدمي). دلوقتي الصفحة جوه الشاشة دايمًا، مهما كان حجم الخط."],
+    ["🔎", "بحث أدق", "اكتب «اولياء» يطلعلك «أولياء» بس، بهمزة أو من غيرها، والكلمة نفسها هي اللي بتتعلّم."],
+    ["🕊️", "صلِّ على النبي ﷺ بالوقت اللي يناسبك", "من الإعدادات: كل ربع ساعة لحد كل ٦ ساعات، من الساعة كام لكام، بالصوت أو من غيره."],
+    ["🔔", "الإشعارات على ريدمي وباقي الموبايلات", "بتتفعّل من غير ما تتنقل بين شاشات كتير، و«الإشعارات مش بتوصل؟» في الإعدادات بتوريك الناقص خطوة خطوة."],
+    ["⚡", "بيفتح أسرع", "التطبيق بيفتح على طول من موبايلك حتى لو النت ضعيف، والتحديث بينزل في الخلفية من غير ما يقطع قراءتك."]
+  ], old: [
     ["🧠", "اختبر حفظك", "اختبار لكل سورة، أو جزء، أو المصحف كله — أكمل الآية، اللي قبلها، في أنهي سورة… وكل اختبار بدرجته."],
     ["🔁", "المتشابهات", "الآيات اللي بدايتها واحدة وبتكمل بشكل مختلف: ذاكرها والفرق ملوّن، واختبر نفسك فيها."],
     ["🕌", "دروس التوحيد والعقيدة", "دروس قصيرة وبسيطة: أركان الإسلام والإيمان، معنى لا إله إلا الله، الشرك، القدر… بالدليل من القرآن والبخاري ومسلم."],
@@ -13212,14 +13452,16 @@ const EVENING_ADHKAR = [
     shareSheet(kick + "\n\n" + items.map(function(x){ return x[0] + " " + x[1] + " — " + x[2]; }).join("\n\n") + "\n\n📲 " + link,
       { kicker: kick, body: items.map(function(x){ return x[0] + " " + x[1]; }).join("\n"), ref: "", quran: false, foot: "صدقة جارية — حمّله وانشره 🤍" });
   }
+  function lnNewsRows(a){ return a.filter(function(x){ return !(x[3] && LN_ATHAR); }).map(function(x){ return '<div class="ln-nrow"><span>' + x[0] + '</span><div><b>' + x[1] + '</b><small>' + x[2] + '</small></div></div>'; }).join(""); }
   function lnNews(){
-    var h = '<h3>🆕 الجديد في وِرْدِي</h3><div class="ln-news">' + LN_NEWS.items.filter(function(x){ return !(x[3] && LN_ATHAR); }).map(function(x){ return '<div class="ln-nrow"><span>' + x[0] + '</span><div><b>' + x[1] + '</b><small>' + x[2] + '</small></div></div>'; }).join("") + '</div>' +
-      '<button type="button" class="btn primary block" data-news="go">🧠 جرّب اختبر حفظك</button><div class="ln-acts"><button type="button" class="btn ghost" data-news="share">📤 شارك الجديد</button><button type="button" class="btn ghost" data-news="x">تمام، شكرًا 🤍</button></div>';
+    var h = '<h3>🆕 الجديد في وِرْدِي</h3><div class="ln-news">' + lnNewsRows(LN_NEWS.items) + '</div>' +
+      (LN_NEWS.old ? '<details class="ln-old"><summary>التحديثات اللي قبلها</summary><div class="ln-news">' + lnNewsRows(LN_NEWS.old) + '</div></details>' : '') +
+      '<button type="button" class="btn primary block" data-news="go">📖 افتح المصحف</button><div class="ln-acts"><button type="button" class="btn ghost" data-news="share">📤 شارك الجديد</button><button type="button" class="btn ghost" data-news="x">تمام، شكرًا 🤍</button></div>';
     var s = ptSheet(h);
     s.addEventListener("click", function(e){
       var b = e.target.closest("[data-news]"); if (!b) return; var a = b.getAttribute("data-news");
       ptSheetClose();
-      if (a === "go") lnOpen("hifz");
+      if (a === "go") setTimeout(function(){ openMushaf(+loadJSON(STORE_MUSHAF_PAGE, 1) || 1, "home"); }, 250);
       else if (a === "share") setTimeout(lnNewsShare, 250);   // (after this sheet has closed: the share sheet takes its place)
     });
     saveJSON("wirdi4-news", LN_NEWS.id);
@@ -13229,7 +13471,7 @@ const EVENING_ADHKAR = [
     var about = Array.prototype.filter.call(document.querySelectorAll(".settings-section h3"), function(h){ return h.textContent.indexOf("عن وِرْدِي") !== -1; })[0];
     if (about && !document.getElementById("newsBtn")){
       var sec = document.createElement("div"); sec.className = "settings-section";
-      sec.innerHTML = '<h3>🆕 الجديد في التطبيق</h3><div class="settings-row"><div><label>كل التحديثات الأخيرة</label><span class="hint">اختبارات الحفظ، دروس العقيدة، والمزيد</span></div><button class="btn primary" id="newsBtn">اعرض</button></div>';
+      sec.innerHTML = '<h3>🆕 الجديد في التطبيق</h3><div class="settings-row"><div><label>كل التحديثات الأخيرة</label><span class="hint">المصحف والبحث والإشعارات، والمزيد</span></div><button class="btn primary" id="newsBtn">اعرض</button></div>';
       about.parentNode.parentNode.insertBefore(sec, about.parentNode);
       document.getElementById("newsBtn").addEventListener("click", lnNews);
     }
@@ -13350,7 +13592,7 @@ const EVENING_ADHKAR = [
       if (id >= 9200 && id < 9300 && id % 10 === 2 && typeof khatmGo === "function") setTimeout(function(){ if (typeof showView === "function") showView("home"); khatmGo(); }, 600);
       if (id >= 9500 && id < 9600 && typeof remoteNotifTap === "function") remoteNotifTap(id);
       var n = (e && e.notification) || {};
-      if (n.body && ((id >= 1000 && id < 1100) || (id >= 3000 && id < 3800) || (id >= 5000 && id < 5800) || (id >= 8000 && id < 9000) || (id >= 7000 && id < 7100 && id % 10 !== 1 && id % 10 !== 3)))
+      if (n.body && ((id >= 1000 && id < 1100) || (id >= 3000 && id < 3800) || (id >= 5000 && id < 5800) || (id >= 20000 && id < 21000) || (id >= 8000 && id < 9000) || (id >= 7000 && id < 7100 && id % 10 !== 1 && id % 10 !== 3)))
         setTimeout(function(){ notifShare(n.title, n.body); }, 700);
     }); } catch(e){}
     var perm = "default";
@@ -13358,16 +13600,16 @@ const EVENING_ADHKAR = [
 
     // the page's notification code keeps working: "Notification" maps to the phone's notifications
     function NativeNotification(title, opts){
-      LN.schedule({ notifications: [{ id: 90000000 + (Date.now() % 9000000), title: title, body: (opts && opts.body) || "", channelId: "wirdi_reminders", smallIcon: "ic_stat_wirdi" }] }).catch(function(){});
+      LN.schedule({ notifications: [{ id: 90000000 + (Date.now() % 9000000), title: title, body: (opts && opts.body) || "", channelId: "wirdi_reminders", smallIcon: "ic_stat_wirdi", isExactNotification: false }] }).catch(function(){});
     }
     Object.defineProperty(NativeNotification, "permission", { get: function(){ return perm; } });
     NativeNotification.requestPermission = function(){
       return LN.requestPermissions().then(function(r){
         perm = r.display === "granted" ? "granted" : "denied";
-        if (perm === "granted") askExactAlarms();
         nativeRescheduleSoon();
+        if (perm === "granted") nhOnce();
         return perm;
-      });
+      }).catch(function(){ return readPerm(); });
     };
     window.Notification = NativeNotification;
     // reminders are scheduled on the phone below, so the page itself must not send duplicates
@@ -13389,23 +13631,74 @@ const EVENING_ADHKAR = [
         LN.createChannel({ id: "wirdi_reminders", name: "الأذكار والورد", description: "أذكار الصباح والمساء والورد اليومي والسلسلة", importance: 4, visibility: 1, vibration: true }),
         LN.createChannel({ id: "wirdi_dua", name: "الدعاء لأميرة حامد", description: "تذكير بالدعاء مرتين في اليوم", importance: 3, visibility: 1 }),
         // the voice file is in the phone app from v16 on (a channel keeps its sound forever, so never create it earlier)
-        WN.fullScreenStatus && LN.createChannel({ id: "wirdi_salawat", name: "صلِّ على محمد ﷺ (بالصوت)", description: "تذكير كل ساعتين بالصلاة على النبي ﷺ ويتقال بالصوت", importance: 4, visibility: 1, sound: "salawat.mp3", vibration: true }),
+        WN.fullScreenStatus && LN.createChannel({ id: "wirdi_salawat", name: "صلِّ على محمد ﷺ (بالصوت)", description: "تذكير بالصلاة على النبي ﷺ ويتقال بالصوت (الوقت من إعدادات التطبيق)", importance: 4, visibility: 1, sound: "salawat.mp3", vibration: true }),
         LN.createChannel({ id: "wirdi_salawat_quiet", name: "صلِّ على محمد ﷺ (والقرآن شغال)", description: "نفس التذكير من غير صوت، وقت ما التلاوة أو أي صوت شغال في التطبيق", importance: 2, visibility: 1 }),
-        LN.createChannel({ id: "wirdi_dhikr", name: "الذكر والصلاة على النبي ﷺ", description: "تذكير كل ساعة بذكر أو بالصلاة على النبي ﷺ", importance: 3, visibility: 1 })
+        LN.createChannel({ id: "wirdi_dhikr", name: "الذكر والصلاة على النبي ﷺ", description: "تذكير بذكر أو بالصلاة على النبي ﷺ من غير صوت مقروء", importance: 3, visibility: 1 })
       ]).catch(function(){});
       return channelsReady;
     }
-    // exact time (Android 12+): ask once; otherwise Android may deliver a few minutes late
-    function askExactAlarms(){
-      if (!LN.checkExactNotificationSetting) return;
-      LN.checkExactNotificationSetting().then(function(r){
-        if (r && r.exact_alarm === "granted") return;
-        var asked = false; try { asked = localStorage.getItem("wirdi4-exact-asked") === "1"; } catch(e){}
-        if (asked) return;
-        try { localStorage.setItem("wirdi4-exact-asked", "1"); } catch(e){}
-        showToast("اسمح لوردي بالتنبيهات في وقتها بالظبط (للأذان)");
-        setTimeout(function(){ LN.changeExactNotificationSetting().catch(function(){}); }, 1200);
+    // ---------------- «الإشعارات خطوة خطوة»: what this phone still blocks, and the button that opens the right page ----------------
+    // On many phones (Redmi / Xiaomi first) the switch alone is not enough: once the question was refused Android never
+    // asks again, and the phone's own battery and auto-start rules stop reminders. Each step shows ✓ when it is done.
+    var STORE_NH_WANT = "wirdi4-notif-want", STORE_NH_SEEN = "wirdi4-notif-help-seen", nhBrand = "";
+    if (WN.batteryStatus) WN.batteryStatus().then(function(r){ nhBrand = r.manufacturer || ""; }).catch(function(){});
+    function nhGo(name){ return function(){ var f = WN[name] || WN.openAppSettings; if (f) f.call(WN).catch(function(){ if (WN.openAppSettings) WN.openAppSettings().catch(function(){}); }); }; }
+    function nhState(){
+      var st = { notif: false, exact: true, battery: true };
+      return Promise.all([
+        readPerm().then(function(p){ st.notif = p === "granted"; }).catch(function(){}),
+        LN.checkExactNotificationSetting ? LN.checkExactNotificationSetting().then(function(r){ st.exact = r.exact_alarm === "granted"; }).catch(function(){}) : null,
+        WN.batteryStatus ? WN.batteryStatus().then(function(r){ st.battery = !!r.unrestricted; nhBrand = r.manufacturer || ""; }).catch(function(){}) : null
+      ]).then(function(){ return st; });
+    }
+    function nhSheet(){
+      var mi = /xiaomi|redmi|poco/i.test(nhBrand), oem = mi || /oppo|realme|oneplus|vivo|iqoo|huawei|honor|infinix|tecno|itel/i.test(nhBrand);
+      var steps = [["notif", "اسمح بالإشعارات", mi ? "افتح «الإشعارات» وفعّل «السماح بالإشعارات»، وفعّل معاها «شاشة القفل» و«الإشعارات العائمة»" : "فعّل «السماح بالإشعارات»"]];
+      if (oem) steps.push(["auto", "التشغيل التلقائي", mi ? "في صفحة التطبيق فعّل «التشغيل التلقائي» (Autostart) — من غيره ريدمي بيوقف التذكيرات" : "فعّل «التشغيل التلقائي» أو «العمل في الخلفية»"]);
+      steps.push(["battery", "البطارية: بدون قيود", mi ? "«موفّر البطارية» ← اختار «بدون قيود»" : "«البطارية» ← اختار «غير مقيّد»"]);
+      steps.push(["exact", "التنبيه في وقته بالظبط", "فعّل «المنبهات والتذكيرات» عشان الأذان والتذكير ييجوا في ميعادهم"]);
+      var s = ptSheet('<h3>🔔 الإشعارات خطوة خطوة</h3><p class="pt-hint">دوس على كل خطوة، فعّلها، وارجع هنا.</p><div class="nh-list">' + steps.map(function(x, i){
+        return '<button type="button" class="nh-step" data-nh="' + x[0] + '"><i>' + toArabicIndic(i + 1) + '</i><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span><em>افتح ‹</em></button>'; }).join("") +
+        '</div><button type="button" class="btn primary block" data-nh="test">🧪 جرّب إشعار دلوقتي</button>');
+      var draw = function(){ return nhState().then(function(st){
+        [].forEach.call(s.querySelectorAll(".nh-step"), function(b){ var ok = st[b.getAttribute("data-nh")] === true; b.classList.toggle("ok", ok); b.querySelector("em").textContent = ok ? "تمام ✓" : "افتح ‹"; });
+        return st; }); };
+      s.addEventListener("click", function(e){
+        var b = e.target.closest("[data-nh]"); if (!b) return; var a = b.getAttribute("data-nh");
+        if (a === "notif"){ try { localStorage.setItem(STORE_NH_WANT, "1"); } catch(x){} nhGo("openNotificationSettings")(); }
+        else if (a === "auto") nhGo(WN.openAutostart ? "openAutostart" : "openAppSettings")();
+        else if (a === "battery") nhGo("openAppSettings")();
+        else if (a === "exact"){ if (LN.changeExactNotificationSetting) LN.changeExactNotificationSetting().then(draw).catch(function(){}); }
+        else if (a === "test") draw().then(function(st){
+          if (!st.notif){ showToast("ابدأ بالخطوة الأولى: اسمح بالإشعارات"); return; }
+          ensureChannels().then(function(){ return LN.schedule({ notifications: [{ id: 99999999, title: "🔔 الإشعارات شغالة ✓", body: "اللهم صلِّ وسلم على نبينا محمد ﷺ", channelId: "wirdi_reminders", smallIcon: "ic_stat_wirdi", isExactNotification: st.exact, schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] }); })
+            .then(function(){ showToast("⏳ اقفل الشاشة — الإشعار جاي بعد ثواني"); }).catch(function(){ showToast("الموبايل رفض الإشعار — راجع الخطوات"); });
+        });
+      });
+      var back = function(){ if (document.visibilityState === "visible"){ draw(); setTimeout(draw, 900); } };
+      document.addEventListener("visibilitychange", back);
+      s.__stop = function(){ document.removeEventListener("visibilitychange", back); };
+      try { localStorage.setItem(STORE_NH_SEEN, "1"); } catch(e){}
+      draw();
+    }
+    window.__wnNotifHelp = function(){ try { localStorage.setItem(STORE_NH_WANT, "1"); } catch(e){} nhSheet(); };
+    // allowed at last in the phone's settings → the switch turns itself on when he comes back
+    function nhBack(){
+      var want = false; try { want = localStorage.getItem(STORE_NH_WANT) === "1"; } catch(e){}
+      if (!want) return;
+      readPerm().then(function(p){
+        if (p !== "granted") return;
+        try { localStorage.removeItem(STORE_NH_WANT); } catch(e){}
+        if (!appSettings.notificationsEnabled){ appSettings.notificationsEnabled = true; saveSettings(); showToast("🔔 الإشعارات اشتغلت"); }
+        if (typeof renderSettings === "function") renderSettings();
+        nativeRescheduleSoon();
       }).catch(function(){});
+    }
+    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") setTimeout(nhBack, 400); });
+    // just allowed: whatever else this phone still blocks is shown once
+    function nhOnce(){
+      var seen = false; try { seen = localStorage.getItem(STORE_NH_SEEN) === "1"; } catch(e){}
+      if (!seen) nhState().then(function(st){ if (!st.exact || !st.battery) setTimeout(nhSheet, 500); });
     }
 
     // ---- prayer times for the coming days: computed on the phone for the chosen place (prayloc.js) ----
@@ -13419,9 +13712,17 @@ const EVENING_ADHKAR = [
     // while the Quran (or any sound of the app) is playing, the salah upon the Prophet ﷺ comes as a silent
     // notification — it never speaks over the recitation; when the sound stops, the voice comes back
     var quietSalawat = false;
-    function salawatChannel(){ return quietSalawat ? "wirdi_salawat_quiet" : "wirdi_salawat"; }
+    function salawatChannel(){ return !salawatVoiceOn() ? "wirdi_dhikr" : quietSalawat ? "wirdi_salawat_quiet" : "wirdi_salawat"; }
     // ---- build every notification for the next days, replacing what was scheduled before ----
+    // one at a time: a change made while the list is being written runs it once more at the end
+    var rsBusy = false, rsAgain = false;
     function reschedule(){
+      if (rsBusy){ rsAgain = true; return; }
+      rsBusy = true;
+      var end = function(){ rsBusy = false; clearTimeout(guard); if (rsAgain){ rsAgain = false; nativeRescheduleSoon(); } }, guard = setTimeout(end, 60000);
+      Promise.resolve(rescheduleNow()).then(end, end);
+    }
+    function rescheduleNow(){
       if (window.__wirdiFallback) return;   // the copy inside the phone app (no internet): the real schedule stays as it is
       if (!isFriday() && LN.getDeliveredNotifications) LN.getDeliveredNotifications().then(function(r){
         var k = (r.notifications || []).filter(function(n){ return n.id >= 7000 && n.id < 7100; }).map(function(n){ return { id: n.id }; });
@@ -13471,16 +13772,23 @@ const EVENING_ADHKAR = [
               for (var h = 8; h <= 22; h++){
                 var hw = new Date(day.date.getFullYear(), day.date.getMonth(), day.date.getDate(), h, 0, 0), slot = Math.floor(hw.getTime() / 3600000);
                 if (DUA_HOURS.indexOf(h) !== -1){ if (duaRemindOn()) add(3000 + di * 100 + h, hw, "🤍 لا تنسَ الدعاء لأميرة حامد عبد الفتاح", DUA_AMIRA[slot % DUA_AMIRA.length], "wirdi_dua"); }
-                else if (di < 3 && dhikrRemindOn() && !(isFriday(day.date) && fridayOn())){ var dk = HOURLY_DHIKR[slot % HOURLY_DHIKR.length]; add(5000 + di * 100 + h, hw, "📿 " + dk.title, dk.say + " — «" + dk.text + "»", dhikrIsSalawat(dk) && WN.fullScreenStatus ? salawatChannel() : "wirdi_dhikr"); }
               }
               // Ramadan (suhoor, the fasting person's dua, the odd nights) and the khatm wird (ramadan.js); the control panel's notifications (remote.js)
               if (typeof rmNotifs === "function") rmNotifs(day.date, day.t, di).forEach(function(n){ add(n.id, n.at, n.title, n.body, "wirdi_reminders"); });
               if (typeof rajabNotifs === "function") rajabNotifs(day.date, di).forEach(function(n){ add(n.id, n.at, n.title, n.body, "wirdi_reminders"); });
               if (typeof remoteNotifs === "function") remoteNotifs(day.date).forEach(function(n){ add(n.id, n.at, n.title, n.body, "wirdi_reminders"); });
             });
+            // the salah upon the Prophet ﷺ and the dhikr, at the times he chose (salawat.js). Android keeps at most 500 alarms for
+            // an app: they take what is left, the nearest first
+            salawatNotes(now, Math.max(40, Math.min(260, 420 - list.length - adhans.length))).forEach(function(n, k){ add(20000 + k, n.at, n.title, n.body, n.salawat && WN.fullScreenStatus ? salawatChannel() : "wirdi_dhikr"); });
             if (liveAdhan) WN.scheduleAdhan({ items: adhans }).then(function(r){ if (typeof diag === "function") diag("native: adhan scheduled " + (r && r.scheduled)); }).catch(function(){});
             var chunks = []; for (var i = 0; i < list.length; i += 40) chunks.push(list.slice(i, i + 40));
-            return chunks.reduce(function(pr, c){ return pr.then(function(){ return LN.schedule({ notifications: c }); }); }, Promise.resolve())
+            // «exact» is asked for only when the phone already allows it: otherwise the plugin opened the phone's «alarms & reminders»
+            // page at EVERY group of 40, and nothing was scheduled until each one was closed — on Android 14+ that is every new install
+            return (LN.checkExactNotificationSetting ? LN.checkExactNotificationSetting().then(function(r){ return r.exact_alarm === "granted"; }, function(){ return false; }) : Promise.resolve(true)).then(function(exact){
+              list.forEach(function(n){ n.isExactNotification = exact; });
+              return chunks.reduce(function(pr, c){ return pr.then(function(){ return LN.schedule({ notifications: c }); }).catch(function(e){ if (typeof diag === "function") diag("native: a group was refused: " + (e && e.message)); }); }, Promise.resolve());
+            })
               .then(function(){ if (typeof diag === "function") diag("native: scheduled " + list.length + " notifications for 7 days"); });
           });
         });
@@ -13489,7 +13797,7 @@ const EVENING_ADHKAR = [
     var rsT = null, lastRs = 0;
     function nativeRescheduleSoon(){ clearTimeout(rsT); rsT = setTimeout(function(){ lastRs = Date.now(); reschedule(); }, 1500); }
     window.__wirdiReschedule = nativeRescheduleSoon;
-    readPerm().then(function(){ nativeRescheduleSoon(); if (perm === "granted") askExactAlarms(); });
+    readPerm().then(function(){ nativeRescheduleSoon(); nhBack(); });
     document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible" && Date.now() - lastRs > 10 * 60 * 1000) nativeRescheduleSoon(); });
     // any change in settings (times, adhan, dua, notifications) → rebuild the schedule
     var settingsView = document.getElementById("view-settings");
@@ -13561,7 +13869,13 @@ const EVENING_ADHKAR = [
       }).catch(function(){});
     }
     // ---- settings: background playback (battery) helper ----
-    var sec = document.getElementById("notifToggle"); sec = sec && sec.closest(".settings-section");
+    var sec = document.getElementById("notifToggle"), nhRow = sec && sec.closest(".settings-row"); sec = sec && sec.closest(".settings-section");
+    if (nhRow){
+      var hr = document.createElement("div"); hr.className = "settings-row";
+      hr.innerHTML = '<div><label>🛠️ الإشعارات مش بتوصل؟</label><span class="hint">خطوات بسيطة لريدمي وشاومي وأوبو وباقي الموبايلات</span></div><button class="btn ghost" id="wnHelpBtn">ساعدني</button>';
+      nhRow.insertAdjacentElement("afterend", hr);
+      document.getElementById("wnHelpBtn").addEventListener("click", nhSheet);
+    }
     if (sec && WN.batteryStatus){
       var row = document.createElement("div"); row.className = "settings-row";
       row.innerHTML = '<div><label>🔋 التشغيل والشاشة مقفولة</label><span class="hint" id="wnBatteryHint">…</span></div><button class="btn ghost" id="wnBatteryBtn">الإعدادات</button>';

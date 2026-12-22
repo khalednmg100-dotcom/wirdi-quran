@@ -2,10 +2,11 @@ const CACHE_NAME = "wirdi-cache-v17";
 const QCF_CACHE = "wirdi-qcf";   // mushaf page fonts: kept across app updates, so pages read once work offline
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./badge-96.png", "./fonts/UthmanicHafs.woff2"];
 
+var freshAt = 0;   // when a newer page was last kept (see «wnfresh»)
 self.addEventListener("install", function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(APP_SHELL);
+      return cache.addAll(APP_SHELL.map(function(u) { return new Request(u, { cache: "reload" }); }));   // never an older copy from the browser's own cache
     })
   );
   self.skipWaiting();
@@ -481,6 +482,37 @@ self.addEventListener("fetch", function(event) {
       if (r.ok) { var copy = r.clone(); caches.open(CACHE_NAME).then(function(c) { c.put(event.request, copy); }); }
       return r;
     }).catch(function() { return caches.match(event.request); }));
+    return;
+  }
+
+  // The app opens AT ONCE from the phone's own copy. (It used to download the whole page — ~740 KB — at every opening
+  // before anything could be shown.) The page then asks version.txt; when there is a newer build it fetches
+  // «./?wnfresh=<build>», which is kept here only if it really is that build, and reloads at a quiet moment.
+  var isApp = reqUrl.origin === self.location.origin && (reqUrl.pathname + "index.html").indexOf(new URL("./index.html", self.location).pathname) === 0 && /(\/|\/index\.html)$/.test(reqUrl.pathname);
+  var fresh = isApp && reqUrl.searchParams.get("wnfresh");
+  if (fresh) {
+    event.respondWith(fetch("./index.html?b=" + encodeURIComponent(fresh), { cache: "reload" }).then(function(r) {
+      if (!r.ok) return r;
+      return r.text().then(function(t) {
+        var ok = /^[0-9a-f]{12}$/.test(fresh) && t.indexOf('WIRDI_BUILD = "' + fresh + '"') !== -1;
+        if (!ok) return new Response("old", { status: 409 });   // the site is still handing out the older page: next time
+        return caches.open(CACHE_NAME).then(function(c) { return c.put("./index.html", new Response(t, { headers: { "Content-Type": "text/html; charset=utf-8" } })); })
+          .then(function() { freshAt = Date.now(); return new Response("ok"); });
+      });
+    }));
+    return;
+  }
+  if (isApp && event.request.mode === "navigate") {
+    var net = function() {
+      return fetch(event.request, { cache: "reload" }).then(function(r) {
+        if (r.ok && !r.redirected) { var copy = r.clone(); caches.open(CACHE_NAME).then(function(c) { c.put("./index.html", copy); }); }
+        return r;
+      });
+    };
+    var kept = function() { return caches.open(CACHE_NAME).then(function(c) { return c.match("./index.html"); }); };
+    // a real reload asks the network first (unless the new page was fetched a moment ago)
+    var again = (event.request.cache === "reload" || event.request.cache === "no-cache") && Date.now() - freshAt > 60000;
+    event.respondWith(again ? net().catch(function() { return kept(); }) : kept().then(function(hit) { return hit || net(); }));
     return;
   }
 
