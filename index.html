@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2IDqkyOKDJWyjHfUcgN4MyyFjOElh2QzXLIqmNk86ao='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uk0KvvcAJMYkimhnef8JeHkgdmLpLIw/8Oo2yQOC26Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -7831,7 +7831,7 @@ const EVENING_ADHKAR = [
     var s = ptSheet('<h3>📤 شارك</h3><div class="sh-img"><span>بتتعمل الصورة…</span></div>' +
       '<div class="sh-bgt">🎨 غيّر الخلفية</div><div class="sh-bgs">' + SH_BG.map(function(b){ var t = shTheme(b.id); return '<button type="button" data-bg="' + b.id + '"><i style="background:linear-gradient(160deg,' + t.c.join(",") + ')"><u style="background:' + (t.card || "#FFFDF8") + '"></u></i>' + b.n + '</button>'; }).join("") +
       '<label class="sh-col"><i><input type="color" value="#7a4fb5" aria-label="اختار لون الخلفية"></i>لونك</label></div>' +
-      '<button type="button" class="btn primary sh-main" data-sh="img" disabled>📤 شارك الصورة — حالة أو رسالة</button>' +
+      '<button type="button" class="btn primary sh-main" data-sh="img" disabled>' + (card.link ? "📤 شارك التطبيق ومعاه اللينك" : "📤 شارك الصورة — حالة أو رسالة") + '</button>' +
       '<button type="button" class="btn ghost sh-save" data-sh="save" disabled>⬇ حفظ الصورة</button>' +
       '<div class="sh-or">أو ابعت الكلام بس</div><div class="sh-grid">' + btns + '</div>');
     s.classList.add("sh-sheet");
@@ -7854,7 +7854,7 @@ const EVENING_ADHKAR = [
     s.addEventListener("click", function(e){
       var b = e.target.closest("[data-sh]"); if (!b) return;
       var k = b.getAttribute("data-sh"), t = encodeURIComponent(txt);
-      if (k === "img" || k === "save"){ if (canvas) shPicture(canvas, k === "save", txt); return; }
+      if (k === "img" || k === "save"){ if (canvas) shPicture(canvas, k === "save", card.link ? txt : ""); return; }
       if (k === "wa") shOpen("https://api.whatsapp.com/send?text=" + t);
       else if (k === "tg") shOpen("https://t.me/share/url?url=" + t);   // the words only — no web address
       else if (k === "copy") shCopy(txt, "اتنسخ ✓");
@@ -7866,12 +7866,12 @@ const EVENING_ADHKAR = [
     // the phone app with the native share (new version)
     if (WN && WN.shareImage){
       var data = c.toDataURL("image/png").split(",")[1];
-      (save ? WN.saveImage({ data: data }) : WN.shareImage({ data: data, text: "" })).then(function(){ if (save) showToast("اتحفظت في الصور ✓"); }, function(){ showToast("تعذر — جرّب تاني"); });
+      (save ? WN.saveImage({ data: data }) : WN.shareImage({ data: data, text: txt || "" })).then(function(){ if (save) showToast("اتحفظت في الصور ✓"); }, function(){ showToast("تعذر — جرّب تاني"); });
       return;
     }
     shBlob(c).then(function(blob){
       var file = new File([blob], name, { type: "image/png" });
-      if (!save && navigator.canShare && navigator.canShare({ files: [file] })){ navigator.share({ files: [file] }).catch(function(){}); return; }
+      if (!save && navigator.canShare && navigator.canShare({ files: [file] })){ navigator.share(txt ? { files: [file], text: txt } : { files: [file] }).catch(function(){}); return; }
       if (shIsApp()){ showToast("مشاركة الصورة محتاجة النسخة الجديدة من التطبيق 🤍"); return; }
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
@@ -8071,7 +8071,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "56f4a31fb46d", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "ac180a676843", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -13433,13 +13433,13 @@ const EVENING_ADHKAR = [
   })();
 
   // ---------------- «شارك التطبيق»: a button at the top of the home screen and in the settings ----------------
-  // A picture of the app with what is in it, and its link (Wirdi: Google Play; Athar: its site, which the app opens),
+  // A picture of the app with what is in it, and its page on Google Play (sent with the picture too),
   // to send anywhere — WhatsApp, a status, Facebook, Telegram… (shareSheet, share.js).
-  function lnAppLink(){ return LN_ATHAR ? location.origin + "/" : "https://play.google.com/store/apps/details?id=" + RATE_PKG; }
+  function lnAppLink(){ return "https://play.google.com/store/apps/details?id=" + RATE_PKG; }
   function lnShareApp(){
     var name = "وِرْدِي", lines = ["📖 المصحف كامل بخط واضح وتلاوات كبار القرّاء", "🌅 أذكار الصباح والمساء والنوم", "🕌 مواقيت الصلاة والأذان والقبلة", "🧠 اختبر حفظك والمتشابهات", "🌿 دروس التوحيد والعقيدة", "📗 خطة الختمة وورد اليوم"];
-    shareSheet("🤍 تطبيق " + name + " — رفيقك اليومي مع كتاب الله\n\n" + lines.join("\n") + "\n\nمجاني ومن غير إعلانات — صدقة جارية 🤍\n📲 " + lnAppLink(),
-      { kicker: "🤍 جرّب تطبيق " + name, body: lines.join("\n"), ref: "", quran: false, foot: "مجاني ومن غير إعلانات — صدقة جارية 🤍" });
+    shareSheet("🤍 تطبيق " + name + " — رفيقك اليومي مع كتاب الله\n\n" + lines.join("\n") + "\n\nمجاني ومن غير إعلانات — صدقة جارية 🤍\n📲 حمّله من جوجل بلاي:\n" + lnAppLink(),
+      { kicker: "🤍 جرّب تطبيق " + name, body: lines.join("\n"), ref: "", quran: false, foot: "حمّله من جوجل بلاي — مجاني ومن غير إعلانات 🤍", link: true });
   }
   (function(){
     var search = document.getElementById("openSearchBtn");
