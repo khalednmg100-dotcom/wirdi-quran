@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+JrobL5NrC/6O97hFpRiBEQg9I+SX1WFrJOBVFlFH5o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-gLDjwskysJNZpQN2niIy/obSgLEEp2OOmU/WUvz4xmY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -8150,7 +8150,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "c4b6a32ab014", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "59de3b8994af", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -13030,10 +13030,19 @@ const EVENING_ADHKAR = [
     if (mlLook === "tajweed" && currentView === "mushaf") renderMushafPage();
     setTimeout(tsStop, 60);
   }
+  // the same page drawn again (its font arrived late): the words recited so far stay
+  function tsRebuild(){
+    var keep = ts.page === mushafPageNum ? ts.ptr : 0;
+    tsBuild();
+    if (keep >= ts.flat.length) keep = 0;
+    for (var k = 0; k < keep; k++) ts.ayahs[ts.flat[k].ai].done = ts.flat[k].wi + 1;
+    if (keep) ts.ayahs.forEach(function(ay, i){ if (ay.done) tsShowAyah(i); });
+    ts.ptr = keep; tsProgress();
+  }
   // a new page while reciting: its words hidden too, from its first word
   (function(){
     var rmp = renderMushafPage;
-    renderMushafPage = function(){ var r = rmp.apply(this, arguments); if (ts.on){ try { tsBuild(); tsProgress(); } catch(e){} } return r; };
+    renderMushafPage = function(){ var r = rmp.apply(this, arguments); if (ts.on){ try { tsRebuild(); } catch(e){} } return r; };
     var sv = showView; showView = function(n){ if (ts.on && String(n).toLowerCase() !== "mushaf") tsClose(); return sv.apply(this, arguments); };
   })();
   // the button: in the bar under the page
