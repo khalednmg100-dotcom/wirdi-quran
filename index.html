@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vdjtLiY65n+ylj5c2Fr87Y3RWhErf3IAnOX8RD2TNHE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MAY1OYnvCHpUtmyvsvGy84k8z++wR3J/+51b9L3NJ8w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -8148,7 +8148,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "f68ba69d90af", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "c5f2ffd1679e", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -12712,9 +12712,21 @@ const EVENING_ADHKAR = [
   //    and the whole mushaf can be saved on the phone once (automatically on Wi-Fi, or from the settings).
   var MP_FONT = "https://verses.quran.com/fonts/quran/hafs/v2/woff2/p";
   var mp = { q: [], busy: 0, seen: {}, all: null };
+  // the store app carries both mushafs inside it (LocalFiles.java): then nothing is downloaded or saved here
+  var mqIn = null;
+  function mqInside(){
+    if (mqIn) return mqIn;
+    var N = wnIsNative() && Capacitor.Plugins.WirdiNative;
+    mqIn = N && N.localMushaf ? N.localMushaf().then(function(r){
+      mp.inside = !!(r && r.ok);
+      if (mp.inside && window.caches) caches.delete("wirdi-qcf").catch(function(){});   // the copy an older version had saved: its space back
+      return mp.inside;
+    }, function(){ return false; }) : Promise.resolve(false);
+    return mqIn;
+  }
   function mpUrl(p){ return MP_FONT + p + ".woff2"; }
   function mpKept(p){
-    if (mp.seen[p]) return Promise.resolve(true);
+    if (mp.inside || mp.seen[p]) return Promise.resolve(true);
     if (!window.caches) return Promise.resolve(false);
     return caches.match(mpUrl(p)).then(function(r){ if (r) mp.seen[p] = true; return !!r; }, function(){ return false; });
   }
@@ -12731,6 +12743,7 @@ const EVENING_ADHKAR = [
     }
   }
   function mpAhead(p){   // the next pages in the reading direction first, then a few behind
+    if (mp.inside) return;
     if (typeof mushafStyle !== "function" || mushafStyle() === "red") return;
     if (mushafStyle() === "tajweed"){ mp.q = []; clearTimeout(mp.tjT); mp.tjT = setTimeout(function(){ [4, 5, 6].reduce(function(pr, k){ return pr.then(function(){ var n = p + k * mlDir; return n >= 1 && n <= 604 ? tjKeep(n) : true; }); }, Promise.resolve()); }, 2500); return; }   // (the nearest ones: qcfAhead)
     var want = []; for (var k = 1; k <= 8; k++) want.push(p + k); for (k = 1; k <= 3; k++) want.push(p - k);
@@ -12799,9 +12812,12 @@ const EVENING_ADHKAR = [
       });
     });
     // on Wi-Fi it is saved by itself, quietly, a little after the app opens
+    mqInside().then(function(yes){
+    if (yes){ hint.textContent = "المصحف كله جوه التطبيق ✓"; btn.hidden = true; return; }
     if (!loadJSON("wirdi4-mushaf-saved", false) && mpOnWifi()) setTimeout(function(){
       mpSaveAll(function(d){ if (!btn.disabled) hint.textContent = "جاري الحفظ… " + toArabicIndic(d) + " من ٦٠٤ صفحة"; }).then(function(ok){ if (ok){ hint.textContent = "المصحف محفوظ على الموبايل ✓"; btn.hidden = true; } });
     }, 20000);
+    });
   })();
   // the slider shows only after a tap on the page, and hides again by itself (or with another tap)
   (function(){
@@ -14565,6 +14581,7 @@ const EVENING_ADHKAR = [
       sel.closest(".settings-row").insertAdjacentElement("afterend", row); mine.push(row);
       var hint = row.querySelector("#tjSaveHint"), btn = row.querySelector("#tjSaveBtn"), saved = function(){ hint.textContent = "مصحف التجويد محفوظ على الموبايل ✓"; btn.hidden = true; };
       if (loadJSON("wirdi4-tajweed-saved", false)) saved();
+      setTimeout(function(){ mqInside().then(function(yes){ if (yes){ hint.textContent = "مصحف التجويد كله جوه التطبيق ✓"; btn.hidden = true; } }); }, 0);
       btn.addEventListener("click", function(){
         btn.disabled = true; var p = 1, done = 0, bad = 0, live = 3;
         var step = function(){
@@ -14588,6 +14605,7 @@ const EVENING_ADHKAR = [
   })();
   // a page's two files, kept on the phone by the service worker (sw.js)
   function tjKeep(p){
+    if (mp.inside) return Promise.resolve(true);
     var one = function(u){
       return (window.caches ? caches.match(u) : Promise.resolve(null)).then(function(r){ return r ? true : fetch(u).then(function(x){ return x.ok ? x.arrayBuffer().then(function(){ return true; }) : false; }); }).catch(function(){ return false; });
     };

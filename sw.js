@@ -459,7 +459,7 @@ self.addEventListener("fetch", function(event) {
   if (reqHost === "verses.quran.com" && reqUrl.pathname.indexOf("/fonts/quran/") === 0) {
     event.respondWith(caches.open(QCF_CACHE).then(function(c) {
       return c.match(event.request).then(function(hit) {
-        return hit || fetch(event.request).then(function(r) { if (r.ok) c.put(event.request, r.clone()); return r; });
+        return hit || fetch(event.request).then(function(r) { if (r.ok && !r.headers.get("X-App-Local")) c.put(event.request, r.clone()); return r; });   // (files inside the phone app need no second copy)
       });
     }));
     return;
@@ -470,7 +470,7 @@ self.addEventListener("fetch", function(event) {
   if (reqUrl.origin === self.location.origin && reqUrl.pathname.indexOf("/audio/") !== -1) {
     event.respondWith(caches.open(CACHE_NAME).then(function(c) {
       return c.match(reqUrl.href).then(function(hit) {
-        return hit || fetch(reqUrl.href).then(function(r) { if (r.ok && r.status === 200) return c.put(reqUrl.href, r.clone()).then(function() { return r; }, function() { return r; }); return r; });
+        return hit || fetch(reqUrl.href).then(function(r) { if (r.ok && r.status === 200 && !r.headers.get("X-App-Local")) return c.put(reqUrl.href, r.clone()).then(function() { return r; }, function() { return r; }); return r; });
       });
     }).then(function(r) { return audioPart(r, event.request.headers.get("range")); }));
     return;
@@ -479,7 +479,7 @@ self.addEventListener("fetch", function(event) {
   if (reqUrl.origin === self.location.origin && reqUrl.pathname.indexOf("/tj1/") !== -1) {
     event.respondWith(caches.open(QCF_CACHE).then(function(c) {
       return c.match(reqUrl.href).then(function(hit) {
-        return hit || fetch(reqUrl.href).then(function(r) { if (r.ok && r.status === 200) c.put(reqUrl.href, r.clone()); return r; });
+        return hit || fetch(reqUrl.href).then(function(r) { if (r.ok && r.status === 200 && !r.headers.get("X-App-Local")) c.put(reqUrl.href, r.clone()); return r; });
       });
     }));
     return;
