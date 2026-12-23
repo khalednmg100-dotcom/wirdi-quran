@@ -470,6 +470,15 @@ self.addEventListener("fetch", function(event) {
   if (reqUrl.origin === self.location.origin && reqUrl.pathname.indexOf("/audio/") !== -1) {
     event.respondWith(caches.open(CACHE_NAME).then(function(c) {
       return c.match(reqUrl.href).then(function(hit) {
+        return hit || fetch(reqUrl.href).then(function(r) { if (r.ok && r.status === 200) return c.put(reqUrl.href, r.clone()).then(function() { return r; }, function() { return r; }); return r; });
+      });
+    }).then(function(r) { return audioPart(r, event.request.headers.get("range")); }));
+    return;
+  }
+  // the ready pages of the tajweed mushaf: they never change, so a page opened once is kept (offline too)
+  if (reqUrl.origin === self.location.origin && reqUrl.pathname.indexOf("/tj1/") !== -1) {
+    event.respondWith(caches.open(QCF_CACHE).then(function(c) {
+      return c.match(reqUrl.href).then(function(hit) {
         return hit || fetch(reqUrl.href).then(function(r) { if (r.ok && r.status === 200) c.put(reqUrl.href, r.clone()); return r; });
       });
     }));
@@ -553,3 +562,14 @@ self.addEventListener("fetch", function(event) {
     })
   );
 });
+
+// the part of a whole file that the player asked for: without it a player can't jump forward or back in the sound
+function audioPart(r, range) {
+  var m = /^bytes=(\d+)-(\d*)$/.exec(range || "");
+  if (!m || r.status !== 200) return r;
+  return r.blob().then(function(b) {
+    var a = +m[1], z = m[2] ? Math.min(+m[2], b.size - 1) : b.size - 1;
+    if (a >= b.size) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + b.size } });
+    return new Response(b.slice(a, z + 1), { status: 206, headers: { "Content-Type": r.headers.get("Content-Type") || "audio/mpeg", "Content-Range": "bytes " + a + "-" + z + "/" + b.size, "Content-Length": String(z - a + 1), "Accept-Ranges": "bytes" } });
+  });
+}
