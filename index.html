@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-gLDjwskysJNZpQN2niIy/obSgLEEp2OOmU/WUvz4xmY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vdjtLiY65n+ylj5c2Fr87Y3RWhErf3IAnOX8RD2TNHE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -963,7 +963,6 @@
   #hifzHomeCard:has(> .btn.primary.block:last-child) > .hf-meta{grid-column:1; margin:0 !important; font-size:.78rem; line-height:1.6;}
   #hifzHomeCard:has(> .btn.primary.block:last-child) > .btn{grid-column:2; grid-row:1 / span 2; width:auto; padding:10px 16px; border-radius:99px; font-size:.85rem; white-space:nowrap;}
   /* the coloured tajweed page is heavy to draw on weak phones: its own layer, drawn once and only moved after */
-  #mushafPageContent:has(.ml-tajweed){will-change:transform; contain:layout paint;}
   /* «loading» sign on the page while a look's fonts arrive (mushaf15.js mlSetStyle) */
   #mushafViewport.ml-loading{position:relative;}
   #mushafViewport.ml-loading::after{content:"⏳ بيجهّز المصحف…"; position:absolute; left:50%; top:45%; transform:translate(-50%,-50%); z-index:5;
@@ -1201,7 +1200,6 @@
   .mushaf-page.m15.ml-flow .ml{gap:0;}
   /* the mushaf pages drawn ahead: the same box as the page, out of sight, until the turn shows one */
   .mushaf-page.ml-ready{position:absolute; left:0; top:0; visibility:hidden; pointer-events:none; transition:none;}
-  .mushaf-page.ml-ready:has(.ml-tajweed){will-change:transform; contain:layout paint;}
   /* a short line (the last surahs): its words together in the middle, not pulled to both edges */
   .mushaf-page.m15 .ml.ml-loose{justify-content:center; gap:0.3em;}
   /* the heavy look: the black letters are a second line pulled up over the red word (the lines are exactly 1em
@@ -1348,9 +1346,6 @@
   .mq-seek input[type=range]{width:100%; margin:0; accent-color:#0E7A69; height:24px; transform:scaleX(-1);}   /* page 1 at the right, like a book */
   .mq-seek-tip{position:absolute; bottom:42px; transform:translateX(50%); white-space:nowrap; background:#fff; color:#1B2925; font-weight:700; font-size:.85rem;
     padding:7px 14px; border-radius:14px; box-shadow:0 3px 12px rgba(0,0,0,.18);}
-  /* the page under the finger: the hidden page beside it shows while dragging */
-  .mushaf-page.ml-ready.ml-drag{visibility:visible; will-change:transform;}
-  #mushafViewport{overflow:hidden; touch-action:pan-y;}
   /* the slider: hidden until the page is tapped */
   .mq-seek{opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .2s, transform .2s;}
   .mq-seek.show{opacity:1; pointer-events:auto; transform:none;}
@@ -1391,13 +1386,16 @@
   .bye img{width:112px; height:112px; border-radius:28px; box-shadow:0 14px 34px rgba(0,0,0,.3); animation:byeIcon .46s ease-in-out both;}
   @keyframes byeIn{from{opacity:0;}}
   @keyframes byeIcon{0%{transform:scale(1.25); opacity:0;} 55%{transform:scale(1); opacity:1;} 100%{transform:scale(.8); opacity:.0;}}
-  /* turning a page: the neighbours wait beside the screen, already painted; every turn is the same slide */
-  #mushafViewport{overflow:hidden; overflow:clip; touch-action:none;}
-  #view-mushaf .mushaf-page.m15:not(.ml-zoomed):not(.ml-flow){will-change:transform; transition:none;}
-  .mushaf-page.ml-ready{contain:layout style paint;}
-  .mushaf-page.ml-ready.ml-side, .mushaf-page.ml-ready.ml-drag{visibility:visible;}
-  #view-mushaf .mushaf-page.ml-sheet{position:absolute; left:0; top:0; z-index:2; display:flex; align-items:center; justify-content:center; will-change:transform;}
-  .ml-sheet span{font-family:"Amiri",serif; font-size:2rem; color:#C9B27A;}
+  /* turning a page: 604 places side by side, scrolled by the browser itself and stopped at each page (mushaf15.js mlPager) */
+  #mushafViewport{overflow:hidden; overflow:clip; touch-action:pan-x;}
+  #mlPager{position:absolute; inset:0; display:flex; direction:rtl; overflow-x:scroll; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior:none; scrollbar-width:none; touch-action:pan-x;}
+  #mlPager::-webkit-scrollbar{display:none;}
+  .mlp{position:relative; flex:0 0 100%; width:100%; height:100%; contain:strict; scroll-snap-align:start; scroll-snap-stop:always; background:#FDF8EC;}
+  .mlp > .mushaf-page{position:absolute; left:0; top:0; z-index:1;}
+  .mlp::before{content:attr(data-n); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:"Amiri",serif; font-size:2rem; color:#C9B27A;}
+  #view-mushaf .mushaf-page.m15{transition:none; touch-action:pan-x;}
+  #view-mushaf .mushaf-page.m15.ml-flow{touch-action:pan-x pan-y;}
+  .mushaf-page.ml-ready[data-ok]{visibility:visible;}
   body.ts-mode .ml-ready .ml-wrap{opacity:0;}
   /* Rajab and Shaban in the same card as Ramadan */
   .rm-left{position:relative; display:inline-block; margin:2px 0 6px; padding:4px 14px; border-radius:99px; background:rgba(255,226,154,.14); border:1px solid rgba(255,226,154,.35); font-size:.84rem;}
@@ -3963,7 +3961,7 @@ const EVENING_ADHKAR = [
   (function(){
     var vp = document.getElementById("mushafViewport");
     var startX = null, startY = null;
-    vp.addEventListener("pointerdown", function(e){ startX = e.clientX; startY = e.clientY; });
+    vp.addEventListener("pointerdown", function(e){ startX = e.pointerType === "mouse" ? e.clientX : null; startY = e.clientY; });
     vp.addEventListener("pointerup", function(e){
       if (startX === null) return;
       var dx = e.clientX - startX, dy = e.clientY - startY;
@@ -8150,7 +8148,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "59de3b8994af", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "f68ba69d90af", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -8282,7 +8280,8 @@ const EVENING_ADHKAR = [
       var t = e.target.closest(".ayah-text, .ayah-num"); if (!t) return;
       mq.sx = e.clientX; mq.sy = e.clientY;
       mq.lp = setTimeout(function(){
-        mq.lp = null; mq.suppress = true; setTimeout(function(){ mq.suppress = false; }, 700);
+        mq.lp = null; if (typeof mlMoving === "function" && mlMoving()) return;
+        mq.suppress = true; setTimeout(function(){ mq.suppress = false; }, 700);
         try { if (navigator.vibrate) navigator.vibrate(15); } catch(err){}
         openAyahSheet(+t.getAttribute("data-surah"), +t.getAttribute("data-ayah"));
       }, 450);
@@ -11847,15 +11846,13 @@ const EVENING_ADHKAR = [
     if (p < 1 || p > 604 || qcfState[fam] || typeof FontFace === "undefined") return Promise.resolve(qcfState[fam] === "ok");
     qcfState[fam] = "loading";
     var f = new FontFace(fam, "url(" + QCF_BASE + "v2/woff2/p" + p + ".woff2)", { display: "block" });
-    return (qcfWait[fam] = f.load().then(mlQuiet).then(function(){
+    return (qcfWait[fam] = f.load().then(function(){
       document.fonts.add(f); qcfState[fam] = "ok"; qcfKept.push({ p: p, fam: fam, f: f });
       qcfTrim();
       return true;
     }, function(){ qcfState[fam] = "fail"; setTimeout(function(){ if (qcfState[fam] === "fail") delete qcfState[fam]; }, 8000); return false; }));   // (no internet: asked again later)
   }
-  // a page is moving under the finger (or sliding): work that would make it stutter waits for the end of the move
-  var mlBusy = false, qcfKept = [];
-  function mlQuiet(){ return new Promise(function(res){ (function look(){ if (mlBusy) setTimeout(look, 40); else res(); })(); }); }
+  var qcfKept = [];
   // a long reading does not pile up hundreds of fonts: past 40, the oldest ones far from the page are dropped
   function qcfTrim(){
     if (qcfKept.length <= 40) return;
@@ -11893,8 +11890,7 @@ const EVENING_ADHKAR = [
   // ---- the fonts of the coming pages, before they are needed ----
   // Every page has its own font file (~190 KB). It used to be fetched at the moment of the turn, so on mobile data
   // each turn waited one to several seconds for it. Now, while a page is open, the fonts of the next 6 pages (in the
-  // direction he is reading) and the 2 behind are fetched one after another in the background — two at a time, never
-  // while a page is moving. The phone keeps them (sw.js), so a page read once opens at once afterwards.
+  // direction he is reading) and the 2 behind are fetched one after another in the background — two at a time. The phone keeps them (sw.js), so a page read once opens at once afterwards.
   var qcfAheadT = 0, qcfAheadRun = 0;
   function qcfAhead(p){
     if (mushafStyle() === "red") return;
@@ -11913,18 +11909,97 @@ const EVENING_ADHKAR = [
     }, 300);
   }
   // ---- turning a page ----
-  // One movement for every turn — a swipe, the arrows, the slider: the page slides out and the new one slides in
-  // beside it (mlSlide, below). mlShow then makes it THE page. When its font is still on the way the clean sheet
-  // that slid in stays (with the page's number) until the font is here: no stand-in text that changes a moment later.
+  // The pages lie side by side in one long strip (604 places, #mlPager) that the BROWSER scrolls and stops at each page
+  // (CSS scroll snap), as in «نور المصحف». The finger moves the strip on the browser's own thread: whatever this code is
+  // busy with (drawing the next page, a font, the recitation), the slide never waits for it. (It used to be moved from
+  // here at every touch event, so any work at that moment held the page back.) Only the places near the page being read
+  // hold a drawn page (mlWarm); an empty place shows its number until its page is drawn.
   var mlTurnAsk = 0, mlWant = null;   // mlWant: the page in front, still being drawn
-  function mushafGoTo(newPage, dir){
-    // (quick taps on the arrow: the page still sliding in counts, so «one more» is from there)
-    if (mlFlush){ var more = newPage - mushafPageNum; mlFlush(); if (Math.abs(more) === 1) newPage = mushafPageNum + more; }
+  var mlPg = null;   // { el, slots, W: one place's width, goal: the page an arrow is sliding to, hand: moved by the reader, down: the finger is on it }
+  function mlPager(){
+    if (mlPg) return mlPg;
+    var vp = document.getElementById("mushafViewport"), real = document.getElementById("mushafPageContent"), el = document.createElement("div");
+    var g = mlPg = { el: el, slots: [], W: 0, goal: 0, hand: false, down: false, idle: 0, raf: 0, x: 0, dir: 1 };
+    el.id = "mlPager";
+    for (var i = 1; i <= 604; i++){ var d = document.createElement("div"); d.className = "mlp"; d.setAttribute("data-n", toArabicIndic(i)); el.appendChild(d); g.slots[i] = d; }
+    vp.insertBefore(el, real);
+    g.slots[clamp(mushafPageNum, 1, 604)].appendChild(real);
+    var settle = function(){
+      if (g.down || currentView !== "mushaf") return;
+      if (g.hand) look(0.5);
+      g.goal = 0; g.hand = false;
+      mlAim(mushafPageNum);
+    };
+    // the strip has (nearly) landed on another page: that one is the page now
+    var look = function(near){
+      if (!g.hand || !g.W || currentView !== "mushaf") return;
+      var at = Math.abs(el.scrollLeft) / g.W + 1, n = Math.round(at);
+      if (n !== mushafPageNum && n >= 1 && n <= 604 && Math.abs(at - n) <= near) mlShow(n);
+    };
+    var rest = function(){ clearTimeout(g.idle); g.idle = setTimeout(settle, 140); };
+    el.addEventListener("scroll", function(){
+      var x = Math.abs(el.scrollLeft); if (x !== g.x){ g.dir = x > g.x ? 1 : -1; g.x = x; }
+      rest();
+      if (!g.raf) g.raf = requestAnimationFrame(function(){ g.raf = 0; look(0.15); });
+    }, { passive: true });
+    el.addEventListener("touchstart", function(){
+      g.down = true; g.hand = true; g.goal = 0;
+      // a touch while a page is still sliding in: that page lands at once, so quick turns one after the other are never
+      // lost (and the touch is not a tap on the page). Only a page more than half way in: on a busy phone the strip has
+      // already moved a little with THIS finger when the touch is heard of here, and that is not a page sliding in.
+      var at = g.W ? Math.abs(el.scrollLeft) / g.W + 1 : 0, n = Math.round(at);
+      if (at && Math.abs(at - n) * g.W > 3 && (n > at) === (g.dir > 0)){
+        swipedRecently = true; setTimeout(function(){ swipedRecently = false; }, 350);
+        el.scrollTo({ left: -(n - 1) * g.W, behavior: "instant" });
+        look(0.15);
+      }
+    }, { passive: true });
+    ["touchend", "touchcancel"].forEach(function(ev){ el.addEventListener(ev, function(e){ if (e.touches.length) return; g.down = false; rest(); }, { passive: true }); });
+    el.addEventListener("wheel", function(){ g.hand = true; g.goal = 0; }, { passive: true });
+    // another screen width (phone turned, the view just opened): the strip stays on the page
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(function(){
+      var w = el.clientWidth ? el.scrollWidth / 604 : 0;
+      if (w && Math.abs(w - g.W) > 0.01){ g.goal = 0; g.hand = false; mlAim(mushafPageNum); }
+    }).observe(el);
+    return g;
+  }
+  function mlMoving(){   // between two pages now (a long press is not that)
+    var g = mlPg; if (!g || !g.W) return false;
+    var at = Math.abs(g.el.scrollLeft) / g.W; return Math.abs(at - Math.round(at)) * g.W > 6;
+  }
+  // the strip stands at page p (unless it is on its way there already)
+  function mlAim(p){
+    var g = mlPager(); if (!g.el.clientWidth) return;
+    var w = g.W = g.el.scrollWidth / 604, off = Math.abs(Math.abs(g.el.scrollLeft) / w + 1 - p);
+    if (g.goal === p || (g.hand && off < 0.5)) return;
+    g.goal = 0; g.hand = g.down;
+    if (off * w > 1) g.el.scrollTo({ left: -(p - 1) * w, behavior: "instant" });
+  }
+  // the page element itself goes to p's place (a page that was not drawn ahead)
+  function mlSeat(p){
+    var real = document.getElementById("mushafPageContent"), slot = mlPager().slots[p];
+    if (mlB && mlB.p === p) mlB = null;
+    [].slice.call(slot.children).forEach(function(c){ if (c !== real) c.remove(); });
+    if (real.parentNode !== slot) slot.appendChild(real);
+    mlAim(p);
+  }
+  // the arrows, the slider, «the next page» in التسميع: one page away slides, further away opens at once
+  function mushafGoTo(newPage){
     newPage = clamp(newPage, 1, 604);
     if (newPage === mushafPageNum) return;
-    mlSlide(newPage, newPage > mushafPageNum ? 1 : -1, 0);
+    var g = mlPager(), still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (Math.abs(newPage - mushafPageNum) === 1 && !still && currentView === "mushaf" && g.W){
+      g.goal = newPage; g.hand = false;
+      mlShow(newPage);
+      g.el.scrollTo({ left: -(newPage - 1) * g.W, behavior: "smooth" });
+      clearTimeout(g.idle); g.idle = setTimeout(function(){ if (g.goal === newPage && !g.down){ g.goal = 0; mlAim(mushafPageNum); } }, 700);
+    } else mlShow(newPage);
   }
-  function mlShow(n, sheet){
+  function mlLayer(n){
+    var real = document.getElementById("mushafPageContent"), l = mlPager().slots[n].querySelector(".ml-ready[data-ok]");
+    return l && mlLayersOk(real) && l.getAttribute("data-key") === mlLayerKey(real) ? l : null;
+  }
+  function mlShow(n){
     var ask = ++mlTurnAsk, done = false; mlWant = null;
     cancelQueueIfSurahLeft(n);
     mlDir = n > mushafPageNum ? 1 : -1;
@@ -11934,11 +12009,11 @@ const EVENING_ADHKAR = [
       if (done) return; done = true;
       if (mlWant && mlWant.ask === ask) mlWant = null;
       if (ask === mlTurnAsk && mushafPageNum === n) renderMushafPage();
-      if (sheet) sheet.remove();
     };
+    mlAim(n);
     var real = document.getElementById("mushafPageContent");
-    if (sheet && mushaf15On() && mlLayersOk(real) && (mushafStyle() !== "red" || mlFontReady())){
-      // not drawn yet (quick turns): the worker draws it first, in short pieces — the finger is never held up
+    if (!mlLayer(n) && mushaf15On() && mlLayersOk(real) && (mushafStyle() !== "red" || mlFontReady())){
+      // not drawn yet (very quick turns, a jump): the worker draws it first, in short pieces
       mlWant = { p: n, ask: ask, done: draw };
       mlWarm(n);
       setTimeout(draw, 5000);
@@ -11989,36 +12064,34 @@ const EVENING_ADHKAR = [
   // ---- the next pages wait, already drawn, behind the one in front ----
   // Laying out a page of this font is slow on a phone (every word is shaped, and in the heavy look twice), and it
   // used to happen at the moment of the turn. Now, while a page is being read, its neighbours are drawn a couple
-  // of lines at a time in hidden layers of exactly the same size; a turn then only shows the layer (mlAdopt) and
+  // of lines at a time, each in its own place of the strip; a turn then only makes that one THE page (mlAdopt) and
   // nothing is laid out. A layer that does not fit the screen / look any more is thrown away.
   var mlSkip = {}, mlWarmT = 0, mlDir = 1, mlLastKey = "", mlKeyT = 0;
-  function mlLayerKey(real){ return mushafStyle() + "|" + real.clientWidth + "|" + real.parentNode.clientHeight + "|" + mlTz; }   // (each page has its own text size: the screen is what must match)
-  function mlLayersOk(real){ return !!mlDim && (mushafZoom || 1) <= 1.01 && real.classList.contains("m15") && !real.classList.contains("ml-flow"); }
+  function mlLayerKey(real){ return mushafStyle() + "|" + real.clientWidth + "|" + real.parentNode.clientHeight + "|" + mlTz + "|" + mlZoomed(); }   // (each page has its own text size: the screen is what must match)
+  function mlZoomed(){ var z = mushafZoom || 1; return z > 1.01 ? z : 0; }   // a bigger text size (أ+): its neighbours are drawn ahead too
+  function mlLayersOk(real){ return !!(mlDim || mlZoomed()) && real.classList.contains("m15"); }
   // One worker, a few milliseconds at a time. A turn does not restart it: the page it is drawing is finished if it is
   // still near, then it goes on with what the new place needs (the page just left stays as a layer: mlAdopt).
   var mlB = null;   // the page being drawn: { p, key, words, i, pg, lines, wait }
   function mlWarm(p){
-    var real = document.getElementById("mushafPageContent"), vp = real && real.parentNode; if (!vp) return;
+    var real = document.getElementById("mushafPageContent"), vp = mlPager().el;
     var key = mlLayerKey(real), ok = mlLayersOk(real) && (mushafStyle() !== "red" || mlFontReady());
     [].slice.call(vp.querySelectorAll(".ml-ready")).forEach(function(c){
-      if (c.classList.contains("ml-drag")) return;   // moving now
-      if (!ok || c.getAttribute("data-key") !== key || Math.abs(+c.getAttribute("data-rp") - p) > 2){ if (mlB && mlB.pg === c) mlB = null; vp.removeChild(c); }
+      if (!ok || c.getAttribute("data-key") !== key || Math.abs(+c.getAttribute("data-rp") - p) > 3){ if (mlB && mlB.pg === c) mlB = null; c.remove(); }
     });
-    if (mlB && (!ok || mlB.key !== key || Math.abs(mlB.p - p) > 2 || (mlWant ? mlB.p !== mlWant.p : mlB.p === p))){ if (mlB.pg && mlB.pg.parentNode && !mlB.pg.id) mlB.pg.remove(); mlB = null; }
+    if (mlB && (!ok || mlB.key !== key || Math.abs(mlB.p - p) > 3 || (mlWant ? mlB.p !== mlWant.p : mlB.p === p))){ if (mlB.pg && mlB.pg.parentNode && !mlB.pg.id) mlB.pg.remove(); mlB = null; }
     clearTimeout(mlWarmT);
     if (!ok) return;
-    mlPark(vp, p);
     mlWarmT = setTimeout(mlStep, 30);
   }
   function mlStep(){
     clearTimeout(mlWarmT);
     if (currentView !== "mushaf") return;
     var again = function(ms){ clearTimeout(mlWarmT); mlWarmT = setTimeout(mlStep, ms); };
-    if (mlBusy){ again(50); return; }
-    var real = document.getElementById("mushafPageContent"), vp = real && real.parentNode, p = mushafPageNum, red = mushafStyle() === "red"; if (!vp) return;
+    var real = document.getElementById("mushafPageContent"), vp = mlPager().el, p = mushafPageNum, red = mushafStyle() === "red";
     var t0 = performance.now(), b = mlB, slice = mlWant ? 35 : 8;
     if (!b){
-      var n = (mlWant ? [mlWant.p] : [p + mlDir, p - mlDir, p + 2 * mlDir]).filter(function(n){ return n >= 1 && n <= 604 && !vp.querySelector('.ml-ready[data-rp="' + n + '"]') && !(mlSkip[n] > Date.now()); })[0];
+      var n = (mlWant ? [mlWant.p] : [p + mlDir, p - mlDir, p + 2 * mlDir, p + 3 * mlDir]).filter(function(n){ return n >= 1 && n <= 604 && !vp.querySelector('.ml-ready[data-rp="' + n + '"]') && !(mlSkip[n] > Date.now()); })[0];
       if (!n){ if (mlWant) mlWant.done(); return; }
       b = mlB = { p: n, key: mlLayerKey(real), words: null, i: 0 };
     }
@@ -12051,7 +12124,7 @@ const EVENING_ADHKAR = [
       pg.innerHTML = mushaf15Html(b.p);
       b.lines = [].slice.call(pg.querySelectorAll(".ml"));
       b.lines.forEach(function(l){ l.style.display = "none"; });   // sized first (fit15), shown line by line after
-      vp.appendChild(pg);
+      mlPager().slots[b.p].appendChild(pg);
       fit15(pg, vp.clientHeight);
       again(4); return;
     }
@@ -12059,38 +12132,27 @@ const EVENING_ADHKAR = [
     if (!b.lines.length){
       b.pg.setAttribute("data-ok", "1"); mlB = null;
       if (mlWant && mlWant.p === b.p){ mlWant.done(); return; }   // (adopted: it asks for its neighbours itself)
-      mlPark(vp, p);
     }
     again(4);
   }
-  // the two neighbours stand just outside the screen, one on each side: the phone paints them before they are needed
-  function mlPark(vp, p){
-    [].forEach.call(vp.querySelectorAll(".ml-ready[data-ok]"), function(c){
-      if (c.classList.contains("ml-drag")) return;
-      var k = +c.getAttribute("data-rp") - p;
-      c.classList.toggle("ml-side", k === 1 || k === -1);
-      c.style.transform = k === 1 ? "translate3d(-100%,0,0)" : k === -1 ? "translate3d(100%,0,0)" : "";
-    });
-  }
   // the turn: is page p waiting in a layer? then it becomes the page (renderMushafPage skips drawing it)
   function mlAdopt(p){
-    var real = document.getElementById("mushafPageContent"), vp = real && real.parentNode; if (!vp) return false;
-    [].forEach.call(vp.querySelectorAll(".ml-sheet:not(.ml-drag)"), function(x){ x.remove(); });
-    var lay = vp.querySelector('.ml-ready[data-ok][data-rp="' + p + '"]');
+    var real = document.getElementById("mushafPageContent"), vp = mlPager().el, lay = mlLayer(p);
+    if (!lay){ mlSeat(p); return false; }
     var key = mlLayerKey(real);   // (read before anything changes: one style pass per turn, not three)
-    if (!lay || !mlLayersOk(real) || lay.getAttribute("data-key") !== key) return false;
     clearTimeout(mlWarmT);
     // the page just left waits beside the new one, in case he goes back to it (clean: no marks left on it)
-    var was = +real.getAttribute("data-page"), keep = was && Math.abs(was - p) <= 2 && real.querySelector(mushafStyle() === "red" ? ".ml-red" : ".ml-qcf") && !real.classList.contains("ts-on") && !vp.querySelector('.ml-ready[data-rp="' + was + '"]');
+    var was = +real.getAttribute("data-page"), keep = was && Math.abs(was - p) <= 3 && real.querySelector(mushafStyle() === "red" ? ".ml-red" : ".ml-qcf") && !real.classList.contains("ts-on") && !vp.querySelector('.ml-ready[data-rp="' + was + '"]');
     real.removeAttribute("id");
     if (keep){
       [].forEach.call(real.querySelectorAll(".playing, .selected, .qsr-flash"), function(x){ x.classList.remove("playing", "selected", "qsr-flash"); });
-      real.className = "mushaf-page m15 ml-ready" + (real.classList.contains("ml-short") ? " ml-short" : "");
+      real.className = "mushaf-page m15 ml-ready" + ["ml-short", "ml-flow", "ml-flowc"].map(function(c){ return real.classList.contains(c) ? " " + c : ""; }).join("");
       real.setAttribute("data-rp", was); real.setAttribute("data-key", key); real.setAttribute("data-ok", "1"); real.setAttribute("aria-hidden", "true");
-    } else vp.removeChild(real);
+    } else real.remove();
     lay.setAttribute("data-page", p);
-    lay.id = "mushafPageContent"; lay.classList.remove("ml-ready", "ml-side", "ml-drag"); lay.style.transform = lay.style.transition = ""; lay.removeAttribute("aria-hidden");
+    lay.id = "mushafPageContent"; lay.classList.remove("ml-ready"); lay.removeAttribute("aria-hidden");
     lay.removeAttribute("data-rp"); lay.removeAttribute("data-key"); lay.removeAttribute("data-ok");
+    mlAim(p);
     mlWarmT = setTimeout(function(){ mlWarm(mushafPageNum); }, 60);
     return true;
   }
@@ -12151,6 +12213,10 @@ const EVENING_ADHKAR = [
     saveJSON("wirdi4-zoom-v2", true);
     if ((mushafZoom || 1) !== 1){ mushafZoom = 1; saveJSON(STORE_MUSHAF_ZOOM, 1); if (typeof mqApplyScale === "function") mqApplyScale(); }
   }
+  function mlKeyLook(content){   // the screen or the text size changed (bars hidden, phone turned, أ+): the neighbours are drawn again for it
+    var lk = mlLayerKey(content);
+    if (lk !== mlLastKey){ mlLastKey = lk; clearTimeout(mlKeyT); mlKeyT = setTimeout(function(){ if (currentView === "mushaf") mlWarm(mushafPageNum); }, 150); }
+  }
   function fit15(content, containerH){
     if (content.querySelector(".ml-tj")) return tjFit(content, containerH);
     var cs = getComputedStyle(content), padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
@@ -12197,12 +12263,12 @@ const EVENING_ADHKAR = [
     if (flow){
       rows.forEach(function(r){ if (r.style.fontSize) r.style.fontSize = ""; });
       if (content.id === "mushafPageContent" && content._mlp !== mushafPageNum){ content.scrollTop = 0; content._mlp = mushafPageNum; }
+      if (content.id === "mushafPageContent") mlKeyLook(content);
       return;
     }
     if (content.id === "mushafPageContent"){
       mlDim = { W: W, f: f };
-      var lk = mlLayerKey(content);   // the screen changed (bars hidden, phone turned): the neighbours are drawn again for it
-      if (lk !== mlLastKey){ mlLastKey = lk; clearTimeout(mlKeyT); mlKeyT = setTimeout(function(){ if (currentView === "mushaf") mlWarm(mushafPageNum); }, 150); }
+      mlKeyLook(content);
     }
     // each line's own size (already written with the page when it was drawn for this screen: nothing changes then)
     var canMeasure = qcf || mlFontReady();
@@ -12637,102 +12703,6 @@ const EVENING_ADHKAR = [
     if (vp) [].slice.call(vp.querySelectorAll(".ml-ready")).forEach(function(c){ c.remove(); });   // drawn ahead with the old basmala
     if (currentView === "mushaf" && typeof renderMushafPage === "function") renderMushafPage();
   });
-  // ---- the page follows the finger ----
-  // While a finger drags sideways the page moves with it and the next (or previous) one comes in beside it: the page
-  // already drawn in its layer (mlWarm) or, if it is not ready yet, a clean sheet with its number. Past a fifth of the
-  // screen, or with a flick, it turns; otherwise both slide back. A new touch during a slide completes it at once, so
-  // quick turns one after the other are never lost. The arrows use the very same slide.
-  var mlFlush = null, mlSlide = null;
-  (function(){
-    var vp = document.getElementById("mushafViewport"); if (!vp) return;
-    var d = null;
-    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function layer(n){
-      var real = document.getElementById("mushafPageContent");
-      var l = vp.querySelector('.ml-ready[data-ok][data-rp="' + n + '"]');
-      return l && real && mlLayersOk(real) && l.getAttribute("data-key") === mlLayerKey(real) ? l : null;
-    }
-    function sheet(n){
-      var b = document.createElement("div"); b.className = "mushaf-page ml-sheet"; b.setAttribute("aria-hidden", "true");
-      b.innerHTML = "<span>" + toArabicIndic(n) + "</span>"; vp.appendChild(b); return b;
-    }
-    function front(){ return vp.querySelector(".ml-sheet.ml-front") || document.getElementById("mushafPageContent"); }
-    function take(n){ var l = layer(n) || sheet(n); l.style.transition = "none"; l.classList.add("ml-drag"); return l; }
-    function drop(l){ if (!l) return; l.classList.remove("ml-drag"); l.style.transition = ""; if (l.classList.contains("ml-sheet")) l.remove(); else mlPark(vp, mushafPageNum); }
-    function at(el, x){ el.style.transform = "translate3d(" + x + "px,0,0)"; }
-    // el goes out, lay comes in (sign 1: the next page, from the left); commit false = both go back
-    function slide(el, lay, n, sign, dx, commit){
-      var W = vp.clientWidth, t = 0, over = false;
-      mlBusy = true;
-      var finish = function(){
-        if (over) return; over = true; clearTimeout(t); mlFlush = null; mlBusy = false;
-        var pc = document.getElementById("mushafPageContent"); if (pc.style.visibility) pc.style.visibility = "";
-        var isSheet = lay && lay.classList.contains("ml-sheet");
-        if (commit){
-          if (isSheet){ lay.style.transition = "none"; lay.style.transform = ""; lay.classList.remove("ml-drag"); lay.classList.add("ml-front"); }
-          if (el.classList.contains("ml-front")) el.remove();
-          mlShow(n, isSheet ? lay : null);
-        } else drop(lay);
-        el.style.transition = ""; if (el.id || el.classList.contains("ml-front")) el.style.transform = ""; else if (el.parentNode) mlPark(vp, mushafPageNum);
-      };
-      mlFlush = finish;
-      if (still){ finish(); return; }
-      var left = commit ? W - Math.abs(dx) : Math.abs(dx), ms = Math.round(130 + 130 * Math.min(1, left / W)), tr = "transform " + ms + "ms cubic-bezier(.22,.7,.3,1)";
-      el.style.transition = tr; at(el, commit ? sign * W : 0);
-      if (lay){ lay.style.transition = tr; at(lay, commit ? 0 : -sign * W); }
-      t = setTimeout(finish, ms + 15);
-    }
-    mlSlide = function(n, sign){
-      var el = front(), lay = take(n), hid = document.getElementById("mushafPageContent");
-      if (el !== hid) hid.style.visibility = "hidden";
-      el.style.transition = "none"; at(el, 0); at(lay, -sign * vp.clientWidth); void lay.offsetWidth;
-      slide(el, lay, n, sign, 0, true);
-    };
-    function pickSide(dx){   // dragging to the right brings the next page (an Arabic book), to the left the previous one
-      var n = mushafPageNum + (dx > 0 ? 1 : -1);
-      if (d.n === n) return;
-      drop(d.lay);
-      d.n = n; d.lay = n >= 1 && n <= 604 ? take(n) : null;
-    }
-    function end(commit){
-      var g = d; d = null;
-      slide(g.el, g.lay, g.n, g.n > mushafPageNum ? 1 : -1, g.dx, commit);
-    }
-    vp.addEventListener("pointerdown", function(e){
-      if (!e.isPrimary || e.button > 0){ return; }
-      if (mlFlush) mlFlush();
-      var el = document.getElementById("mushafPageContent");
-      if (!el || !el.classList.contains("m15") || el.classList.contains("ml-flow")) return;   // (bigger text: the plain swipe of the page turns it)
-      d = { id: e.pointerId, x: e.clientX, y: e.clientY, el: el, W: vp.clientWidth, on: false, lay: null, n: 0, dx: 0, lx: e.clientX, lt: e.timeStamp, v: 0 };
-    }, true);
-    vp.addEventListener("pointermove", function(e){
-      if (!d || e.pointerId !== d.id) return;
-      var dx = e.clientX - d.x, dy = e.clientY - d.y;
-      if (!d.on){
-        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
-        d.on = true; mlBusy = true; d.el.style.transition = "none";
-        d.x += dx > 0 ? 8 : -8; dx = e.clientX - d.x;   // starts from where it is: no small jump
-        try { vp.setPointerCapture(e.pointerId); } catch(x){}
-        d.el = front();   // (the page may have been swapped in since the touch began)
-        if (!d.el.id) document.getElementById("mushafPageContent").style.visibility = "hidden";
-        d.el.style.transition = "none";
-      }
-      var dt = e.timeStamp - d.lt;
-      if (dt > 0){ d.v = d.v * 0.4 + (e.clientX - d.lx) / dt * 0.6; d.lx = e.clientX; d.lt = e.timeStamp; }
-      pickSide(dx || 1);
-      d.dx = d.lay ? dx : dx * 0.25;   // the first / last page: it only gives a little
-      at(d.el, d.dx); if (d.lay) at(d.lay, d.dx + (d.n > mushafPageNum ? -d.W : d.W));
-    }, true);
-    vp.addEventListener("pointerup", function(e){
-      if (!d || e.pointerId !== d.id) return;
-      if (!d.on){ d = null; return; }
-      e.stopImmediatePropagation(); e.stopPropagation();   // (the old swipe-on-release must not turn the page a second time)
-      swipedRecently = true; setTimeout(function(){ swipedRecently = false; }, 350);
-      var v = e.timeStamp - d.lt > 90 ? 0 : d.v * (d.dx > 0 ? 1 : -1);   // the speed at the end, in the direction of the turn
-      end(!!d.lay && (v > 0.3 && Math.abs(d.dx) > 12 || Math.abs(d.dx) > d.W * 0.2 && v > -0.2));
-    }, true);
-    vp.addEventListener("pointercancel", function(e){ if (!d || e.pointerId !== d.id) return; if (d.on) end(false); else d = null; }, true);
-  })();;
 
   // ---------------- the mushaf: a page slider, and the pages kept on the phone ----------------
   // 1) A slider above the bottom buttons: drag it to go anywhere in the mushaf at once; while dragging a bubble
@@ -13780,7 +13750,9 @@ const EVENING_ADHKAR = [
   })();
 
   // ---------------- «الجديد في التطبيق»: once after an update, and any time from the settings ----------------
-  var LN_NEWS = { id: 3, items: [
+  var LN_NEWS = { id: 4, items: [
+    ["⚡", "تقليب المصحف بقى أسرع", "الصفحة بتمشي مع صباعك على طول، والصفحات الجاية جاهزة قبل ما توصلها. حتى مع الخط الكبير ومصحف التجويد."]
+  ], old: [
     ["✨", "تحديث عام", "شكل أجمل، والتطبيق أسرع، والمصحف مظبوط على كل الشاشات."],
     ["📖", "المصحف", "مصحف تجويد ملوّن، ولمسة واحدة على الآية، وزرار تشغيل قدامك."],
     ["📗", "الختمة", "شاشة لوحدها تتابع فيها ختمتك وحفظك."],
@@ -14506,7 +14478,7 @@ const EVENING_ADHKAR = [
     return (qcfWait[k] = Promise.all([
       tjBox[p] || fetch(TJ_DIR + p + ".json").then(function(r){ if (!r.ok) throw 0; return r.json(); }),
       im.decode()
-    ]).then(function(r){ return mlQuiet().then(function(){ return r; }); }).then(function(r){
+    ]).then(function(r){
       tjBox[p] = r[0]; tjKept[p] = im; qcfState[k] = "ok"; delete tjBad[p]; tjTrim(); return true;
     }, function(){ qcfState[k] = "fail"; setTimeout(function(){ if (qcfState[k] === "fail") delete qcfState[k]; }, 8000); return false; }));
   }
@@ -14558,10 +14530,9 @@ const EVENING_ADHKAR = [
     content.classList.toggle("ml-flowc", flow && W / (f * z) < 14);
     if (content.id !== "mushafPageContent") return;
     content.setAttribute("data-page", mushafPageNum);
-    if (flow){ if (content._mlp !== mushafPageNum){ content.scrollTop = 0; content._mlp = mushafPageNum; } return; }
+    if (flow){ if (content._mlp !== mushafPageNum){ content.scrollTop = 0; content._mlp = mushafPageNum; } mlKeyLook(content); return; }
     mlDim = { W: s * TJ_W, f: f };
-    var lk = mlLayerKey(content);
-    if (lk !== mlLastKey){ mlLastKey = lk; clearTimeout(mlKeyT); mlKeyT = setTimeout(function(){ if (currentView === "mushaf") mlWarm(mushafPageNum); }, 150); }
+    mlKeyLook(content);
   }
   // an ayah's page in this print (search, bookmarks, the reciter turning the page…)
   (function(){
