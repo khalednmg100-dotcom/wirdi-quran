@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MAY1OYnvCHpUtmyvsvGy84k8z++wR3J/+51b9L3NJ8w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nAkmUKhhVSGGgKtFSF8vbRBZL1jpvh7lTdXhrf18P8U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1703,6 +1703,45 @@
   .dhikr-big-counter.adk-wait{opacity:.55;}
   .lec-g{margin:18px 4px 8px; font-size:1rem; color:var(--teal-deep);}
   .quick-btn[data-nav="lecBaz"]{grid-column:1 / -1;}
+  /* ---- choosing from a list (picker.js), playlists, search by voice ---- */
+  select{-webkit-appearance:none !important; appearance:none !important; background-image:linear-gradient(45deg,transparent 50%,var(--teal) 50%),linear-gradient(-45deg,transparent 50%,var(--teal) 50%) !important; background-size:6px 6px,6px 6px !important; background-repeat:no-repeat !important; background-position:left 12px center,left 18px center !important; padding-left:30px !important; padding-right:12px !important; min-height:42px; border-radius:12px !important; border:1px solid var(--paper-3); color:var(--ink); font-family:inherit; font-weight:700; text-overflow:ellipsis; cursor:pointer;}
+  .km-line select{min-height:34px;}
+  .pk-sheet{position:fixed; inset:0; z-index:9500; background:rgba(0,0,0,.5); display:flex; align-items:flex-end; justify-content:center; animation:pkFade .16s ease-out;}
+  .pk-box{display:flex; flex-direction:column; width:100%; max-width:520px; max-height:86vh; box-sizing:border-box; background:var(--paper); color:var(--ink); border-radius:26px 26px 0 0; padding:14px 14px calc(14px + var(--sab)); animation:pkUp .22s cubic-bezier(.2,.8,.3,1);}
+  .pk-box::before{content:""; flex:none; width:40px; height:4px; border-radius:4px; background:var(--paper-3); margin:0 auto 10px;}
+  @keyframes pkFade{from{opacity:0;}} @keyframes pkUp{from{transform:translateY(36px);}}
+  @media (prefers-reduced-motion:reduce){ .pk-sheet, .pk-box{animation:none;} }
+  .pk-head{flex:none; display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .pk-head > b{flex:1; font-size:1.12rem; font-weight:800; padding-right:4px;}
+  .pk-x, .pl-back{flex:none; width:38px; height:38px; border-radius:50%; border:0; background:var(--paper-3); color:var(--ink); font-size:.95rem; line-height:1; cursor:pointer;} .pl-back{font-size:1.1rem;}
+  .pk-q{flex:none; width:100%; box-sizing:border-box; font:inherit; padding:11px 14px; border-radius:14px; border:1px solid var(--paper-3); background:var(--paper-2); color:var(--ink); margin-bottom:10px;}
+  .pk-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;}
+  .pk-row{display:flex; align-items:center; gap:6px; margin-bottom:6px; padding:0 8px; border-radius:16px; background:var(--paper-2); border:1.5px solid transparent;}
+  .pk-row[hidden], .pl-s[hidden], .pk-none[hidden]{display:none;}
+  .pk-row.on, .pk-row.now{border-color:var(--teal); background:var(--teal-tint);}
+  .pk-main{flex:1; min-width:0; display:flex; align-items:center; gap:12px; min-height:52px; padding:7px 2px; border:0; background:none; color:inherit; font:inherit; text-align:right; cursor:pointer;}
+  .pk-av{flex:none; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.92rem; color:var(--teal-deep); background:var(--teal-tint); border:1px solid var(--paper-3);}
+  .pk-row.on .pk-av, .pk-row.now .pk-av{background:var(--teal); color:var(--paper);}
+  .pk-tx{flex:1; min-width:0;} .pk-tx b{display:block; font-size:.98rem; font-weight:700; line-height:1.5;} .pk-tx small{display:block; font-size:.76rem; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pk-ck{flex:none; width:26px; color:var(--teal-deep); font-weight:800; text-align:center; visibility:hidden;} .pk-row.on .pk-ck{visibility:visible;}
+  .pk-hear{flex:none; width:40px; height:40px; border-radius:50%; border:0; background:var(--teal-tint); color:var(--teal-deep); font-size:.85rem; cursor:pointer;} .pk-row.on .pk-hear{background:var(--paper-2);} .pk-hear.on{background:var(--teal) !important; color:var(--paper);}
+  .pk-none{padding:26px 14px; text-align:center; color:var(--ink-soft); font-size:.9rem; line-height:1.8;}
+  .pl-card{display:flex; align-items:center; gap:12px; width:100%; margin:0 0 14px; padding:12px 14px; border:1px solid var(--paper-3); border-radius:18px; background:var(--paper-2); color:var(--ink); font:inherit; text-align:right; cursor:pointer;} .pl-go{flex:none; font-size:1.4rem; color:var(--ink-soft);}
+  .pl-new{flex:none; width:100%; margin-top:10px;} .pl-new:disabled{opacity:.5;}
+  .pl-name{flex:1; min-width:0; font:inherit; font-size:1.08rem; font-weight:800; color:var(--ink); background:none; border:0; border-bottom:1.5px dashed var(--paper-3); padding:6px 2px;} .pl-name:focus{outline:none; border-color:var(--teal);}
+  .pl-acts{flex:none; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;} .pl-acts .btn{min-width:0; padding:10px 8px; font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .pl-acts .btn.on{background:var(--teal-tint); border-color:var(--teal); color:var(--teal-deep);}
+  .pl-mv{flex:none; width:34px; height:40px; border:0; background:none; color:var(--ink-soft); font-size:.82rem; cursor:pointer;} .pl-mv:disabled{opacity:.25;}
+  .pl-del{flex:none; margin-top:8px; padding:8px; border:0; background:none; color:#C0584C; font:inherit; font-size:.84rem; cursor:pointer;} .pl-del.sure{font-weight:800;}
+  .pl-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:8px; align-content:start;}
+  .pl-s{position:relative; min-height:58px; padding:6px 4px; border-radius:14px; border:1.5px solid var(--paper-3); background:var(--paper-2); color:var(--ink); font:inherit; cursor:pointer;} .pl-s i{display:block; font-style:normal; font-size:.68rem; color:var(--ink-soft);} .pl-s b{font-size:.92rem;}
+  .pl-s.on{border-color:var(--teal); background:var(--teal-tint);} .pl-s em{position:absolute; top:4px; left:5px; min-width:20px; height:20px; border-radius:10px; font-style:normal; font-size:.72rem; font-weight:800; line-height:20px; color:var(--paper);} .pl-s.on em{background:var(--teal);}
+  .pl-bar{position:fixed; left:12px; right:12px; bottom:calc(var(--bottom-bar-h, 0px) + 10px); max-width:540px; margin:0 auto; z-index:54; display:flex; align-items:center; gap:4px; padding:7px 10px; border-radius:18px; background:#0A5247; color:#fff; box-shadow:0 8px 24px rgba(0,0,0,.28);} .pl-bar[hidden]{display:none;}
+  .pl-bar button{flex:none; width:38px; height:38px; border:0; border-radius:50%; background:none; color:#fff; font:inherit; font-size:.95rem; cursor:pointer;} .pl-bar .pl-t{flex:1; min-width:0; width:auto; height:auto; text-align:right; border-radius:8px;} .pl-t b, .pl-t small{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .pl-t b{font-size:.9rem;} .pl-t small{font-size:.72rem; opacity:.8;}
+  body.pl-playing .view:not([hidden]){padding-bottom:150px;}
+  :root.aurora .pk-box{background:#14172B;} :root.aurora .pl-bar{background:linear-gradient(135deg,#0B6E57,#4632A8);}
+  .vs-btn{flex:none; width:40px; height:40px; margin:-6px 0 -6px -6px; border:0; border-radius:50%; background:var(--teal-tint); color:var(--teal-deep); display:flex; align-items:center; justify-content:center; cursor:pointer;} .search-box .vs-btn svg{width:20px; height:20px; color:inherit;}
+  .vs-btn.on{background:#C0392B; color:#fff; animation:vsPulse 1.1s infinite;} @keyframes vsPulse{50%{box-shadow:0 0 0 8px rgba(192,57,43,.18);}}
+  .vs-msg{margin:-4px 0 12px; text-align:center; font-size:.86rem; color:var(--ink-soft);} .vs-msg[hidden]{display:none;}
 
 /*/WIRDI4-CSS*/
   :root{--sab:max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));}
@@ -4166,6 +4205,7 @@ const EVENING_ADHKAR = [
       if (p !== quranPlayers[qa.active] || qa.state !== "playing" || !quranCurrent || qs.on) return;
       var n = nextInSurah(quranCurrent.surah, quranCurrent.ayah);
       if (!n){
+        if (plNext()) return;   // the list
         qa.gen++;
         setQState("completed");
         clearAyahHighlight();
@@ -7273,6 +7313,7 @@ const EVENING_ADHKAR = [
     });
     p.addEventListener("ended", function(){
       if (!qs.on || qa.state !== "playing") return;
+      if (plNext()) return;                                           // a playlist goes to its own next surah
       if (qs.surah < 114) qsStart(qs.surah + 1, 1);                  // keep going: next surah, same element
       else { qa.gen++; qs.on = false; clearAyahHighlight(); setQState("completed"); showToast("صدق الله العظيم — تمت التلاوة 🤍"); setQState("idle"); }
     });
@@ -7501,7 +7542,7 @@ const EVENING_ADHKAR = [
   function quranSearchInput(raw, wide){
     var q = String(raw || "").trim(), results = document.getElementById("searchResults");
     if (!q){ results.innerHTML = ""; return; }
-    var html = "", qNum = /^\d+$/.test(q) ? parseInt(q, 10) : NaN, qk = qsrSkeleton(q).k, words = qsrWords(q), qn = qsrPlain(q);
+    var html = "", qNum = /^\d+$/.test(q) ? parseInt(q, 10) : NaN, qk = qsrSkeleton(q).k, words = qsrWords(q), qn = qsrPlain(q).replace(/^سوره\s+/, "");
     if (qNum >= 1 && qNum <= 30) html += '<button class="search-result" data-goto-juz="' + qNum + '">جزء رقم <b>' + qNum + '</b> — الجزء ' + JUZ_ORDINALS[qNum - 1] + '</button>';
     for (var i = 1; i <= 114; i++){
       if (qNum === i || (qn.length >= 2 && qsrPlain(surahName(i)).indexOf(qn) !== -1))
@@ -7514,9 +7555,13 @@ const EVENING_ADHKAR = [
       if (!wide && qsrState.hits.length && lv <= 2) wider = qsrHits(qsrRegex(words, 2)).length - qsrState.hits.length;
       // a sentence typed with another spelling: the old, looser search — never for a short word
       if (!qsrState.hits.length && qk.length >= 6){ qsrState.re = null; qsrState.hits = qsrBuild().filter(function(x){ x.sk = x.sk || qsrSkeleton(QURAN_AYAHS[x.s - 1][x.a - 1]); return qsrFind(x.sk, qk, 0) !== -1; }); }
+      // a whole phrase, one word of it misheard or misspelled: the nearest ayahs (voicesearch.js)
+      var near = false;
+      if (!qsrState.hits.length && !html && words.length >= 3){ qsrState.re = null; qsrState.hits = qsrNear(q); near = qsrState.hits.length > 0; }
       qsrState.hits.forEach(function(x){ qsrState.perSurah[x.s] = (qsrState.perSurah[x.s] || 0) + 1; });
       var nh = qsrState.hits.length, ns = Object.keys(qsrState.perSurah).length;
-      if (nh) html += '<div class="qsr-summary">🔎 «' + qsrEsc(q) + '» موجودة في <b>' + qsrCount(nh, "آية واحدة", "آيتين", "آيات", "آية") + '</b> في <b>' + qsrCount(ns, "سورة واحدة", "سورتين", "سور", "سورة") + '</b></div>' + (wider > 0 ? '<button class="btn ghost qsr-wide" style="width:100%; margin-bottom:10px;">➕ اعرض كمان الكلمات اللي بتبدأ بـ«' + qsrEsc(q) + '»</button>' : '');
+      if (near) html += '<div class="qsr-summary">مالقيتش الكلام ده بالنص — دي أقرب الآيات له:</div>';
+      else if (nh) html += '<div class="qsr-summary">🔎 «' + qsrEsc(q) + '» موجودة في <b>' + qsrCount(nh, "آية واحدة", "آيتين", "آيات", "آية") + '</b> في <b>' + qsrCount(ns, "سورة واحدة", "سورتين", "سور", "سورة") + '</b></div>' + (wider > 0 ? '<button class="btn ghost qsr-wide" style="width:100%; margin-bottom:10px;">➕ اعرض كمان الكلمات اللي بتبدأ بـ«' + qsrEsc(q) + '»</button>' : '');
     }
     results.innerHTML = html;
     if (qsrState.hits.length) qsrRenderHits(results, false);
@@ -8148,7 +8193,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "c5f2ffd1679e", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "d81f1fe9d5de", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -10390,6 +10435,253 @@ const EVENING_ADHKAR = [
     var sync = function(){ nav.hidden = home.hidden; };
     new MutationObserver(sync).observe(home, { attributes: true, attributeFilter: ["hidden"] });
     sync(); setTab("home");
+  })();
+
+  // ---------------- choosing from a list, in the app's own look ----------------
+  // Every <select> stays where it is (its value, its «change»), but a tap opens this sheet, not the phone's grey list.
+  // The reciters get their own rows: the first letters of the name, the kind of recitation, and ▶ to hear the voice first.
+  // The sheet lies above any other sheet and has no history step of its own; the phone's back closes it (backexit.js).
+  function pkEsc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function pkPlain(t){ return String(t).replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
+  function pkOpen(html, cls){
+    pkClose();
+    var s = document.createElement("div"); s.id = "pkSheet"; s.className = "pk-sheet " + (cls || "");
+    s.innerHTML = '<div class="pk-box" role="dialog" aria-modal="true">' + html + '</div>';
+    ["pointerdown", "pointerup", "touchstart", "touchmove"].forEach(function(ev){ s.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); });
+    s.addEventListener("click", function(e){ e.stopPropagation(); if (e.target === s || e.target.closest(".pk-x")) pkClose(); });
+    document.body.appendChild(s);
+    return s;
+  }
+  function pkClose(){ var s = document.getElementById("pkSheet"); if (!s) return false; pkHush(); s.remove(); if (s.__closed) s.__closed(); return true; }
+  window.addEventListener("popstate", function(){ pkClose(); });
+  function pkHead(title){ return '<div class="pk-head"><b>' + pkEsc(title) + '</b><button type="button" class="pk-x" aria-label="إغلاق">✕</button></div>'; }
+  // ---- hearing a reciter before choosing him ----
+  var pkAudio = new Audio(), pkAudioBtn = null;
+  pkAudio.preload = "none";
+  function pkHush(){ if (pkAudioBtn){ pkAudioBtn.textContent = "▶"; pkAudioBtn.classList.remove("on"); pkAudioBtn = null; } pkAudio.pause(); }
+  pkAudio.addEventListener("ended", pkHush);
+  function pkHear(id, btn){
+    if (pkAudioBtn === btn){ pkHush(); return; }
+    pkHush();
+    if (qa.state === "playing" || qa.state === "loading") pauseQuran();
+    if (!reciterPreview.paused) reciterPreview.pause();
+    var r = QS_READS[id];
+    pkAudio.src = r && r[2] ? qsSrc(r, 1) : "https://everyayah.com/data/" + id + "/001002.mp3";
+    pkAudioBtn = btn; btn.textContent = "⏸"; btn.classList.add("on");
+    pkAudio.play().catch(function(e){ if (e && e.name === "AbortError") return; pkHush(); showToast("تعذّر التشغيل — محتاج إنترنت"); });
+  }
+  function pkInitials(n){ return n.replace(/\(.*\)/, "").trim().split(/\s+/).map(function(w){ return w.replace(/^ال(?=..)/, ""); }).filter(function(w){ return w !== "عبد" && w !== "بن"; }).slice(0, 2).map(function(w){ return w[0]; }).join("‌ "); }
+  function pkReciterRow(id, name, on){
+    var kind = (name.match(/\(([^)]*)\)/) || [])[1], clean = name.replace(/\s*\(.*\)/, "");
+    return '<div class="pk-row pk-rec' + (on ? " on" : "") + '" data-n="' + pkEsc(pkPlain(name)) + '"><button type="button" class="pk-main" data-pk="' + pkEsc(id) + '"><span class="pk-av">' + pkEsc(pkInitials(name)) + '</span>' +
+      '<span class="pk-tx"><b>' + pkEsc(clean) + '</b>' + (kind ? '<small>' + pkEsc(kind) + '</small>' : '') + '</span><span class="pk-ck" aria-hidden="true">✓</span></button>' +
+      (QURAN_RECITERS.some(function(r){ return r[0] === id; }) ? '<button type="button" class="pk-hear" data-pkh="' + pkEsc(id) + '" aria-label="اسمع صوت ' + pkEsc(clean) + '">▶</button>' : '') + '</div>';
+  }
+  // o: { title, items: [[value, name]], value, reciters, pick(value) }
+  function pkChoose(o){
+    var rows = o.items.map(function(x){
+      return o.reciters ? pkReciterRow(x[0], x[1], x[0] === o.value) :
+        '<div class="pk-row' + (x[0] === o.value ? " on" : "") + '" data-n="' + pkEsc(pkPlain(x[1])) + '"><button type="button" class="pk-main" data-pk="' + pkEsc(x[0]) + '"><span class="pk-tx"><b>' + pkEsc(x[1]) + '</b></span><span class="pk-ck" aria-hidden="true">✓</span></button></div>';
+    }).join("");
+    var s = pkOpen(pkHead(o.title) + (o.items.length > 9 ? '<input type="search" class="pk-q" placeholder="' + (o.reciters ? "دوّر على شيخ…" : "ابحث…") + '" autocomplete="off">' : '') + '<div class="pk-list">' + rows + '<div class="pk-none" hidden>مفيش حاجة بالاسم ده</div></div>', o.reciters ? "pk-recs" : "");
+    var q = s.querySelector(".pk-q"), list = s.querySelector(".pk-list"), on = s.querySelector(".pk-row.on");
+    if (q) q.addEventListener("input", function(){
+      var v = pkPlain(q.value).trim(), any = false;
+      [].forEach.call(s.querySelectorAll(".pk-row"), function(r){ var ok = !v || r.getAttribute("data-n").indexOf(v) !== -1; r.hidden = !ok; any = any || ok; });
+      s.querySelector(".pk-none").hidden = any;
+    });
+    list.addEventListener("click", function(e){
+      var h = e.target.closest("[data-pkh]"), b = e.target.closest("[data-pk]");
+      if (h){ pkHear(h.getAttribute("data-pkh"), h); return; }
+      if (b){ var v = b.getAttribute("data-pk"); pkClose(); if (v !== o.value) o.pick(v); }
+    });
+    if (on) list.scrollTop = Math.max(0, on.offsetTop - list.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2);
+    return s;
+  }
+  // ---- the selects ----
+  function pkTitle(el){
+    if (/reciter/i.test(el.id)) return "اختار القارئ";
+    var l = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')) || (el.parentNode && el.parentNode.querySelector("label"));
+    if (!l) return el.getAttribute("aria-label") || "اختار";
+    var c = l.cloneNode(true); [].forEach.call(c.querySelectorAll("select, input, .hint"), function(x){ x.remove(); });
+    return c.textContent.trim() || "اختار";
+  }
+  function pkSelect(el){
+    if (el.disabled || el.multiple || !el.options.length) return;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    pkChoose({ title: pkTitle(el), value: el.value, reciters: /reciter/i.test(el.id), items: [].map.call(el.options, function(p){ return [p.value, p.textContent.trim()]; }),
+      pick: function(v){ el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } });
+  }
+  (function(){
+    var at = null, last = 0, sel = function(e){ return e.target && e.target.nodeName === "SELECT" ? e.target : e.target && e.target.nodeName === "OPTION" ? e.target.closest("select") : null; };
+    document.addEventListener("touchstart", function(e){ var t = e.touches[0]; at = sel(e) && e.touches.length === 1 ? { x: t.clientX, y: t.clientY, el: sel(e) } : null; }, { capture: true, passive: true });
+    document.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (at && Math.abs(t.clientX - at.x) + Math.abs(t.clientY - at.y) > 12) at = null; }, { capture: true, passive: true });
+    document.addEventListener("touchend", function(e){ if (!at) return; var el = at.el; at = null; e.preventDefault(); last = Date.now(); pkSelect(el); }, { capture: true, passive: false });
+    document.addEventListener("mousedown", function(e){ var el = sel(e); if (!el) return; e.preventDefault(); if (Date.now() - last > 700) pkSelect(el); }, true);
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && pkClose()) return;
+      if (sel(e) && (e.key === "Enter" || e.key === " " || e.key === "ArrowDown" || e.key === "ArrowUp")){ e.preventDefault(); pkSelect(sel(e)); }
+    }, true);
+  })();
+
+  // ---------------- playlists: the surahs he chooses, one after another ----------------
+  // «قوائم التشغيل»: any surahs in any order, by the chosen reciter. When a surah ends the next of the list starts
+  // (surahplayer.js asks plNext first). It goes on while moving around the app, with a small bar to control it.
+  var PL_KEY = "wirdi4-playlists";
+  var pl = { lists: [], on: false, id: null, i: 0, mine: false, hold: false, open: null };
+  (function(){ var v = loadJSON(PL_KEY, []); pl.lists = Array.isArray(v) ? v.filter(function(x){ return x && x.id && Array.isArray(x.s); }) : []; })();
+  function plSave(){ saveJSON(PL_KEY, pl.lists); }
+  function plGet(id){ return pl.lists.filter(function(x){ return x.id === id; })[0]; }
+  function plCount(n){ return n === 0 ? "فاضية" : n === 1 ? "سورة واحدة" : n === 2 ? "سورتين" : toArabicIndic(n) + (n <= 10 ? " سور" : " سورة"); }
+  function plPlay(id, i){
+    var L = plGet(id); if (!L || !L.s.length) return;
+    pl.on = true; pl.id = id; pl.i = Math.max(0, Math.min(L.s.length - 1, i || 0));
+    pl.mine = true; qs.on = false;   // (the same surah twice: loaded again, from its beginning)
+    try { startQueue(L.s[pl.i], 1); } finally { pl.mine = false; }
+    plRender();
+  }
+  // a surah ended → true when the list took it from here
+  function plNext(){
+    if (!pl.on) return false;
+    var L = plGet(pl.id);
+    if (L && pl.i + 1 < L.s.length){ plPlay(L.id, pl.i + 1); return true; }
+    if (L && L.r && L.s.length){ plPlay(L.id, 0); return true; }
+    pl.on = false; qa.gen++; qs.on = false; clearAyahHighlight(); setQState("completed"); setQState("idle");
+    showToast("خلصت القايمة 🤍");
+    plRender();
+    return true;
+  }
+  function plSkip(d){ var L = plGet(pl.id); if (!pl.on || !L) return; var i = pl.i + d; if (i >= L.s.length) i = L.r ? 0 : L.s.length - 1; plPlay(L.id, Math.max(0, i)); }
+  function plToggle(){ if (qa.state === "playing" || qa.state === "loading") pauseQuran(); else if (qa.state === "paused") resumeQuran(); }
+  (function(){
+    // anything else played by hand ends the list; the same surah again (another reciter, another ayah) does not
+    var sq = startQueue; startQueue = function(surah){ var L = pl.on && plGet(pl.id); if (L && !pl.mine && L.s[pl.i] !== surah){ pl.on = false; plRender(); } return sq.apply(this, arguments); };
+    var st = stopQuranAudio; stopQuranAudio = function(){ if (pl.on && pl.hold) return; var was = pl.on; pl.on = false; var r = st.apply(this, arguments); if (was) plRender(); return r; };
+    var sv = showView; showView = function(){ pl.hold = pl.on; try { return sv.apply(this, arguments); } finally { pl.hold = false; plRender(); } };   // leaving the mushaf does not stop it
+    // reading another page while a list plays: the list goes on, the page stays where he put it, and so does «كمّل قراءتك»
+    var cq = cancelQueueIfSurahLeft; cancelQueueIfSurahLeft = function(p){
+      if (!pl.on) return cq.apply(this, arguments);
+      pl.free = !quranCurrent || !MUSHAF_PAGES[p - 1].r.some(function(r){ return r[0] === quranCurrent.surah; });
+    };
+    var sc = syncToCurrent; syncToCurrent = function(){ if (pl.on && (pl.free || currentView !== "mushaf")){ msUpdate(); return; } return sc.apply(this, arguments); };
+    var rp = saveReadPos; saveReadPos = function(){ if (pl.on && (pl.free || currentView !== "mushaf")) return; return rp.apply(this, arguments); };
+    var sq2 = setQState; setQState = function(){ var r = sq2.apply(this, arguments); plRender(); return r; };
+  })();
+  // ---- the small bar, on every screen but the mushaf (it has its own) ----
+  var plBar = document.createElement("div"); plBar.className = "pl-bar"; plBar.hidden = true;
+  plBar.innerHTML = '<button type="button" class="pl-t" data-plb="open"><b></b><small></small></button><button type="button" data-plb="prev" aria-label="السورة السابقة">⏮</button><button type="button" data-plb="toggle" aria-label="تشغيل أو إيقاف">⏸</button><button type="button" data-plb="next" aria-label="السورة التالية">⏭</button><button type="button" data-plb="stop" aria-label="إقفال">✕</button>';
+  document.body.appendChild(plBar);
+  plBar.addEventListener("click", function(e){
+    var b = e.target.closest("[data-plb]"); if (!b) return;
+    var a = b.getAttribute("data-plb");
+    if (a === "open") plSheet(pl.id); else if (a === "prev") plSkip(-1); else if (a === "next") plSkip(1); else if (a === "toggle") plToggle(); else stopQuranAudio();
+  });
+  function plRender(){
+    var L = pl.on && plGet(pl.id), show = !!L && quranAlive();
+    plBar.hidden = !show || currentView === "mushaf";
+    document.body.classList.toggle("pl-playing", !plBar.hidden);
+    if (show){
+      var nav = document.querySelector(".home-tabs, .ath-tabs"), top = nav && nav.getClientRects().length ? innerHeight - nav.getBoundingClientRect().top : 0;   // above the tabs, or the «رجوع» bar
+      plBar.style.bottom = top ? top + 10 + "px" : "";
+      plBar.querySelector("b").textContent = "سورة " + surahName(L.s[pl.i]);
+      plBar.querySelector("small").textContent = L.n + " • " + toArabicIndic(pl.i + 1) + " من " + toArabicIndic(L.s.length);
+      plBar.querySelector("[data-plb=toggle]").textContent = qa.state === "paused" ? "▶" : "⏸";
+    }
+    var s = document.getElementById("pkSheet");
+    if (s && s.__pl) [].forEach.call(s.querySelectorAll("[data-pli]"), function(r){ r.classList.toggle("now", !!show && pl.id === s.__pl && +r.getAttribute("data-pli") === pl.i); });
+  }
+  // ---- the lists ----
+  function plHome(){
+    var h = pkHead("قوائم التشغيل") + '<div class="pk-list">' + (pl.lists.length ? pl.lists.map(function(L){
+      return '<div class="pk-row"><button type="button" class="pk-main" data-plo="' + L.id + '"><span class="pk-av">♪</span><span class="pk-tx"><b>' + pkEsc(L.n) + '</b><small>' + plCount(L.s.length) + (L.s.length ? " • " + L.s.slice(0, 3).map(surahName).join("، ") + (L.s.length > 3 ? "…" : "") : "") + '</small></span></button>' +
+        (L.s.length ? '<button type="button" class="pk-hear" data-plp="' + L.id + '" aria-label="شغّل ' + pkEsc(L.n) + '">▶</button>' : '') + '</div>';
+    }).join("") : '<div class="pk-none">اعمل قايمة، اختار السور اللي بتحبها، وهتشتغل ورا بعض بصوت الشيخ اللي تختاره.</div>') + '</div><button type="button" class="btn primary pl-new">＋ قايمة جديدة</button>';
+    var s = pkOpen(h, "pl-sheet");
+    s.addEventListener("click", function(e){
+      var o = e.target.closest("[data-plo]"), p = e.target.closest("[data-plp]");
+      if (p){ plPlay(p.getAttribute("data-plp"), 0); plSheet(pl.id); }
+      else if (o) plSheet(o.getAttribute("data-plo"));
+      else if (e.target.closest(".pl-new")){
+        var L = { id: "p" + Date.now().toString(36), n: "قايمتي" + (pl.lists.length ? " " + toArabicIndic(pl.lists.length + 1) : ""), s: [], r: false };
+        pl.lists.push(L); plSave(); plAdd(L.id);
+      }
+    });
+  }
+  function plSheet(id, at){
+    var L = plGet(id); if (!L){ plHome(); return; }
+    var rows = L.s.map(function(n, i){
+      return '<div class="pk-row pl-item" data-pli="' + i + '"><button type="button" class="pk-main" data-pla="play"><span class="pk-av">' + toArabicIndic(i + 1) + '</span><span class="pk-tx"><b>سورة ' + surahName(n) + '</b><small>' + toArabicIndic(ayahCount(n)) + ' آية</small></span></button>' +
+        '<button type="button" class="pl-mv" data-pla="up" aria-label="لفوق"' + (i ? '' : ' disabled') + '>▲</button><button type="button" class="pl-mv" data-pla="down" aria-label="لتحت"' + (i < L.s.length - 1 ? '' : ' disabled') + '>▼</button><button type="button" class="pl-mv" data-pla="del" aria-label="شيل سورة ' + surahName(n) + '">✕</button></div>';
+    }).join("");
+    var s = pkOpen('<div class="pk-head"><button type="button" class="pl-back" aria-label="كل القوائم">→</button><input class="pl-name" maxlength="40" aria-label="اسم القايمة" value="' + pkEsc(L.n) + '"><button type="button" class="pk-x" aria-label="إغلاق">✕</button></div>' +
+      '<div class="pl-acts"><button type="button" class="btn primary" data-plx="play"' + (L.s.length ? '' : ' disabled') + '>▶ شغّل</button><button type="button" class="btn ghost" data-plx="add">＋ سور</button>' +
+      '<button type="button" class="btn ghost" data-plx="rec">🎧 ' + pkEsc(currentReciter()[1].replace(/\s*\(.*\)/, "")) + '</button><button type="button" class="btn ghost' + (L.r ? ' on' : '') + '" data-plx="rep" aria-pressed="' + !!L.r + '">🔁 كرّر</button></div>' +
+      '<div class="pk-list">' + (rows || '<div class="pk-none">القايمة لسه فاضية — دوس «＋ سور»</div>') + '</div><button type="button" class="pl-del">امسح القايمة</button>', "pl-sheet");
+    s.__pl = id; var sure = false, list = s.querySelector(".pk-list");
+    if (at) list.scrollTop = at;
+    var redo = function(){ plSave(); plSheet(id, list.scrollTop); };
+    s.querySelector(".pl-name").addEventListener("change", function(){ L.n = this.value.trim() || L.n; this.value = L.n; plSave(); plRender(); });
+    s.addEventListener("click", function(e){
+      if (e.target.closest(".pl-back")){ plHome(); return; }
+      var x = e.target.closest("[data-plx]"), a = e.target.closest("[data-pla]"), k;
+      if (x){
+        k = x.getAttribute("data-plx");
+        if (k === "play") plPlay(id, 0);
+        else if (k === "add") plAdd(id);
+        else if (k === "rep"){ L.r = !L.r; redo(); }
+        else { var c = pkChoose({ title: "اختار القارئ", reciters: true, items: QURAN_RECITERS, value: currentReciter()[0], pick: function(v){ setReciter(v); } }); c.__closed = function(){ setTimeout(function(){ if (!document.getElementById("pkSheet")) plSheet(id); }, 0); }; }
+        return;
+      }
+      if (a){
+        k = a.getAttribute("data-pla"); var i = +a.closest("[data-pli]").getAttribute("data-pli"), live = pl.on && pl.id === id;
+        if (k === "play"){ if (live && pl.i === i) plToggle(); else plPlay(id, i); return; }
+        var j = k === "up" ? i - 1 : i + 1, t;
+        if (k === "del"){
+          L.s.splice(i, 1);
+          if (live){ if (i === pl.i){ if (L.s.length > i) plPlay(id, i); else stopQuranAudio(); } else if (i < pl.i) pl.i--; }
+        } else {
+          t = L.s[i]; L.s[i] = L.s[j]; L.s[j] = t;
+          if (live) pl.i = pl.i === i ? j : pl.i === j ? i : pl.i;   // the one playing keeps playing
+        }
+        redo(); return;
+      }
+      var d = e.target.closest(".pl-del");
+      if (d){
+        if (!sure){ sure = true; d.textContent = "متأكد؟ دوس تاني للمسح"; d.classList.add("sure"); return; }
+        if (pl.on && pl.id === id) stopQuranAudio();
+        pl.lists = pl.lists.filter(function(q){ return q.id !== id; }); plSave(); plHome();
+      }
+    });
+    plRender();
+  }
+  // choosing the surahs: they are added in the order of the taps
+  function plAdd(id){
+    var L = plGet(id), got = [], h = "";
+    for (var n = 1; n <= 114; n++) h += '<button type="button" class="pl-s" data-pls="' + n + '" data-n="' + pkPlain(surahName(n)) + '"><i>' + toArabicIndic(n) + '</i><b>' + surahName(n) + '</b><em></em></button>';
+    var s = pkOpen(pkHead("اختار السور بالترتيب") + '<input type="search" class="pk-q" placeholder="دوّر على سورة…" autocomplete="off"><div class="pk-list pl-grid">' + h + '</div><button type="button" class="btn primary pl-new" disabled>اختار سورة</button>', "pl-sheet");
+    var go = s.querySelector(".pl-new"), q = s.querySelector(".pk-q");
+    q.addEventListener("input", function(){ var v = pkPlain(q.value).trim(); [].forEach.call(s.querySelectorAll(".pl-s"), function(b){ b.hidden = !!v && b.getAttribute("data-n").indexOf(v) === -1; }); });
+    s.addEventListener("click", function(e){
+      var b = e.target.closest("[data-pls]");
+      if (b){
+        var n = +b.getAttribute("data-pls"), at = got.indexOf(n);
+        if (at === -1) got.push(n); else got.splice(at, 1);
+        [].forEach.call(s.querySelectorAll(".pl-s"), function(x){ var k = got.indexOf(+x.getAttribute("data-pls")); x.classList.toggle("on", k !== -1); x.querySelector("em").textContent = k === -1 ? "" : toArabicIndic(k + 1); });
+        go.disabled = !got.length; go.textContent = got.length ? "ضيف " + plCount(got.length) : "اختار سورة";
+      } else if (e.target.closest(".pl-new") && got.length){ L.s = L.s.concat(got); plSave(); plSheet(id); }
+    });
+  }
+  // ---- the ways in: the home's «المصحف» tab and the list of the surahs ----
+  (function(){
+    var mk = function(){
+      var b = document.createElement("button"); b.type = "button"; b.className = "pl-card";
+      b.innerHTML = '<span class="pk-av">♪</span><span class="pk-tx"><b>قوائم التشغيل</b><small>اختار سور تشتغل ورا بعض</small></span><span class="pl-go">‹</span>';
+      b.addEventListener("click", plHome); return b;
+    };
+    var hero = document.querySelector("#view-home .qt-hero"), box = document.getElementById("surahFilterRow");
+    if (hero){ var a = mk(); a.setAttribute("data-ht", "quran"); a.setAttribute("data-at", "quran");   // (data-at: the tabs of Athar)
+      hero.insertAdjacentElement("afterend", a); }
+    if (box) box.insertAdjacentElement("beforebegin", mk());
   })();
 
   // ---------------- Ramadan: its own look, the day's fast, duas, preparations, a daily check and the khatm plan ----------------
@@ -13040,6 +13332,79 @@ const EVENING_ADHKAR = [
   })();
   window.__tsTest = { heard: function(t){ tsTranscript(t); }, state: function(){ return { ptr: ts.ptr, total: ts.flat.length, shown: document.querySelectorAll("#mushafPageContent .ts-ok").length }; }, open: tsOpen, close: tsClose };
 
+  // ---------------- search by voice ----------------
+  // 🎙 in the search: say the name of a surah, or recite a part of an ayah, and it is looked for as if it had been typed.
+  // The same listeners as التسميع: the phone app's own recogniser (WirdiNative) or the browser's.
+  var vs = { on: false, text: "", rec: null, t1: 0, t2: 0, sub: null, sess: null };
+  // the nearest ayahs to a sentence that is nowhere word for word (a word misheard, or two ayahs in one breath)
+  var qsrNearIx = null;
+  function qsrNear(q){
+    if (!qsrNearIx){
+      qsrNearIx = { w: {}, n: 0 };
+      QURAN_AYAHS.forEach(function(arr, s){ arr.forEach(function(t, a){ qsrNearIx.n++; var seen = {}; t.split(/\s+/).forEach(function(w){ var k = tsNorm(w); if (k.length > 1 && !seen[k]){ seen[k] = 1; (Object.prototype.hasOwnProperty.call(qsrNearIx.w, k) ? qsrNearIx.w[k] : (qsrNearIx.w[k] = [])).push(s * 1000 + a); } }); }); });
+      qsrNearIx.keys = Object.keys(qsrNearIx.w);
+    }
+    var words = q.split(/\s+/).map(tsNorm).filter(function(w){ return w.length > 1; }).slice(0, 40), score = {}, total = 0;
+    words.forEach(function(h){
+      var ks = Object.prototype.hasOwnProperty.call(qsrNearIx.w, h) ? [h] : h.length > 3 ? qsrNearIx.keys.filter(function(k){ return Math.abs(k.length - h.length) < 3 && tsSame(h, k); }) : [], hit = {};
+      ks.forEach(function(k){ qsrNearIx.w[k].forEach(function(id){ hit[id] = 1; }); });
+      var n = Object.keys(hit), w = Math.log(qsrNearIx.n / (n.length || 1)); if (!n.length) w = 5;
+      total += w; n.forEach(function(id){ score[id] = (score[id] || 0) + w; });
+    });
+    var ids = Object.keys(score).sort(function(a, b){ return score[b] - score[a] || a - b; }), best = ids.length ? score[ids[0]] : 0;
+    if (!total || best < total * 0.4) return [];
+    return ids.filter(function(id){ return score[id] >= best * 0.75; }).slice(0, 12).sort(function(a, b){ return a - b; }).map(function(id){ return { s: Math.floor(id / 1000) + 1, a: id % 1000 + 1 }; });
+  }
+  function vsMsg(t){ var m = document.getElementById("vsMsg"); if (m){ m.textContent = t; m.hidden = !t; } }
+  function vsUi(){ var b = document.getElementById("vsBtn"); if (b){ b.classList.toggle("on", vs.on); b.setAttribute("aria-label", vs.on ? "إيقاف" : "ابحث بصوتك"); } }
+  function vsStop(msg){
+    if (!vs.on) return; vs.on = false; clearTimeout(vs.t1); clearTimeout(vs.t2); vsUi(); vsMsg(msg || "");
+    var rec = vs.rec; vs.rec = null;
+    if (rec){ rec.onresult = rec.onend = rec.onerror = null; try { rec.abort(); } catch(e){} }
+    var WN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WirdiNative;
+    if (!rec && WN && WN.speechStop) WN.speechStop().catch(function(){});
+  }
+  function vsText(t, last){
+    if (!vs.on) return;
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    if (t && t !== vs.text){
+      vs.text = t; document.getElementById("searchInput").value = t; quranSearchInput(t);
+      clearTimeout(vs.t1); clearTimeout(vs.t2); vs.t1 = setTimeout(vsStop, 2200);   // he finished
+    }
+    if (last && vs.text) vsStop();
+  }
+  function vsStart(){
+    var eng = tsEngine();
+    if (!eng){ vsMsg("البحث بالصوت محتاج آخر نسخة من التطبيق، أو متصفح Chrome"); return; }
+    if (ts.listening) tsStop();
+    if (qa.state === "playing" || qa.state === "loading") pauseQuran();   // the microphone would hear the reciter
+    vs.on = true; vs.text = ""; vs.sess = null; vsUi(); vsMsg("🎙 سامعك… قول اسم سورة أو اقرا جزء من آية");
+    vs.t2 = setTimeout(function(){ vsStop("ماسمعتش حاجة، دوس على المايك وجرّب تاني"); }, 9000);
+    var no = function(){ vsStop("اسمح باستخدام المايك وجرّب تاني"); };
+    if (eng === "native"){
+      var WN = Capacitor.Plugins.WirdiNative;
+      if (!vs.sub) vs.sub = WN.addListener("speech", function(r){ if (r) vsText(r.text, r.final); });
+      WN.speechStart({ lang: "ar-EG" }).catch(no);
+      return;
+    }
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition, rec = vs.rec = new R();
+    rec.lang = "ar-EG"; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onresult = function(e){ var t = "", last = false; for (var i = 0; i < e.results.length; i++){ t += " " + e.results[i][0].transcript; last = e.results[i].isFinal; } vsText(t, last); };
+    rec.onerror = function(e){ if (/not-allowed|service/.test(e.error)) no(); else if (e.error === "network") vsStop("البحث بالصوت محتاج إنترنت"); };
+    rec.onend = function(){ vsStop(vs.text ? "" : "ماسمعتش حاجة، دوس على المايك وجرّب تاني"); };
+    try { rec.start(); } catch(err){ no(); }
+  }
+  (function(){
+    var box = document.querySelector("#searchModal .search-box"), modal = document.getElementById("searchModal"); if (!box) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "vsBtn"; b.className = "vs-btn"; b.setAttribute("aria-label", "ابحث بصوتك");
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+    box.appendChild(b);
+    var m = document.createElement("div"); m.id = "vsMsg"; m.className = "vs-msg"; m.hidden = true; m.setAttribute("aria-live", "polite"); box.insertAdjacentElement("afterend", m);
+    b.addEventListener("click", function(){ if (vs.on) vsStop(); else vsStart(); });
+    document.getElementById("searchInput").addEventListener("input", function(){ vsStop(); vsMsg(""); });
+    new MutationObserver(function(){ if (modal.hidden){ vsStop(); vsMsg(""); } }).observe(modal, { attributes: true, attributeFilter: ["hidden"] });
+  })();
+
   // ---------------- «الختمة»: its own tab at the bottom of the home, beside «الرئيسية» ----------------
   // Thirty stars, one for each juz, that fill up as its pages are read; the pages of today; the khatm plan; and the
   // memorising strips (surahs and juzs) under them. Without a plan every page that stays open 12 seconds counts, from
@@ -13766,9 +14131,12 @@ const EVENING_ADHKAR = [
   })();
 
   // ---------------- «الجديد في التطبيق»: once after an update, and any time from the settings ----------------
-  var LN_NEWS = { id: 4, items: [
-    ["⚡", "تقليب المصحف بقى أسرع", "الصفحة بتمشي مع صباعك على طول، والصفحات الجاية جاهزة قبل ما توصلها. حتى مع الخط الكبير ومصحف التجويد."]
+  var LN_NEWS = { id: 5, items: [
+    ["🎵", "قوائم التشغيل", "اختار السور اللي بتحبها ورتّبها، وهتشتغل ورا بعض. هتلاقيها فوق قايمة السور."],
+    ["🎙️", "البحث بالصوت", "دوس على المايك في البحث، وقول اسم سورة أو اقرا جزء من آية."],
+    ["🎧", "اختيار القارئ بشكل جديد", "دوّر على الشيخ بالاسم، واسمع صوته قبل ما تختاره."]
   ], old: [
+    ["⚡", "تقليب المصحف بقى أسرع", "الصفحة بتمشي مع صباعك على طول، والصفحات الجاية جاهزة قبل ما توصلها. حتى مع الخط الكبير ومصحف التجويد."],
     ["✨", "تحديث عام", "شكل أجمل، والتطبيق أسرع، والمصحف مظبوط على كل الشاشات."],
     ["📖", "المصحف", "مصحف تجويد ملوّن، ولمسة واحدة على الآية، وزرار تشغيل قدامك."],
     ["📗", "الختمة", "شاشة لوحدها تتابع فيها ختمتك وحفظك."],
@@ -14777,6 +15145,7 @@ const EVENING_ADHKAR = [
     }
     App.addListener("backButton", function(){
       if (leaving) return;
+      if (pkClose()) return;
       if (document.getElementById("ptSheet")){ ptSheetClose(); return; }
       var gift = document.querySelector(".gift-ov");
       if (gift){ closeGift(gift); return; }
