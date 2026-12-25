@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nAkmUKhhVSGGgKtFSF8vbRBZL1jpvh7lTdXhrf18P8U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+uCooeefGMQ+Qsvv1f3/6M+sdVcbq8uazHVGcbNtc18='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1742,6 +1742,52 @@
   .vs-btn{flex:none; width:40px; height:40px; margin:-6px 0 -6px -6px; border:0; border-radius:50%; background:var(--teal-tint); color:var(--teal-deep); display:flex; align-items:center; justify-content:center; cursor:pointer;} .search-box .vs-btn svg{width:20px; height:20px; color:inherit;}
   .vs-btn.on{background:#C0392B; color:#fff; animation:vsPulse 1.1s infinite;} @keyframes vsPulse{50%{box-shadow:0 0 0 8px rgba(192,57,43,.18);}}
   .vs-msg{margin:-4px 0 12px; text-align:center; font-size:.86rem; color:var(--ink-soft);} .vs-msg[hidden]{display:none;}
+
+  /* the recitation bar: in the page's own column, never over the last line */
+  .mq-audio{position:static; flex:none; width:auto; max-width:none; margin:4px 10px calc(6px + var(--sab)); gap:6px; box-shadow:none; z-index:auto;}
+  .mq-audio .mqa-t{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .mq-audio button{flex:none;} .mq-audio button[hidden]{display:none;}
+  body.mq-voice .mq-seek{bottom:calc(var(--sab, 12px) + 112px);}
+  .pl-end{display:grid; grid-template-columns:2fr 1fr; gap:8px;}
+  /* the ayah's screen (v4/tafsir.js) and the hadiths (v4/hadith.js) */
+  .tf-sheet .pk-box, .hb-sheet .pk-box{height:94vh; height:94dvh; max-height:none; max-width:640px;}
+  .tf-head > b, .hb-sheet .pk-head > b{text-align:center; padding:0;} .hb-sheet [hidden]{display:none !important;}
+  .tf-mv{flex:none; width:38px; height:38px; border-radius:50%; border:0; background:var(--teal-tint); color:var(--teal-deep); font-size:1.4rem; line-height:1; cursor:pointer;} .tf-mv:disabled{opacity:.3;}
+  .tf-body, .hb-body{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0 2px 12px;}
+  .tf-ayah{font-family:"KFGQPC Hafs","Amiri",serif; font-size:1.5rem; line-height:2.1; text-align:center; padding:12px 14px; border-radius:20px; background:var(--teal-tint); border:1px solid var(--paper-3); margin-bottom:12px; overflow-wrap:anywhere;}
+  .tf-tabs{display:flex; gap:4px; padding:4px; border-radius:16px; background:var(--paper-3); margin-bottom:10px; position:sticky; top:0; z-index:2;}
+  .tf-tabs button{flex:1; min-width:0; padding:10px 4px; border:0; border-radius:13px; background:none; color:var(--ink); font:inherit; font-size:.86rem; font-weight:700; cursor:pointer;} .tf-tabs button.on{background:var(--paper); color:var(--teal-deep);}
+  .tf-books{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;} .tf-books[hidden]{display:none;}
+  .tf-books button, .hb-chips button{padding:8px 14px; border-radius:99px; border:1.5px solid var(--paper-3); background:var(--paper-2); color:var(--ink); font:inherit; font-size:.84rem; cursor:pointer;} .tf-books button.on, .hb-chips button.on{border-color:var(--teal); background:var(--teal-tint); color:var(--teal-deep); font-weight:800;}
+  .tf-text p, .hb-text p, .hb-exp p{margin:0 0 12px; line-height:2.05; overflow-wrap:anywhere;} .tf-text{padding:0 4px;}
+  .tf-q{color:var(--teal-deep); font-weight:700;}
+  .tf-text mark{background:var(--gold-tint, #F6E3AE); color:#3A2A00; border-radius:6px; padding:0 4px; font-weight:700;}
+  .tf-for{font-weight:800; margin-bottom:10px;} .tf-riw{padding:12px 14px 2px; border-radius:18px; background:var(--paper-2); border:1px solid var(--paper-3); margin-bottom:10px;} .tf-riw > i{display:block; font-style:normal; font-size:.76rem; color:var(--ink-soft); margin-bottom:4px;}
+  .tf-w{display:flex; gap:10px; padding:10px 4px; border-bottom:1px solid var(--paper-3); line-height:1.8;} .tf-w b{flex:0 0 34%; color:var(--teal-deep); overflow-wrap:anywhere;} .tf-w span{flex:1; min-width:0;}
+  .tf-src{margin:16px 4px 4px; font-size:.74rem; color:var(--ink-soft); text-align:center;} .tf-wait{padding:40px 0; text-align:center; color:var(--ink-soft);} .tf-none{padding:26px 14px; text-align:center; line-height:2;}
+  .tf-foot{flex:none; display:flex; gap:8px; padding-top:10px; border-top:1px solid var(--paper-3);} .tf-foot button{flex:1; min-width:0; min-height:42px; border:0; border-radius:14px; background:var(--paper-3); color:var(--ink); font:inherit; font-size:.86rem; font-weight:700; cursor:pointer;} .tf-foot button:first-child{background:var(--teal); color:var(--paper);}
+  .hx-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px;}
+  .hx-t{display:flex; align-items:center; gap:10px; min-width:0; padding:12px; border:1px solid var(--paper-3); border-radius:18px; background:var(--paper-2); color:var(--ink); font:inherit; text-align:right; cursor:pointer;} .hx-w{width:100%; margin:0 0 14px;}
+  .hx-t i, .hb-acts i, .hb-topics i{font-style:normal; font-size:1.4rem;} .hx-t span{min-width:0;} .hx-t b{display:block; font-size:.94rem;} .hx-t small{display:block; font-size:.72rem; color:var(--ink-soft);}
+  .hb-today{display:block; width:100%; padding:16px; border:0; border-radius:20px; background:linear-gradient(135deg,#0A5247,#0E7A69); color:#fff; font:inherit; text-align:right; cursor:pointer; margin-bottom:12px;} .hb-today small, .hb-today em{display:block; font-style:normal; font-size:.76rem; opacity:.85;} .hb-today span{display:block; font-weight:700; line-height:1.9; margin:4px 0;}
+  .hb-acts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px;} .hb-acts button, .hb-topics button{min-width:0; padding:12px 6px; border:1px solid var(--paper-3); border-radius:18px; background:var(--paper-2); color:var(--ink); font:inherit; cursor:pointer;} .hb-acts b, .hb-topics b{display:block; font-size:.88rem;} .hb-acts small, .hb-topics small{display:block; font-size:.7rem; color:var(--ink-soft);}
+  .hb-topics{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px;}
+  .hb-row{display:block; width:100%; padding:13px 14px; margin-bottom:8px; border:1px solid var(--paper-3); border-radius:16px; background:var(--paper-2); color:var(--ink); font:inherit; text-align:right; cursor:pointer;} .hb-row span{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.8;} .hb-row small{display:block; font-size:.74rem; color:var(--teal-deep); margin-top:2px;}
+  .hb-n{font-size:.82rem; color:var(--ink-soft); line-height:1.9; margin:4px 4px 10px;} .hb-body h4{margin:18px 4px 8px; font-size:1rem;}
+  .hb-text{font-family:"Amiri",serif; font-size:1.28rem; line-height:2.1; padding:16px; border-radius:20px; background:var(--teal-tint); border:1px solid var(--paper-3); margin-bottom:10px; overflow-wrap:anywhere;} .hb-text p:last-child{margin:0;}
+  .hb-facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;} .hb-facts > span{flex:1 1 28%; min-width:0; padding:8px 10px; border-radius:14px; background:var(--paper-2); border:1px solid var(--paper-3); font-weight:700; font-size:.86rem; line-height:1.6; overflow-wrap:anywhere;} .hb-facts small{display:block; font-weight:400; font-size:.7rem; color:var(--ink-soft);} .hb-facts u{text-decoration:none;}
+  .hb-btns{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;} .hb-btns .btn{flex:1 1 30%; min-width:0; padding:11px 8px; font-size:.88rem;} .hb-hints{padding-right:20px; line-height:2;}
+  .hb-chips{display:flex; flex-wrap:wrap; gap:8px;} .hb-st{display:grid; grid-template-columns:repeat(3,1fr); text-align:center; margin-bottom:12px;} .hb-st b{display:block; font-size:1.5rem; color:var(--teal-deep);} .hb-st small{font-size:.76rem; color:var(--ink-soft);}
+  .hb-bar{height:8px; border-radius:8px; background:var(--paper-3); overflow:hidden; margin-bottom:8px;} .hb-bar i{display:block; height:100%; border-radius:8px; background:var(--teal);}
+  .hb-dots{display:flex; gap:6px; margin-bottom:10px;} .hb-dots i{flex:1; height:6px; border-radius:6px; background:var(--paper-3);} .hb-dots i.on{background:var(--teal);} .hb-step{font-weight:700; margin:0 4px 10px;}
+  .hb-body .hid{color:transparent !important; background:var(--paper-3); border-radius:8px; cursor:pointer;}
+  .hb-q{margin:14px 4px 10px; font-size:1.08rem;} .hb-opts button{display:block; width:100%; padding:13px 14px; margin-bottom:8px; border:1.5px solid var(--paper-3); border-radius:16px; background:var(--paper-2); color:var(--ink); font:inherit; line-height:1.7; text-align:right; cursor:pointer;} .hb-opts .good{border-color:#2E9E5B; background:#DDF3E4; color:#0F4A27; font-weight:700;} .hb-opts .bad{border-color:#C0584C; background:#F9E1DD; color:#6B1F16;}
+  .hb-res{text-align:center; padding:24px 0;} .hb-res b{font-size:2.2rem; color:var(--teal-deep);}
+  .hz{padding:12px 0; border-top:1px solid var(--paper-3);} .hz-n{display:inline-block; padding:2px 12px; border-radius:99px; background:var(--teal-tint); color:var(--teal-deep); font-size:.78rem; font-weight:700;} #duasBody .pk-q{margin-top:10px;} #duasBody details[hidden]{display:none;}
+  .tf-text, .hb-exp, .hb-hints{font-family:var(--read-font); font-size:var(--read-size);} .tf-text p, .hb-exp p, .hb-hints{line-height:var(--read-line);} .tf-text p{margin-bottom:.7em;}
+  .tf-text .tf-w b, .tf-text .tf-w span{line-height:1.8;} .tf-for, .tf-src, .tf-none, .tf-wait, .tf-riw > i{font-family:"Tajawal",sans-serif;} .tf-for, .tf-none{font-size:.95rem;}
+  .tf-ayah{font-size:1.36rem; line-height:1.95; padding:8px 12px;}
+  .tf-foot button[data-tf="small"], .tf-foot button[data-tf="big"]{flex:0 0 44px; font-size:1.15rem;}
 
 /*/WIRDI4-CSS*/
   :root{--sab:max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));}
@@ -8193,7 +8239,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "d81f1fe9d5de", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "ed6579dd091e", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -10453,6 +10499,7 @@ const EVENING_ADHKAR = [
     return s;
   }
   function pkClose(){ var s = document.getElementById("pkSheet"); if (!s) return false; pkHush(); s.remove(); if (s.__closed) s.__closed(); return true; }
+  function pkBack(){ var s = document.getElementById("pkSheet"); return !!(s && s.__back && s.__back()) || pkClose(); }   // one page back inside the sheet, else it closes
   window.addEventListener("popstate", function(){ pkClose(); });
   function pkHead(title){ return '<div class="pk-head"><b>' + pkEsc(title) + '</b><button type="button" class="pk-x" aria-label="إغلاق">✕</button></div>'; }
   // ---- hearing a reciter before choosing him ----
@@ -10607,6 +10654,12 @@ const EVENING_ADHKAR = [
       }
     });
   }
+  // the first time: straight to choosing the surahs
+  function plStart(){
+    pl.lists = pl.lists.filter(function(x){ return x.s.length; });
+    if (pl.lists.length){ plHome(); return; }
+    var L = { id: "p" + Date.now().toString(36), n: "قايمتي", s: [], r: false }; pl.lists.push(L); plAdd(L.id);
+  }
   function plSheet(id, at){
     var L = plGet(id); if (!L){ plHome(); return; }
     var rows = L.s.map(function(n, i){
@@ -10658,8 +10711,8 @@ const EVENING_ADHKAR = [
   function plAdd(id){
     var L = plGet(id), got = [], h = "";
     for (var n = 1; n <= 114; n++) h += '<button type="button" class="pl-s" data-pls="' + n + '" data-n="' + pkPlain(surahName(n)) + '"><i>' + toArabicIndic(n) + '</i><b>' + surahName(n) + '</b><em></em></button>';
-    var s = pkOpen(pkHead("اختار السور بالترتيب") + '<input type="search" class="pk-q" placeholder="دوّر على سورة…" autocomplete="off"><div class="pk-list pl-grid">' + h + '</div><button type="button" class="btn primary pl-new" disabled>اختار سورة</button>', "pl-sheet");
-    var go = s.querySelector(".pl-new"), q = s.querySelector(".pk-q");
+    var s = pkOpen(pkHead("اختار السور بالترتيب") + '<input type="search" class="pk-q" placeholder="دوّر على سورة…" autocomplete="off"><div class="pk-list pl-grid">' + h + '</div><div class="pl-end"><button type="button" class="btn primary pl-new" data-now disabled>اختار سورة</button><button type="button" class="btn ghost pl-new" disabled>ضيف بس</button></div>', "pl-sheet");
+    var go = s.querySelector("[data-now]"), q = s.querySelector(".pk-q");
     q.addEventListener("input", function(){ var v = pkPlain(q.value).trim(); [].forEach.call(s.querySelectorAll(".pl-s"), function(b){ b.hidden = !!v && b.getAttribute("data-n").indexOf(v) === -1; }); });
     s.addEventListener("click", function(e){
       var b = e.target.closest("[data-pls]");
@@ -10667,8 +10720,8 @@ const EVENING_ADHKAR = [
         var n = +b.getAttribute("data-pls"), at = got.indexOf(n);
         if (at === -1) got.push(n); else got.splice(at, 1);
         [].forEach.call(s.querySelectorAll(".pl-s"), function(x){ var k = got.indexOf(+x.getAttribute("data-pls")); x.classList.toggle("on", k !== -1); x.querySelector("em").textContent = k === -1 ? "" : toArabicIndic(k + 1); });
-        go.disabled = !got.length; go.textContent = got.length ? "ضيف " + plCount(got.length) : "اختار سورة";
-      } else if (e.target.closest(".pl-new") && got.length){ L.s = L.s.concat(got); plSave(); plSheet(id); }
+        [].forEach.call(s.querySelectorAll(".pl-new"), function(x){ x.disabled = !got.length; }); go.textContent = got.length ? "▶ شغّل " + plCount(got.length) : "اختار سورة";
+      } else if (e.target.closest(".pl-new") && got.length){ var from = L.s.length; L.s = L.s.concat(got); plSave(); if (e.target.closest("[data-now]")) plPlay(id, from); plSheet(id); }
     });
   }
   // ---- the ways in: the home's «المصحف» tab and the list of the surahs ----
@@ -10676,12 +10729,391 @@ const EVENING_ADHKAR = [
     var mk = function(){
       var b = document.createElement("button"); b.type = "button"; b.className = "pl-card";
       b.innerHTML = '<span class="pk-av">♪</span><span class="pk-tx"><b>قوائم التشغيل</b><small>اختار سور تشتغل ورا بعض</small></span><span class="pl-go">‹</span>';
-      b.addEventListener("click", plHome); return b;
+      b.addEventListener("click", plStart); return b;
     };
     var hero = document.querySelector("#view-home .qt-hero"), box = document.getElementById("surahFilterRow");
     if (hero){ var a = mk(); a.setAttribute("data-ht", "quran"); a.setAttribute("data-at", "quran");   // (data-at: the tabs of Athar)
       hero.insertAdjacentElement("afterend", a); }
     if (box) box.insertAdjacentElement("beforebegin", mk());
+  })();
+
+  // ---------------- one clean screen for an ayah: its tafsir, why it came down, the meanings of its words ----------------
+  // Opened from the ayah's menu. The tafsirs come through TafsirRepository (kept on the phone once read).
+  // «سبب النزول»: «صحيح أسباب النزول» (إبراهيم محمد العلي), narrations word for word, in hadith/asbab.json. Most ayahs have
+  // no particular cause, and the screen says so. «معاني الكلمات»: «الميسر في غريب القرآن».
+  var TF_FILES = "wirdi-tafsir-files";
+  function tfFile(url){   // from the phone when it was read before, else from the net and kept
+    var net = function(c){ return fetch(url).then(function(r){ if (!r.ok) throw new Error("http " + r.status); if (c) try { c.put(url, r.clone()); } catch(e){} return r.json(); }); };
+    return (window.caches ? caches.open(TF_FILES) : Promise.resolve(null)).catch(function(){ return null; }).then(function(c){
+      if (!c) return net(null);
+      return c.match(url).then(function(hit){ return hit ? hit.json() : net(c); });
+    });
+  }
+  TafsirRepository.resources.push({ id: 14, name: "تفسير ابن كثير", src: "عبر Quran.com" });
+  (function(){ var o = document.createElement("option"); o.value = "14"; o.textContent = "تفسير ابن كثير"; document.getElementById("tafsirSelect").appendChild(o); if (loadJSON(STORE_TAFSIR_RES, "") === 14) TafsirRepository.current = 14; })();
+  var TF_SHORT = { mukhtasar: "المختصر", 16: "الميسر", 91: "السعدي", 14: "ابن كثير" };
+  var tf = { s: 1, a: 1, tab: "t", ask: 0, big: loadJSON("wirdi4-tafsir-size", 1), asbab: null };
+  // the reading font of the tafsir, the narrations and the hadiths' explanations: [name, family, size, line height] (all already in the app)
+  var TF_FONTS = [["كتاب", '"Scheherazade New","Amiri",serif', 1.42, 1.95], ["أميري", '"Amiri",serif', 1.24, 2.05], ["بسيط", "inherit", 1.02, 2.1]];
+  tf.font = loadJSON("wirdi4-tafsir-font", 0); if (!TF_FONTS[tf.font]) tf.font = 0;
+  function tfLook(){ var f = TF_FONTS[tf.font], st = document.documentElement.style; st.setProperty("--read-font", f[1]); st.setProperty("--read-size", Math.round(f[2] * tf.big * 100) / 100 + "rem"); st.setProperty("--read-line", f[3]); }
+  tfLook();
+  // the text in paragraphs; the Quran's words inside it (﴿…﴾ or {…}) in their own colour
+  function tfParas(text, mark){
+    return String(text).split(/\n+/).map(function(p){ return p.trim(); }).filter(Boolean).map(function(p){
+      var h = pkEsc(p).replace(/﴿[^﴾]*﴾|\{[^}]*\}|«[^»]*»/g, function(m){ return '<span class="tf-q">' + m + '</span>'; });
+      return '<p>' + (mark ? tfMark(h) : h) + '</p>';
+    }).join("");
+  }
+  // the words «فنزلت…», «فأنزل الله…» in a narration: where it says what came down and about whom
+  function tfMark(h){
+    var D = "[\\u064B-\\u065F\\u0670\\u0640]*", w = function(t){ return t.split("").map(function(c){ return (c === "أ" ? "[أا]" : c) + D; }).join(""); };
+    var re = new RegExp("(^|[\\s،.:(>])((?:[فو]" + D + ")?(?:" + w("أنزلت") + "|" + w("نزلت") + "|" + w("أنزل") + "|" + w("نزل") + ")(?=[\\s،.:])[^.،:<{﴿«\\n]{0,70})", "g");
+    return h.replace(re, "$1<mark>$2</mark>");
+  }
+  function tfSource(t){ return '<div class="tf-src">' + pkEsc(t) + '</div>'; }
+  function tfOpen(s, a, tab){
+    tf.s = s; tf.a = a; if (tab) tf.tab = tab;
+    var o = document.getElementById("pkSheet");
+    if (!o || !o.classList.contains("tf-sheet")){
+      o = pkOpen('<div class="pk-head tf-head"><button type="button" class="tf-mv" data-tf="prev" aria-label="الآية السابقة">›</button><b></b><button type="button" class="tf-mv" data-tf="next" aria-label="الآية التالية">‹</button><button type="button" class="pk-x" aria-label="إغلاق">✕</button></div>' +
+        '<div class="tf-body"><div class="tf-ayah"></div><div class="tf-tabs" role="tablist"><button type="button" data-tft="t">التفسير</button><button type="button" data-tft="n">سبب النزول</button><button type="button" data-tft="w">معاني الكلمات</button></div><div class="tf-books"></div><div class="tf-text"></div></div>' +
+        '<div class="tf-foot"><button type="button" data-tf="play">▶ اسمعها</button><button type="button" data-tf="share">↗ مشاركة</button><button type="button" data-tf="font" aria-label="نوع الخط"></button><button type="button" data-tf="small" aria-label="صغّر الخط">−</button><button type="button" data-tf="big" aria-label="كبّر الخط">＋</button></div>', "tf-sheet");
+      o.addEventListener("click", tfClick);
+    }
+    tfRender();
+  }
+  function tfStep(d){
+    var s = tf.s, a = tf.a + d;
+    if (a < 1){ if (s === 1) return; s--; a = ayahCount(s); } else if (a > ayahCount(s)){ if (s === 114) return; s++; a = 1; }
+    ayahSheetCtx = { surah: s, ayah: a, verseKey: s + ":" + a };
+    tfOpen(s, a);
+  }
+  function tfClick(e){
+    var t = e.target.closest("[data-tft]"), b = e.target.closest("[data-tfb]"), x = e.target.closest("[data-tf]");
+    if (t){ tf.tab = t.getAttribute("data-tft"); tfRender(); }
+    else if (b){ var v = b.getAttribute("data-tfb"); TafsirRepository.current = isNaN(+v) ? v : +v; saveJSON(STORE_TAFSIR_RES, TafsirRepository.current); document.getElementById("tafsirSelect").value = v; tfRender(); }
+    else if (x){
+      var k = x.getAttribute("data-tf");
+      if (k === "prev") tfStep(-1); else if (k === "next") tfStep(1); else if (k === "again") tfRender();
+      else if (k === "play"){ var s = tf.s, a = tf.a; pkClose(); startQueue(s, a); }
+      else if (k === "share"){ var tx = document.querySelector(".tf-text"); shareSheet(ayahShareText(tf.s, tf.a).replace(/\n[^\n]*$/, "") + "\n\n" + (tf.shown || tx.textContent) + "\n\nتطبيق وردي"); }
+      else if (k === "font"){ tf.font = (tf.font + 1) % TF_FONTS.length; saveJSON("wirdi4-tafsir-font", tf.font); tfLook(); x.textContent = "خط: " + TF_FONTS[tf.font][0]; }
+      else { tf.big = Math.max(0.85, Math.min(1.6, Math.round((tf.big + (k === "big" ? 0.15 : -0.15)) * 100) / 100)); saveJSON("wirdi4-tafsir-size", tf.big); tfLook(); }
+    }
+  }
+  function tfRender(){
+    var o = document.querySelector(".tf-sheet"); if (!o) return;
+    var s = tf.s, a = tf.a, key = s + ":" + a, ask = ++tf.ask, box = o.querySelector(".tf-text"), books = o.querySelector(".tf-books");
+    o.querySelector(".tf-head b").textContent = "سورة " + surahName(s) + " • آية " + toArabicIndic(a);
+    o.querySelector('[data-tf="prev"]').disabled = s === 1 && a === 1; o.querySelector('[data-tf="next"]').disabled = s === 114 && a === 6;
+    o.querySelector(".tf-ayah").textContent = ayahPlainText(s, a) + " ﴿" + toArabicIndic(a) + "﴾";
+    [].forEach.call(o.querySelectorAll("[data-tft]"), function(b){ var on = b.getAttribute("data-tft") === tf.tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    books.hidden = tf.tab !== "t";
+    books.innerHTML = TafsirRepository.resources.map(function(r){ return '<button type="button" data-tfb="' + r.id + '"' + (r.id === TafsirRepository.current ? ' class="on"' : '') + '>' + TF_SHORT[r.id] + '</button>'; }).join("");
+    o.querySelector(".tf-body").scrollTop = 0;
+    o.querySelector('[data-tf="font"]').textContent = "خط: " + TF_FONTS[tf.font][0];
+    box.innerHTML = '<div class="tf-wait">بيتحمّل…</div>'; tf.shown = "";
+    var put = function(html, plain){ if (ask !== tf.ask || !document.contains(box)) return; box.innerHTML = html; tf.shown = plain || ""; };
+    var fail = function(){ put('<div class="tf-none">محتاج إنترنت أول مرة بس، وبعدها بيتحفظ على موبايلك.<br><button type="button" class="btn ghost" data-tf="again">جرّب تاني</button></div>'); };
+    if (tf.tab === "t"){
+      var id = TafsirRepository.current, r = TafsirRepository.resources.filter(function(x){ return x.id === id; })[0];
+      TafsirRepository.get(id, key).then(function(t){ put(tfParas(t) + tfSource(r.name + " • " + r.src), t + "\n— " + r.name); }).catch(fail);
+    } else if (tf.tab === "n"){
+      tfFile("hadith/asbab.json").then(function(d){
+        var got = d.m[key], rev = SURAHS[s - 1][2];
+        if (!got){ put('<div class="tf-none"><b>الآية دي مالهاش سبب نزول خاص في الكتاب</b><br>ومش كل آية ليها سبب: أغلب القرآن نزل ابتداءً هدايةً للناس، من غير حادثة معيّنة.<br>سورة ' + surahName(s) + ' ' + rev + '.</div>' + tfSource("المصدر: «صحيح أسباب النزول» — إبراهيم محمد العلي")); return; }
+        var h = "", plain = [];
+        got.forEach(function(i){
+          var R = d.r[i], y = R[1];
+          h += '<div class="tf-for">' + (y.length > 1 ? "الآيات " + toArabicIndic(y[0]) + " – " + toArabicIndic(y[y.length - 1]) : "الآية " + toArabicIndic(y[0])) + ' من سورة ' + surahName(s) + ' (' + rev + ')</div>';
+          R[2].forEach(function(t, n){ h += '<div class="tf-riw">' + (R[2].length > 1 ? '<i>رواية ' + toArabicIndic(n + 1) + '</i>' : '') + tfParas(t, true) + '</div>'; plain.push(t); });
+        });
+        put(h + tfSource("المصدر: «صحيح أسباب النزول» — إبراهيم محمد العلي"), "سبب النزول:\n" + plain.join("\n\n"));
+      }).catch(fail);
+    } else {
+      tfFile("https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/al-muyassar-fi-al-gharib/" + s + "/" + a + ".json").then(function(j){
+        var li = String(j.text).split(/\n+/).filter(function(x){ return x.trim(); }).map(function(x){ var m = x.match(/^﴿([^﴾]*)﴾\s*:?\s*(.*)$/); return m ? '<div class="tf-w"><b>' + pkEsc(m[1]) + '</b><span>' + pkEsc(m[2]) + '</span></div>' : '<p>' + pkEsc(x) + '</p>'; }).join("");
+        put(li + tfSource("الميسّر في غريب القرآن"), j.text);
+      }).catch(function(e){ if (/http 40/.test(e && e.message)) put('<div class="tf-none">كلمات الآية دي واضحة — مفيش كلمات غريبة ليها شرح في الكتاب.</div>'); else fail(); });
+    }
+  }
+  (function(){
+    var b = document.getElementById("actTafsir"), n = document.createElement("button");
+    b.addEventListener("click", function(e){ e.stopImmediatePropagation(); if (!ayahSheetCtx) return; var c = ayahSheetCtx; closeAyahSheet(); tfOpen(c.surah, c.ayah, "t"); }, true);
+    n.type = "button"; n.className = "ayah-act"; n.id = "actNuzul"; n.textContent = "📜 سبب النزول";
+    n.addEventListener("click", function(){ if (!ayahSheetCtx) return; var c = ayahSheetCtx; closeAyahSheet(); tfOpen(c.surah, c.ayah, "n"); });
+    b.insertAdjacentElement("afterend", n);
+  })();
+
+  // ---------------- the hadith library: every hadith with its explanation, a plan to memorise them, and exams ----------------
+  // Texts word for word from «موسوعة الأحاديث النبوية» (HadeethEnc.com, free to keep inside apps with its name shown),
+  // packed by D:\hadith-data\pack3.py: hadith/index.json (titles, topics, narrators, sources) and parts of 60 hadiths,
+  // each kept on the phone once opened. «حصن المسلم»: hadith/hisn.json.
+  var HB_KEY = "wirdi4-hadith", HB_V = "?v=2", HB_STEPS = [1, 3, 7, 14, 30, 60];   // days until each review
+  var hb = { ix: null, stack: [], me: loadJSON(HB_KEY, null) || {} };
+  hb.me.fav = hb.me.fav || []; hb.me.mem = hb.me.mem || {}; hb.me.ex = hb.me.ex || { n: 0, ok: 0 };
+  function hbSave(){ saveJSON(HB_KEY, hb.me); }
+  function hbIndex(){ return hb.ix ? Promise.resolve(hb.ix) : tfFile("hadith/index.json" + HB_V).then(function(d){ d.at = {}; d.i.forEach(function(id, k){ d.at[id] = k; }); hb.ix = d; return d; }); }
+  function hbGet(k){ return tfFile("hadith/" + Math.floor(k / hb.ix.n) + ".json" + HB_V).then(function(p){ return p[k % hb.ix.n]; }); }
+  function hbNum(n){ return n === 1 ? "حديث واحد" : n === 2 ? "حديثين" : toArabicIndic(n) + (n % 100 >= 3 && n % 100 <= 10 ? " أحاديث" : " حديث"); }
+  function hbDay(add){ var d = new Date(); d.setDate(d.getDate() + (add || 0)); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function hbMix(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function hbCore(h){ var m = h[0].match(/«([^»]+)»/); return m ? m[1].trim() : h[0]; }
+  function hbRawi(k){ var r = hb.ix.r[k]; return r < 0 ? "" : hb.ix.R[r]; }
+  // ---- the screen: one sheet, its pages in a stack («→» and the phone's back go one page back) ----
+  function hbShow(title, html, on){
+    var o = document.querySelector("#pkSheet.hb-sheet");
+    if (!o){
+      o = pkOpen('<div class="pk-head"><button type="button" class="pl-back" data-hb-back aria-label="رجوع">→</button><b></b><button type="button" class="pk-x" aria-label="إغلاق">✕</button></div><div class="hb-body"></div>', "hb-sheet");
+      o.addEventListener("click", function(e){ if (e.target.closest("[data-hb-back]")){ if (!hbBack()) pkClose(); return; } if (hb.on) hb.on(e); });
+      o.__back = hbBack; o.__closed = function(){ hb.stack = []; hb.on = null; };
+    }
+    o.querySelector(".pk-head b").textContent = title; o.querySelector("[data-hb-back]").hidden = hb.stack.length < 2;
+    var b = o.querySelector(".hb-body"); b.innerHTML = html; b.scrollTop = 0; hb.on = on || null;
+    return b;
+  }
+  function hbGo(page){ hb.stack.push({ page: page, top: 0 }); if (hb.stack.length > 1){ var b = document.querySelector(".hb-body"); if (b) hb.stack[hb.stack.length - 2].top = b.scrollTop; } hbRun(page); }
+  function hbBack(){ if (hb.stack.length < 2) return false; hb.stack.pop(); var s = hb.stack[hb.stack.length - 1]; hbRun(s.page, s.top); return true; }
+  function hbRun(page, top){
+    var s = hb.stack[hb.stack.length - 1];
+    if (!hb.ix) hbShow("الأحاديث", '<div class="tf-wait">بيتحمّل…</div>');
+    hbIndex().then(function(){ if (hb.stack[hb.stack.length - 1] !== s) return; page(); var b = document.querySelector(".hb-body"); if (b && top) b.scrollTop = top; }).catch(function(e){ if (window.console) console.warn(e); hbFail(page); });
+  }
+  function hbFail(page){ hbShow("الأحاديث", '<div class="tf-none">محتاج إنترنت أول مرة بس، وبعدها بيتحفظ على موبايلك.<br><button type="button" class="btn ghost" data-hb-again>جرّب تاني</button></div>', function(e){ if (e.target.closest("[data-hb-again]")) hbRun(page); }); }
+  function hbOpen(page){ pkClose(); hb.stack = []; hbGo(page || hbHome); }
+  var HB_SRC = '<div class="tf-src">النصوص والشروح من «موسوعة الأحاديث النبوية» HadeethEnc.com</div>';
+  // ---- the first page ----
+  function hbHome(){
+    var d = hb.ix, short = []; d.l.forEach(function(l, k){ if (l && d.r[k] >= 0) short.push(k); });
+    var today = short[Math.floor(Date.now() / 86400000) * 7 % short.length], due = hbDue().length;
+    var b = hbShow("الأحاديث النبوية", '<input type="search" class="pk-q" placeholder="دوّر في ' + toArabicIndic(d.t.length) + ' حديث…" autocomplete="off"><div class="hb-found" hidden></div><div class="hb-main">' +
+      '<button type="button" class="hb-today" data-hk="' + today + '"><small>حديث اليوم</small><span>' + pkEsc(d.t[today]) + '</span><em>' + pkEsc(hbRawi(today)) + '</em></button>' +
+      '<div class="hb-acts"><button type="button" data-hbp="plan"><i>🧠</i><b>خطة الحفظ</b><small>' + (hb.me.plan ? (due ? hbNum(due) + " للمراجعة" : "كمّل خطتك") : "احفظ حديث كل يوم") + '</small></button>' +
+      '<button type="button" data-hbp="exam"><i>📝</i><b>امتحان</b><small>الراوي والمصدر والمعنى</small></button><button type="button" data-hbp="fav"><i>⭐</i><b>المفضلة</b><small>' + (hb.me.fav.length ? hbNum(hb.me.fav.length) : "لسه فاضية") + '</small></button></div>' +
+      '<div class="hb-topics">' + d.c.map(function(c, i){ return '<button type="button" data-hbc="' + i + '"><i>' + c[1] + '</i><b>' + c[0] + '</b><small>' + hbNum(c[2].length) + '</small></button>'; }).join("") + '</div>' + HB_SRC + '</div>', function(e){
+        var c = e.target.closest("[data-hbc]"), p = e.target.closest("[data-hbp]");
+        if (hbRowTap(e)) return;
+        if (c){ var C = d.c[+c.getAttribute("data-hbc")]; hbGo(function(){ hbList(C[0], C[2]); }); }
+        else if (p){ var k = p.getAttribute("data-hbp"); hbGo(k === "plan" ? hbPlan : k === "exam" ? hbExamSet : function(){ hbList("المفضلة", hb.me.fav.map(function(id){ return d.at[id]; }).filter(function(x){ return x >= 0; })); }); }
+      });
+    var q = b.querySelector(".pk-q"), f = b.querySelector(".hb-found"), m = b.querySelector(".hb-main"), T = 0;
+    if (hb.q){ q.value = hb.q; find(); }
+    q.addEventListener("input", function(){ clearTimeout(T); T = setTimeout(find, 180); });
+    function find(){
+      var v = pkPlain(q.value).trim(); hb.q = q.value; f.hidden = !v; m.hidden = !!v; if (!v) return;
+      if (!d.p) d.p = d.t.map(pkPlain);
+      var w = v.split(/\s+/), got = []; d.p.forEach(function(t, k){ if (w.every(function(x){ return t.indexOf(x) !== -1; })) got.push(k); });
+      f.innerHTML = '<p class="hb-n">' + (got.length ? hbNum(got.length) + (got.length > 100 ? " — دول أول ١٠٠" : "") : "مالقيتش — جرّب كلمة تانية من الحديث") + '</p>' + hbRows(got.slice(0, 100));
+    }
+  }
+  function hbRows(ks){ return ks.map(function(k){ var id = hb.ix.i[k], a = hb.ix.a[k], r = hbRawi(k), s = [r, a >= 0 ? hb.ix.A[a] : ""].filter(Boolean).join(" • "); return '<button type="button" class="hb-row" data-hk="' + k + '"><span>' + pkEsc(hb.ix.t[k]) + '</span>' + (s || hb.me.mem[id] ? '<small>' + (hb.me.mem[id] ? "🧠 " : "") + pkEsc(s) + '</small>' : '') + '</button>'; }).join(""); }
+  function hbRowTap(e){ var r = e.target.closest("[data-hk]"); if (!r) return false; var k = +r.getAttribute("data-hk"); hbGo(function(){ hbOne(k); }); return true; }
+  function hbList(title, ks){
+    var n = 60, b = hbShow(title, '<p class="hb-n">' + (ks.length ? hbNum(ks.length) : "دوس ⭐ جوه أي حديث وهتلاقيه هنا") + '</p><div class="hb-rows">' + hbRows(ks.slice(0, n)) + '</div>' + (ks.length > n ? '<button type="button" class="btn ghost block" data-hb-more>كمان</button>' : '') + HB_SRC, function(e){
+      if (hbRowTap(e)) return;
+      var m = e.target.closest("[data-hb-more]"); if (!m) return;
+      b.querySelector(".hb-rows").insertAdjacentHTML("beforeend", hbRows(ks.slice(n, n + 60))); n += 60; if (n >= ks.length) m.remove();
+    });
+  }
+  // ---- one hadith ----
+  function hbFacts(k, h){ var r = hbRawi(k); return '<div class="hb-facts">' + (r ? '<span><small>الراوي</small>' + pkEsc(r) + '</span>' : '') + '<span><small>مين أخرجه</small>' + pkEsc(h[1]) + '</span><span><small>الدرجة</small>' + pkEsc(h[2]) + '</span></div>'; }
+  function hbOne(k){
+    var s = hb.stack[hb.stack.length - 1]; hbShow("الحديث", '<div class="tf-wait">بيتحمّل…</div>');
+    hbGet(k).then(function(h){
+      if (hb.stack[hb.stack.length - 1] !== s) return;
+      var id = hb.ix.i[k], fav = function(){ return hb.me.fav.indexOf(id) !== -1; };
+      hbShow("الحديث", '<div class="hb-text">' + tfParas(h[0]) + '</div>' + hbFacts(k, h) +
+        '<div class="hb-btns"><button type="button" class="btn primary" data-ho="mem">🧠 احفظه</button><button type="button" class="btn ghost" data-ho="fav">' + (fav() ? "★ في المفضلة" : "☆ المفضلة") + '</button><button type="button" class="btn ghost" data-ho="share">↗ مشاركة</button></div>' +
+        '<h4>الشرح</h4><div class="hb-exp">' + tfParas(h[3]) + '</div>' +
+        (h[5].length ? '<h4>معاني الكلمات</h4>' + h[5].map(function(w){ return '<div class="tf-w"><b>' + pkEsc(w[0]) + '</b><span>' + pkEsc(w[1]) + '</span></div>'; }).join("") : '') +
+        (h[4].length ? '<h4>من فوائد الحديث</h4><ul class="hb-hints">' + h[4].map(function(x){ return '<li>' + pkEsc(x) + '</li>'; }).join("") + '</ul>' : '') + HB_SRC, function(e){
+          var b = e.target.closest("[data-ho]"); if (!b) return; var a = b.getAttribute("data-ho");
+          if (a === "fav"){ if (fav()) hb.me.fav.splice(hb.me.fav.indexOf(id), 1); else hb.me.fav.push(id); hbSave(); b.textContent = fav() ? "★ في المفضلة" : "☆ المفضلة"; }
+          else if (a === "share") shareSheet(h[0] + "\n— " + h[1] + " (" + h[2] + ")\n\nالشرح:\n" + h[3] + "\n\nالمصدر: موسوعة الأحاديث النبوية\nتطبيق وردي");
+          else hbGo(function(){ hbLearn(k); });
+        });
+    }).catch(function(){ hbFail(function(){ hbOne(k); }); });
+  }
+  // ---- memorising: the plan (new hadiths each day, and each one comes back after 1, 3, 7, 14, 30, 60 days) ----
+  function hbDue(){ var t = hbDay(); return Object.keys(hb.me.mem).filter(function(id){ return hb.me.mem[id].d <= t; }).sort(function(a, b){ return hb.me.mem[a].d < hb.me.mem[b].d ? -1 : 1; }); }
+  function hbPool(c){ var d = hb.ix, ks = c === "easy" ? d.t.map(function(x, k){ return k; }).filter(function(k){ return d.l[k] && d.l[k] < 80; }) : c === "fav" ? hb.me.fav.map(function(id){ return d.at[id]; }) : d.c[+c][2]; return ks.filter(function(k){ return c === "fav" ? k >= 0 : d.l[k] && d.r[k] >= 0; }); }
+  function hbNew(){
+    var p = hb.me.plan; if (!p) return [];
+    var left = p.n - Object.keys(hb.me.mem).filter(function(id){ return hb.me.mem[id].s === hbDay(); }).length; if (left <= 0) return [];
+    return hbPool(p.c).filter(function(k){ return !hb.me.mem[hb.ix.i[k]]; }).slice(0, left);
+  }
+  function hbPlan(){
+    if (!hb.me.plan){ hbPlanSet(); return; }
+    var d = hb.ix, p = hb.me.plan, due = hbDue(), fresh = hbNew(), all = Object.keys(hb.me.mem), firm = all.filter(function(id){ return hb.me.mem[id].b >= 4; }).length, pool = hbPool(p.c), done = pool.filter(function(k){ return hb.me.mem[d.i[k]]; }).length;
+    hbShow("خطة الحفظ", '<div class="hb-plan"><div class="hb-st"><span><b>' + toArabicIndic(all.length) + '</b><small>حفظتهم</small></span><span><b>' + toArabicIndic(firm) + '</b><small>ثابتين</small></span><span><b>' + toArabicIndic(due.length) + '</b><small>للمراجعة</small></span></div>' +
+      '<div class="hb-bar"><i style="width:' + Math.min(100, Math.round(done / Math.max(1, pool.length) * 100)) + '%"></i></div><p class="hb-n">' + (p.c === "easy" ? "أحاديث قصيرة" : p.c === "fav" ? "المفضلة" : d.c[+p.c][0]) + ' • ' + toArabicIndic(done) + ' من ' + toArabicIndic(pool.length) + ' • ' + (p.n === 1 ? "حديث كل يوم" : toArabicIndic(p.n) + " كل يوم") + '</p></div>' +
+      (due.length ? '<h4>راجعهم النهارده</h4>' + hbRows(due.slice(0, 20).map(function(id){ return d.at[id]; })).replace(/data-hk/g, "data-hl") : '') +
+      (fresh.length ? '<h4>حفظ النهارده</h4>' + hbRows(fresh).replace(/data-hk/g, "data-hl") : '') +
+      (!due.length && !fresh.length ? '<div class="tf-none"><b>خلصت النهارده، ما شاء الله 🤍</b><br>' + (done >= pool.length ? "وخلصت الموضوع كله — اختار موضوع جديد." : "ميعادنا بكرة إن شاء الله.") + '</div>' : '') +
+      '<div class="hb-btns"><button type="button" class="btn ghost" data-hp="exam"' + (all.length < 4 ? ' disabled' : '') + '>📝 امتحنّي في اللي حفظته</button><button type="button" class="btn ghost" data-hp="set">غيّر الخطة</button></div>' + (all.length < 4 ? '<p class="hb-n">الامتحان في محفوظك بيفتح بعد ٤ أحاديث.</p>' : ''), function(e){
+        var l = e.target.closest("[data-hl]"), b = e.target.closest("[data-hp]");
+        if (l){ var k = +l.getAttribute("data-hl"); hbGo(function(){ hbLearn(k); }); }
+        else if (b){ if (b.getAttribute("data-hp") === "set") hbGo(hbPlanSet); else { var ks = Object.keys(hb.me.mem).map(function(id){ return d.at[id]; }).filter(function(x){ return x >= 0; }); hbGo(function(){ hbExam(ks, 10); }); } }
+      });
+  }
+  function hbPlanSet(){
+    var p = hb.me.plan || { c: "easy", n: 1 }, c = p.c, n = p.n;
+    var ch = [["easy", "✨ قصيرة وسهلة"]].concat(hb.me.fav.length ? [["fav", "⭐ المفضلة"]] : []).concat(hb.ix.c.map(function(x, i){ return [String(i), x[1] + " " + x[0]]; }).filter(function(x){ return hbPool(x[0]).length >= 5; }));
+    var b = hbShow("خطة الحفظ", '<h4>عايز تحفظ إيه؟</h4><div class="hb-chips" data-g="c">' + ch.map(function(x){ return '<button type="button" data-v="' + x[0] + '">' + x[1] + ' <small>' + toArabicIndic(hbPool(x[0]).length) + '</small></button>'; }).join("") + '</div>' +
+      '<h4>كام حديث كل يوم؟</h4><div class="hb-chips" data-g="n">' + [1, 2, 3, 5].map(function(x){ return '<button type="button" data-v="' + x + '">' + toArabicIndic(x) + '</button>'; }).join("") + '</div>' +
+      '<p class="hb-n">كل حديث هيرجعلك للمراجعة بعد يوم، و٣ أيام، وأسبوع، وأسبوعين، وشهر، وشهرين — عشان يثبت. واللي حفظته قبل كده مابيضيعش لو غيّرت الخطة.</p><button type="button" class="btn primary block" data-hb-start>ابدأ</button>', function(e){
+        var v = e.target.closest("[data-v]");
+        if (v){ if (v.parentNode.getAttribute("data-g") === "c") c = v.getAttribute("data-v"); else n = +v.getAttribute("data-v"); mark(); }
+        else if (e.target.closest("[data-hb-start]")){ hb.me.plan = { c: c, n: n }; hbSave(); if (hb.stack.length > 1 && hb.stack[hb.stack.length - 2].page === hbPlan) hbBack(); else hbPlan(); }
+      });
+    function mark(){ [].forEach.call(b.querySelectorAll("[data-v]"), function(x){ x.classList.toggle("on", x.getAttribute("data-v") === (x.parentNode.getAttribute("data-g") === "c" ? c : String(n))); }); }
+    mark();
+  }
+  // memorising one hadith: read it, hide more of its words each time, then say it with its narrator and source
+  function hbLearn(k){
+    var s = hb.stack[hb.stack.length - 1]; hbShow("احفظ الحديث", '<div class="tf-wait">بيتحمّل…</div>');
+    hbGet(k).then(function(h){
+      if (hb.stack[hb.stack.length - 1] !== s) return;
+      var id = hb.ix.i[k], step = 0, words = hbCore(h).split(/\s+/), order = hbMix(words.map(function(w, i){ return i; })), r = hbRawi(k), M = hb.me.mem[id];
+      var STEP = ["اقراه بصوتك ٣ مرات", "خبّينا شوية كلمات — كمّلها من دماغك", "خبّينا أكتر من النص", "سمّعه كله غيب، ومعاه الراوي"];
+      var b = hbShow(M ? "مراجعة" : "احفظ الحديث", '<div class="hb-dots"><i></i><i></i><i></i><i></i></div><p class="hb-step"></p><div class="hb-text hb-words"></div><div class="hb-facts hb-ask"></div><div class="hb-btns"></div>', function(e){
+        var w = e.target.closest(".hid"), a = e.target.closest("[data-hq]");
+        if (w){ w.classList.remove("hid"); return; }
+        if (!a) return; var q = a.getAttribute("data-hq");
+        if (q === "next"){ step++; draw(); } else if (q === "prev"){ step--; draw(); }
+        else if (q === "exp") hbGo(function(){ hbOne(k); });
+        else {
+          var m = hb.me.mem[id] || { b: 0, s: hbDay() }, early = hb.me.mem[id] && m.d > hbDay();   // (reviewed before its day: its next day stays)
+          if (q === "yes"){ if (!early){ m.d = hbDay(HB_STEPS[Math.min(m.b, HB_STEPS.length - 1)]); m.b++; } }
+          else { m.b = 0; m.d = hbDay(1); }
+          hb.me.mem[id] = m; hbSave(); markActivityToday();
+          showToast(q === "yes" ? "ما شاء الله 🤍 هنراجعه في ميعاده" : "ولا يهمك، هيرجعلك بكرة"); if (!hbBack()) hbPlan();
+        }
+      });
+      if (M) step = 3;
+      function draw(){
+        var hide = Math.round(words.length * [0, .35, .7, 1][step]);
+        b.querySelector(".hb-step").textContent = STEP[step] + (step ? " (دوس على أي كلمة تظهر)" : "");
+        [].forEach.call(b.querySelectorAll(".hb-dots i"), function(x, i){ x.classList.toggle("on", i <= step); });
+        b.querySelector(".hb-words").innerHTML = words.map(function(w, i){ return '<span' + (order.indexOf(i) < hide ? ' class="hid"' : '') + '>' + pkEsc(w) + '</span>'; }).join(" ");
+        b.querySelector(".hb-ask").innerHTML = (r ? '<span><small>الراوي</small><u' + (step > 1 ? ' class="hid"' : '') + '>' + pkEsc(r) + '</u></span>' : '') + '<span><small>مين أخرجه</small><u' + (step > 1 ? ' class="hid"' : '') + '>' + pkEsc(h[1]) + '</u></span>';
+        b.querySelector(".hb-btns").innerHTML = step < 3 ? '<button type="button" class="btn primary" data-hq="next">الخطوة اللي بعدها</button>' + (step ? '<button type="button" class="btn ghost" data-hq="prev">ارجع خطوة</button>' : '<button type="button" class="btn ghost" data-hq="exp">📖 الشرح</button>')
+          : '<button type="button" class="btn primary" data-hq="yes">✓ حافظه</button><button type="button" class="btn ghost" data-hq="no">لسه محتاج</button><button type="button" class="btn ghost" data-hq="prev">ارجع خطوة</button>';
+      }
+      draw();
+    }).catch(function(){ hbFail(function(){ hbLearn(k); }); });
+  }
+  // ---- exams: who narrated it, who recorded it, how it goes on, what a word means — made from the hadiths themselves ----
+  function hbExamSet(){
+    var d = hb.ix, mem = Object.keys(hb.me.mem).map(function(id){ return d.at[id]; }).filter(function(k){ return k >= 0; });
+    hbShow("امتحان الأحاديث", '<p class="hb-n">١٠ أسئلة: مين الراوي؟ مين أخرجه؟ كمّل الحديث، ومعنى الكلمة.' + (hb.me.ex.n ? '<br>جاوبت صح على ' + toArabicIndic(hb.me.ex.ok) + ' من ' + toArabicIndic(hb.me.ex.n) + ' سؤال لحد دلوقتي.' : '') + '</p><h4>امتحنّي في</h4><div class="hb-chips"><button type="button" data-v="all">🎲 من كل الأحاديث</button>' + (mem.length >= 4 ? '<button type="button" data-v="mem">🧠 اللي حفظته</button>' : '') +
+      d.c.map(function(c, i){ return [c, i]; }).filter(function(x){ return hbPool(String(x[1])).length >= 12; }).map(function(x){ return '<button type="button" data-v="' + x[1] + '">' + x[0][1] + ' ' + x[0][0] + '</button>'; }).join("") + '</div>', function(e){
+        var b = e.target.closest("[data-v]"); if (!b) return; var v = b.getAttribute("data-v");
+        var ks = v === "mem" ? mem : v === "all" ? d.t.map(function(x, k){ return k; }).filter(function(k){ return d.l[k] && d.r[k] >= 0; }) : hbPool(v);
+        hbGo(function(){ hbExam(ks, 10); });
+      });
+  }
+  function hbPick(list, right, n){ return hbMix(list.filter(function(x){ return x !== right; })).slice(0, n); }
+  // one question for the hadith k, or null when it has nothing sure to ask about
+  function hbAsk(k, h, kind){
+    var d = hb.ix, core = hbCore(h), w = core.split(/\s+/), o, r;
+    if (kind === "rawi" && d.rq.indexOf(d.r[k]) !== -1){
+      r = hbRawi(k); var tt = pkPlain(d.t[k]).slice(0, 28), also = d.t.map(function(x, i){ return pkPlain(x).slice(0, 28) === tt ? d.r[i] : -1; });   // (never offered: another companion who narrated the same words)
+      return { q: "مين الصحابي راوي الحديث ده؟", t: "«" + core + "»", a: r, o: hbPick(d.rq.slice(0, 26).filter(function(i){ return also.indexOf(i) === -1; }).map(function(i){ return d.R[i]; }), r, 3) };
+    }
+    if (kind === "src" && d.a[k] >= 0){ r = d.A[d.a[k]]; return { q: "مين أخرج الحديث ده؟", t: "«" + core + "»", a: r, o: hbPick(d.A, r, 3) }; }
+    if (kind === "end" && d.l[k] && w.length >= 6){
+      var c = Math.ceil(w.length / 2), end = w.slice(c).join(" "), n = w.length - c;
+      o = hbMix(d.t.map(function(x, i){ return i; }).filter(function(i){ return i !== k && d.l[i] && Math.abs(d.l[i] - d.l[k]) < 30; })).slice(0, 12).map(function(i){ return d.t[i].split(/\s+/); }).filter(function(x){ return x.length >= n + 2; }).slice(0, 3).map(function(x){ return x.slice(-n).join(" ").replace(/[\u064B-\u0652]/g, "").replace(/^[«"\s]+|[»".،\s]+$/g, ""); });
+      if (o.length < 3) return null;
+      return { q: "كمّل الحديث", t: "«" + w.slice(0, c).join(" ") + "…", a: end.replace(/[\u064B-\u0652]/g, "").replace(/^[«"\s]+|[»".،\s]+$/g, ""), o: o };   // (all four without vowels, so the form tells nothing)
+    }
+    if (kind === "word"){
+      var ws = h[5].filter(function(x){ return x[1].length < 90 && pkPlain(h[0]).indexOf(pkPlain(x[0]).trim()) !== -1; }), oth = hb.words || [];
+      if (!ws.length || oth.length < 8) return null;
+      var x = hbMix(ws)[0]; return { q: "إيه معنى «" + x[0].trim() + "» في الحديث ده؟", t: "«" + core + "»", a: x[1], o: hbPick(oth.filter(function(y){ return pkPlain(y[0]) !== pkPlain(x[0]) && !h[5].some(function(z){ return z[1] === y[1]; }); }).map(function(y){ return y[1]; }), x[1], 3) };
+    }
+    return null;
+  }
+  function hbExam(pool, n){
+    var s = hb.stack[hb.stack.length - 1], qs = [], i = 0, ok = 0, wrong = [];
+    hbShow("امتحان الأحاديث", '<div class="tf-wait">بنجهّز الأسئلة…</div>');
+    var ks = hbMix(pool), parts = {}, use = [];   // from a few parts only: less to fetch
+    ks.forEach(function(k){ var p = Math.floor(k / hb.ix.n); if (parts[p] || Object.keys(parts).length < 5){ parts[p] = 1; use.push(k); } });
+    use = use.slice(0, 40);
+    Promise.all(use.map(function(k){ return hbGet(k).then(function(h){ return [k, h]; }); })).then(function(hs){
+      if (hb.stack[hb.stack.length - 1] !== s) return;
+      hb.words = []; hs.forEach(function(x){ x[1][5].forEach(function(w){ if (w[1].length < 90) hb.words.push(w); }); });
+      var kinds = ["rawi", "end", "src", "word", "rawi", "end"], used = {};
+      for (var turn = 0; turn < 3 && qs.length < n; turn++) hs.forEach(function(x, j){
+        if (qs.length >= n) return;
+        for (var t = 0; t < kinds.length; t++){ var kd = kinds[(qs.length + t) % kinds.length]; if (used[x[0] + kd]) continue; var q = hbAsk(x[0], x[1], kd); if (q){ used[x[0] + kd] = 1; q.k = x[0]; q.h = x[1]; q.all = hbMix(q.o.concat(q.a)); qs.push(q); return; } }
+      });
+      if (!qs.length){ hbShow("امتحان الأحاديث", '<div class="tf-none">الموضوع ده مافيهوش أسئلة كفاية — جرّب موضوع تاني.</div>'); return; }
+      show();
+    }).catch(function(e){ if (window.console) console.warn(e); hbFail(function(){ hbExam(pool, n); }); });
+    function show(){
+      var q = qs[i], did = false;
+      var b = hbShow("سؤال " + toArabicIndic(i + 1) + " من " + toArabicIndic(qs.length), '<div class="hb-bar"><i style="width:' + Math.round(i / qs.length * 100) + '%"></i></div><h3 class="hb-q">' + pkEsc(q.q) + '</h3><div class="hb-text">' + pkEsc(q.t) + '</div><div class="hb-opts">' + q.all.map(function(o, j){ return '<button type="button" data-o="' + j + '">' + pkEsc(o) + '</button>'; }).join("") + '</div><div class="hb-after" hidden></div>', function(e){
+        var o = e.target.closest("[data-o]"), nx = e.target.closest("[data-nx]");
+        if (nx){ if (nx.getAttribute("data-nx") === "exp"){ hbGo(function(){ hbOne(q.k); }); return; } i++; if (i < qs.length) show(); else end(); return; }
+        if (!o || did) return; did = true;
+        var good = q.all[+o.getAttribute("data-o")] === q.a; hb.me.ex.n++; if (good){ ok++; hb.me.ex.ok++; } else wrong.push(q.k); hbSave();
+        [].forEach.call(b.querySelectorAll("[data-o]"), function(x){ var v = q.all[+x.getAttribute("data-o")]; x.disabled = true; if (v === q.a) x.classList.add("good"); else if (x === o) x.classList.add("bad"); });
+        var af = b.querySelector(".hb-after"); af.hidden = false;
+        af.innerHTML = '<p><b>' + (good ? "صح، بارك الله فيك 🤍" : "الإجابة الصح باللون الأخضر") + '</b></p>' + hbFacts(q.k, q.h) + '<div class="hb-btns"><button type="button" class="btn primary" data-nx="go">' + (i + 1 < qs.length ? "السؤال اللي بعده" : "شوف النتيجة") + '</button></div>';
+        af.scrollIntoView({ block: "nearest" });
+      });
+    }
+    function end(){
+      markActivityToday(); var p = ok / qs.length, uniq = wrong.filter(function(k, j){ return wrong.indexOf(k) === j; });
+      s.page = hbExamSet;   // back from a hadith comes to the exams, not to a new set of questions
+      hbShow("النتيجة", '<div class="hb-res"><b>' + toArabicIndic(ok) + ' من ' + toArabicIndic(qs.length) + '</b><p>' + (p === 1 ? "ممتاز! ما شاء الله 🤍" : p >= .7 ? "جميل جدًا، قربت توصل" : "بداية كويسة — راجع اللي تحت وجرّب تاني") + '</p></div>' + (uniq.length ? '<h4>راجع دول</h4>' + hbRows(uniq) : '') + '<div class="hb-btns"><button type="button" class="btn primary" data-re>امتحان جديد</button></div>', function(e){ if (hbRowTap(e)) return; if (e.target.closest("[data-re]")){ s.page = function(){ hbExam(pool, n); }; s.page(); } });
+    }
+  }
+  // ---- the ways in: a card on the home, more duas and more sunan on their screens ----
+  (function(){
+    var mom = document.getElementById("momCard") || document.getElementById("atharCard"), adh = document.querySelector('#view-home .home-sec-title[data-ht="adhkar"]');
+    var tile = function(ic, t, s, f){ var b = document.createElement("button"); b.type = "button"; b.className = "hx-t"; b.innerHTML = '<i>' + ic + '</i><span><b>' + t + '</b><small>' + s + '</small></span>'; b.addEventListener("click", f); return b; };
+    var row = document.createElement("div"); row.className = "hx-row"; row.id = "hxRow";
+    row.appendChild(tile("🎵", "قوائم التشغيل", "سور ورا بعض", plStart)); row.appendChild(tile("📜", "الأحاديث", "شرح وحفظ وامتحان", function(){ hbOpen(); }));
+    if (mom) mom.insertAdjacentElement("beforebegin", row);
+    if (adh){ var c = tile("📜", "الأحاديث النبوية", "شرح، وخطة حفظ، وامتحانات", function(){ hbOpen(); }); c.setAttribute("data-ht", "adhkar"); c.setAttribute("data-at", "adhkar"); c.classList.add("hx-w"); adh.insertAdjacentElement("beforebegin", c); }
+    var chips = function(el, kind, title){
+      if (!el) return;
+      hbIndex().then(function(d){
+        if (!document.contains(el)) return;
+        el.innerHTML = (title ? '<div class="hf-label" style="margin:14px 4px 8px;">' + title + '</div>' : '') + '<div class="hb-topics">' + d[kind].map(function(c, i){ return '<button type="button" data-i="' + i + '"><i>' + c[1] + '</i><b>' + c[0] + '</b><small>' + hbNum(c[2].length) + '</small></button>'; }).join("") + '</div>' + HB_SRC;
+        el.onclick = function(e){ var b = e.target.closest("[data-i]"); if (!b) return; e.stopPropagation(); var c = d[kind][+b.getAttribute("data-i")]; hbOpen(function(){ hbList(c[0], c[2]); }); };
+      }).catch(function(){ el.innerHTML = '<div class="tf-none">المزيد محتاج إنترنت أول مرة بس.</div>'; });
+    };
+    var rs = renderSunan; renderSunan = function(){
+      var r = rs.apply(this, arguments), box = document.getElementById("sunanBody"), el = document.createElement("div");
+      var st = box.querySelector(".tb-stats"); (st || box.firstElementChild).insertAdjacentElement("afterend", el); chips(el, "s", "سنن وآداب بشرحها"); return r;
+    };
+    var rd = renderDuas; renderDuas = function(){
+      var r = rd.apply(this, arguments), box = document.getElementById("duasBody"), ch = box.querySelector(".hf-chips");
+      [["hisn", "🏰 حصن المسلم"], ["nabawi", "📜 أدعية بشرحها"]].forEach(function(t){ ch.insertAdjacentHTML("beforeend", '<button class="hf-chip' + (duaTab === t[0] ? " on" : "") + '" data-dua="tab" data-v="' + t[0] + '">' + t[1] + '</button>'); });
+      if (duaTab !== "hisn" && duaTab !== "nabawi") return r;
+      while (ch.nextSibling) ch.nextSibling.remove();
+      var el = document.createElement("div"); box.appendChild(el);
+      if (duaTab === "nabawi") chips(el, "d", ""); else hisn(el);
+      return r;
+    };
+    function hisn(el){
+      el.innerHTML = '<div class="tf-wait">بيتحمّل…</div>';
+      tfFile("hadith/hisn.json" + HB_V).then(function(d){
+        if (!document.contains(el)) return;
+        el.innerHTML = '<input type="search" class="pk-q" placeholder="دوّر: السفر، المطر، المريض…" autocomplete="off">' + d.map(function(c, i){ return '<details class="hf-card sn-item" data-c="' + i + '"><summary><span>' + pkEsc(c[0]) + '</span><small>' + toArabicIndic(c[1].length) + '</small></summary><div></div></details>'; }).join("") + '<div class="tf-src">من كتاب «حصن المسلم» — سعيد بن علي بن وهف القحطاني</div>';
+        el.addEventListener("toggle", function(e){
+          var b = e.target.lastElementChild, i = e.target.getAttribute("data-c"); if (!e.target.open || i === null || b.innerHTML) return;
+          b.innerHTML = d[+i][1].map(function(x, j){ return '<div class="hz"><div class="dua-text">' + pkEsc(x[0]) + '</div>' + (x[1] > 1 ? '<span class="hz-n">' + toArabicIndic(x[1]) + ' مرات</span>' : '') + '<div class="dua-ref">' + pkEsc(x[2] || "حصن المسلم") + '</div><button type="button" class="btn ghost" data-hz="' + i + "-" + j + '">📤 شارك</button></div>'; }).join("");
+        }, true);
+        el.addEventListener("click", function(e){ var b = e.target.closest("[data-hz]"); if (!b) return; e.stopPropagation(); var p = b.getAttribute("data-hz").split("-"), c = d[+p[0]], x = c[1][+p[1]]; shareSheet(c[0] + "\n\n" + x[0] + "\n— " + (x[2] ? x[2] + " • " : "") + "حصن المسلم\n\nتطبيق وردي"); });
+        el.querySelector(".pk-q").addEventListener("input", function(){ var v = pkPlain(this.value).trim(); [].forEach.call(el.querySelectorAll("details"), function(x){ var c = d[+x.getAttribute("data-c")]; if (!c[2]) c[2] = pkPlain(c[0] + " " + c[1].map(function(y){ return y[0]; }).join(" ")); x.hidden = !!v && c[2].indexOf(v) === -1; }); });
+      }).catch(function(){ el.innerHTML = '<div class="tf-none">محتاج إنترنت أول مرة بس، وبعدها بيتحفظ على موبايلك.</div>'; });
+    }
   })();
 
   // ---------------- Ramadan: its own look, the day's fast, duas, preparations, a daily check and the khatm plan ----------------
@@ -12938,12 +13370,23 @@ const EVENING_ADHKAR = [
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (on ? '<path d="M8 5v14M16 5v14"/>' : '<path d="M7 4.5l12 7.5-12 7.5z"/>') + '</svg>';
   }
   mqPlayBtn();
+  // «🎵» (the playlists) and «⏭» (the list's next surah) join the bar's own buttons
+  (function(){
+    var t = document.querySelector("#mqAudio [data-mqa=\"toggle\"]"); if (!t || document.querySelector("#mqAudio [data-mqa=\"list\"]")) return;
+    t.insertAdjacentHTML("beforebegin", '<button type="button" data-mqa="list" aria-label="قوائم التشغيل">🎵</button>'); t.insertAdjacentHTML("afterend", '<button type="button" data-mqa="next" aria-label="السورة التالية" hidden>⏭</button>');
+  })();
   function mqAudioRender(){
     var pill = document.getElementById("mqAudio"); if (!pill) return;
     var alive = quranAlive() && quranCurrent;
     mqPlayBtn();
-    pill.hidden = !alive;
+    // the bar has a place of its own under the page, and the page is laid out again in what is left: no line is covered
+    if (pill.hidden === !!alive){
+      pill.hidden = !alive; document.body.classList.toggle("mq-voice", !!alive);
+      setTimeout(function(){ if (currentView === "mushaf") fitMushafPage(); }, 40);
+    }
     if (!alive) return;
+    var inList = typeof pl !== "undefined" && pl.on;
+    pill.querySelector("[data-mqa=\"next\"]").hidden = !inList;
     pill.querySelector(".mqa-t").textContent = "سورة " + surahName(quranCurrent.surah) + " • آية " + toArabicIndic(quranCurrent.ayah);
     pill.querySelector("[data-mqa=\"toggle\"]").textContent = (qa.state === "playing" || qa.state === "loading") ? "⏸" : "▶";
   }
@@ -12955,7 +13398,8 @@ const EVENING_ADHKAR = [
     pill.addEventListener("click", function(e){
       e.stopPropagation();
       var b = e.target.closest("[data-mqa]"); if (!b) return;
-      if (b.getAttribute("data-mqa") === "stop") stopQuranAudio(); else toggleQuranAudio();
+      var a = b.getAttribute("data-mqa");
+      if (a === "stop") stopQuranAudio(); else if (a === "next") plSkip(1); else if (a === "list"){ if (pl.on) plSheet(pl.id); else plStart(); return; } else toggleQuranAudio();
       mqAudioRender();
     });
   })();
@@ -14131,11 +14575,16 @@ const EVENING_ADHKAR = [
   })();
 
   // ---------------- «الجديد في التطبيق»: once after an update, and any time from the settings ----------------
-  var LN_NEWS = { id: 5, items: [
+  var LN_NEWS = { id: 6, items: [
+    ["📜", "مكتبة الأحاديث", "أكتر من ٣٥٠٠ حديث، كل واحد بشرحه ودرجته ومعاني كلماته."],
+    ["🧠", "خطة حفظ وامتحانات", "احفظ كل يوم حديث، وراجعه في ميعاده، وامتحن نفسك: مين الراوي؟ مين أخرجه؟"],
+    ["📖", "تفسير بشكل جديد", "شاشة لكل آية: التفسير، وسبب النزول، ومعاني الكلمات."],
+    ["🤲", "أدعية وسنن أكتر", "حصن المسلم كامل، ومئات السنن والآداب بشرحها."],
+    ["🎵", "البلاي ليست بقت قدامك", "في الرئيسية، ومن زرار 🎵 وإنت بتسمع في المصحف. وشريط التلاوة مابقاش يغطّي آخر الصفحة."]
+  ], old: [
     ["🎵", "قوائم التشغيل", "اختار السور اللي بتحبها ورتّبها، وهتشتغل ورا بعض. هتلاقيها فوق قايمة السور."],
     ["🎙️", "البحث بالصوت", "دوس على المايك في البحث، وقول اسم سورة أو اقرا جزء من آية."],
-    ["🎧", "اختيار القارئ بشكل جديد", "دوّر على الشيخ بالاسم، واسمع صوته قبل ما تختاره."]
-  ], old: [
+    ["🎧", "اختيار القارئ بشكل جديد", "دوّر على الشيخ بالاسم، واسمع صوته قبل ما تختاره."],
     ["⚡", "تقليب المصحف بقى أسرع", "الصفحة بتمشي مع صباعك على طول، والصفحات الجاية جاهزة قبل ما توصلها. حتى مع الخط الكبير ومصحف التجويد."],
     ["✨", "تحديث عام", "شكل أجمل، والتطبيق أسرع، والمصحف مظبوط على كل الشاشات."],
     ["📖", "المصحف", "مصحف تجويد ملوّن، ولمسة واحدة على الآية، وزرار تشغيل قدامك."],
@@ -15145,7 +15594,7 @@ const EVENING_ADHKAR = [
     }
     App.addListener("backButton", function(){
       if (leaving) return;
-      if (pkClose()) return;
+      if (pkBack()) return;
       if (document.getElementById("ptSheet")){ ptSheetClose(); return; }
       var gift = document.querySelector(".gift-ov");
       if (gift){ closeGift(gift); return; }
