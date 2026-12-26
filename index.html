@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+uCooeefGMQ+Qsvv1f3/6M+sdVcbq8uazHVGcbNtc18='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QOF1H0jQDhHpTlCPsi+ac1VwszZiMQm/5vbYSKkacjI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -893,7 +893,7 @@
   .msc{position:fixed; inset:0; z-index:30; display:flex; flex-direction:column; background:#FDF8EC; color:#231A0F;}
   .msc[hidden]{display:none;}
   .msc-top{flex:none; text-align:center; padding:8px 12px 4px; font-weight:800; font-size:0.85rem; color:#7A5A16; background:#FDF8EC;}
-  .msc-box{flex:1; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding-bottom:45vh;}
+  .msc-box{position:relative; overflow-anchor:none; flex:1; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding-bottom:45vh;}
   #view-mushaf .msc .mushaf-page.m15{width:100%; transition:none; overflow:hidden;}
   .msc-pn{text-align:center; font-weight:800; font-size:0.8rem; color:#7A5A16; background:#F3E7C6; border-radius:99px; width:max-content; margin:2px auto 10px; padding:1px 14px;}
   .msc-ctrl{flex:none; display:flex; align-items:center; justify-content:center; gap:10px; padding:8px 10px calc(10px + var(--sab)); background:#F3E7C6; border-top:1px solid #D9C9A0;}
@@ -1788,6 +1788,7 @@
   .tf-text .tf-w b, .tf-text .tf-w span{line-height:1.8;} .tf-for, .tf-src, .tf-none, .tf-wait, .tf-riw > i{font-family:"Tajawal",sans-serif;} .tf-for, .tf-none{font-size:.95rem;}
   .tf-ayah{font-size:1.36rem; line-height:1.95; padding:8px 12px;}
   .tf-foot button[data-tf="small"], .tf-foot button[data-tf="big"]{flex:0 0 44px; font-size:1.15rem;}
+  #view-mushaf .msc .mushaf-page.m15, #view-mushaf .msc .mushaf-page.m15.ml-flow{touch-action:pan-y;}   /* the finger moves the pages up and down at every text size */
 
 /*/WIRDI4-CSS*/
   :root{--sab:max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));}
@@ -8239,7 +8240,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "ed6579dd091e", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "384b6a3fabe9", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -13218,14 +13219,17 @@ const EVENING_ADHKAR = [
     var release = function(){
       if (!msc.held) return;
       clearTimeout(msc.resumeT);
-      msc.resumeT = setTimeout(function(){ msc.held = false; mscGlide(); }, 700);
+      msc.resumeT = setTimeout(function go(){
+        if (Date.now() - (msc.moved || 0) < 200){ msc.resumeT = setTimeout(go, 150); return; }   // the pages are still running from the push of the finger
+        msc.held = false; mscGlide();
+      }, 700);
     };
     msc.box.addEventListener("touchstart", hold, { passive: true });
     msc.box.addEventListener("mousedown", hold);
     msc.box.addEventListener("wheel", function(){ hold(); release(); }, { passive: true });
     // the finger may leave the box (or the browser may cancel the touch): any lift anywhere carries on
     ["touchend", "touchcancel", "mouseup", "pointerup", "pointercancel"].forEach(function(ev){ document.addEventListener(ev, release, { passive: true }); });
-    msc.box.addEventListener("scroll", function(){ if (!msc.on || msc.held) mscFill(); });   // scrolled by hand: keep pages coming
+    msc.box.addEventListener("scroll", function(){ msc.moved = Date.now(); if (!msc.on || msc.held) mscFill(); });   // scrolled by hand: keep pages coming
   }
   function mscUi(){
     document.getElementById("mscToggle").textContent = msc.on ? "⏸" : "▶";
@@ -13247,11 +13251,20 @@ const EVENING_ADHKAR = [
       clearTimeout(msc.fillT); msc.fillT = setTimeout(function(){ if (msc.el && !msc.el.hidden) mscFill(); }, 60);
     }
     var kids = msc.inn.children;
-    while (kids.length > 8 && kids[1].offsetTop + kids[1].offsetHeight < box.scrollTop){
-      var h = kids[1].offsetTop - kids[0].offsetTop;
-      msc.inn.removeChild(kids[0]); box.scrollTop -= h;
-    }
-    [].forEach.call(box.querySelectorAll(".msc-fb"), function(sec){ if (qcfReady(+sec.getAttribute("data-p"))) mscRender(sec); });
+    // Pages far from the eye are only emptied; each keeps its place and its height, so nothing above ever moves. (They
+    // used to be taken out and the scroll position corrected: the browser corrected it too, and the reading jumped a
+    // whole page back — or a page ahead, when a finger was moving the pages at that moment.)
+    var top = box.scrollTop, scr = box.clientHeight;
+    [].forEach.call(kids, function(sec){
+      var a = sec.offsetTop, z = a + sec.offsetHeight, far = z < top - scr * 3 || a > top + scr * 4, empty = sec.classList.contains("msc-off");
+      if (far && !empty){ sec.style.height = sec.getBoundingClientRect().height + "px"; sec.classList.add("msc-off"); sec.firstChild.innerHTML = ""; }
+      else if (empty && z > top - scr * 2 && a < top + scr * 3){ sec.classList.remove("msc-off"); mscRender(sec); sec.style.height = ""; }
+    });
+    [].forEach.call(box.querySelectorAll(".msc-fb:not(.msc-off)"), function(sec){
+      if (!qcfReady(+sec.getAttribute("data-p"))) return;
+      var above = sec.offsetTop + sec.offsetHeight <= box.scrollTop, h = sec.offsetHeight; if (above && msc.held) return;
+      mscRender(sec); if (above && sec.offsetHeight !== h) box.scrollTop += sec.offsetHeight - h;
+    });
     var sec = mscTopSection(), p = sec ? +sec.getAttribute("data-p") : msc.cur;
     if (p !== msc.cur){ msc.cur = p; mscUi(); saveJSON(STORE_MUSHAF_PAGE, p); }
   }
