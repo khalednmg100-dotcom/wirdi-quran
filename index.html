@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rQGMpPWV/9bK+gyVBgZeSqRW8N9pzE+tFFYZeS4xhTs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QdfZWp+3t+2ngbLbZyz22Dr7uMkA9xS6k4VSXY6S3Tg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1209,6 +1209,7 @@
   .mushaf-page.m15:not(.ml-flow) .ml-red .ml .ml-rw::after{position:static; display:block; margin-top:-1em; line-height:1;}
   /* السرد السريع: the strip of pages is its own layer, moved by the compositor */
   .msc-in{will-change:transform;}
+  .msc-pg{display:flow-root;}   /* the space under the page number belongs to the page: an emptied page used to lose it, and the reading moved by 10px */
   /* the tools button sits next to the search, a little smaller */
   .mq-bar .mqb-icon[data-mqb="menu"]{width:26px;}
   .mq-bar .mqb-icon[data-mqb="menu"] svg{width:17px; height:17px;}
@@ -8255,7 +8256,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "4e0dd6770f97", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "295652f7b93d", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -9003,7 +9004,7 @@ const EVENING_ADHKAR = [
   });
 
   // ---------------- Friday (يوم الجمعة): more salah upon the Prophet ﷺ, sūrat al-Kahf, the virtues of the day ----------------
-  // On Friday the salah upon the Prophet ﷺ comes every 20 minutes (08:00–22:00), said aloud on the phone — not on
+  // On Friday the salah upon the Prophet ﷺ comes every 7 minutes (08:00–22:00), said aloud on the phone — not on
   // the dua minute, on another Friday reminder, or within 10 minutes of a prayer time (the adhan); and a few Friday
   // reminders come with a verified hadith: the virtue of the day, al-Kahf (twice — it stays at the top of the
   // notifications, and a tap plays the surah with the last reciter heard),
@@ -9049,8 +9050,8 @@ const EVENING_ADHKAR = [
     out.push({ at: hour, title: "⏳ ساعة الاستجابة", body: "«يومُ الجمعةِ ثنتا عشرةَ ساعة… فالتمِسوها آخرَ ساعةٍ بعد العصر» — سنن أبي داود (1048). أكثِر من الدعاء دلوقتي 🤲" });
     return out;
   }
-  // the salah upon the Prophet ﷺ every 10 minutes on Friday (d = that day, t = its prayer times or null)
-  var FRIDAY_EVERY_MIN = 20;
+  // the salah upon the Prophet ﷺ every 7 minutes on Friday; a phone app from before v2.2.1 has 20 minutes inside it (native.js) (d = that day, t = its prayer times or null)
+  var FRIDAY_EVERY_MIN = 7;
   function fridaySalawatTimes(d, t){
     if (d.getDay() !== 5 || !salawatOn() || !salawatFridayMore()) return [];
     var busy = fridayNotes(d, t).map(function(n){ return n.at.getTime(); }), near = [];
@@ -9089,7 +9090,7 @@ const EVENING_ADHKAR = [
       if (n.kahf){ var c = document.getElementById("duaAmiraCard"), b = c && c.querySelector('[data-da="ok"]'); if (b) b.addEventListener("click", fridayOpenKahf); }
     });
   }
-  // app open on Friday: a card (and the voice) every 20 minutes; the hourly dhikr is then not shown again
+  // app open on Friday: a card (and the voice) every FRIDAY_EVERY_MIN minutes; the hourly dhikr is then not shown again
   var STORE_FRIDAY_SALAWAT = "wirdi4-friday-salawat", fridayVoice = null;
   function fridaySalawatNow(){
     if (!isFriday() || !fridayOn() || !salawatOn() || !salawatFridayMore() || document.visibilityState !== "visible") return;
@@ -9142,7 +9143,7 @@ const EVENING_ADHKAR = [
   function salawatOn(){ return appSettings.salawatRemind === undefined ? dhikrRemindOn() : appSettings.salawatRemind !== false; }
   function salawatEvery(){ var m = +appSettings.salawatEvery; return SALAWAT_EVERY.some(function(x){ return x[0] === m; }) ? m : 120; }
   function salawatVoiceOn(){ return appSettings.salawatVoice !== false; }
-  function salawatFridayMore(){ return appSettings.salawatFriday !== false; }   // Friday: every 20 minutes (friday.js)
+  function salawatFridayMore(){ return appSettings.salawatFriday !== false; }   // Friday: every FRIDAY_EVERY_MIN minutes (friday.js)
   function salawatHm(k, def){ var p = /^(\d{1,2}):(\d{2})$/.exec(appSettings[k] || ""); return p && +p[1] < 24 && +p[2] < 60 ? +p[1] * 60 + +p[2] : def; }
   function salawatFrom(){ return salawatHm("salawatFrom", 9 * 60); }
   function salawatTo(){ return salawatHm("salawatTo", 22 * 60); }
@@ -9191,13 +9192,13 @@ const EVENING_ADHKAR = [
       '<div class="settings-row"><label for="salawatEverySel">⏱️ كل قد إيه؟</label><select id="salawatEverySel">' + SALAWAT_EVERY.map(function(x){ return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join("") + '</select></div>' +
       '<div class="settings-row salawat-hours"><label for="salawatFromIn">من الساعة</label><input type="time" id="salawatFromIn"><label for="salawatToIn">لحد</label><input type="time" id="salawatToIn"></div>' +
       '<div class="settings-row"><div><label>🔊 بالصوت</label><span class="hint">يتقال «صلِّ على محمد»، ولو القرآن شغال بييجي من غير صوت</span></div><label class="switch"><input type="checkbox" id="salawatVoiceT"><span class="slider"></span></label></div>' +
-      '<div class="settings-row" id="salawatFriRow"><div><label>🕌 الجمعة أكتر (كل ٢٠ دقيقة)</label><span class="hint">لو قفلتها، الجمعة تبقى زي باقي الأيام</span></div><label class="switch"><input type="checkbox" id="salawatFriT"><span class="slider"></span></label></div></div>';
+      '<div class="settings-row" id="salawatFriRow"><div><label>🕌 الجمعة أكتر (<span id="salawatFriEvery"></span>)</label><span class="hint">لو قفلتها، الجمعة تبقى زي باقي الأيام</span></div><label class="switch"><input type="checkbox" id="salawatFriT"><span class="slider"></span></label></div></div>';
     row.parentNode.insertBefore(box, row);
     var $ = function(id){ return document.getElementById(id); };
     function ui(){
       $("salawatToggle").checked = salawatOn(); $("salawatMore").hidden = !salawatOn();
       $("salawatEverySel").value = String(salawatEvery()); $("salawatFromIn").value = pad(salawatFrom()); $("salawatToIn").value = pad(salawatTo());
-      $("salawatVoiceT").checked = salawatVoiceOn(); $("salawatFriT").checked = salawatFridayMore(); $("salawatFriRow").hidden = !fridayOn();
+      $("salawatVoiceT").checked = salawatVoiceOn(); $("salawatFriT").checked = salawatFridayMore(); $("salawatFriRow").hidden = !fridayOn(); $("salawatFriEvery").textContent = "كل " + toArabicIndic(FRIDAY_EVERY_MIN) + (FRIDAY_EVERY_MIN < 11 ? " دقايق" : " دقيقة");
       $("salawatHint").textContent = salawatOn() ? SALAWAT_EVERY.filter(function(x){ return x[0] === salawatEvery(); })[0][1] + " • " + salawatCount(salawatTimes(new Date()).length) + " في اليوم" : "مقفول";
     }
     box.addEventListener("change", function(){
@@ -9210,6 +9211,7 @@ const EVENING_ADHKAR = [
     // the dhikr switch had both in one: turning it off must not silence the other
     ref.addEventListener("change", function(){ if (appSettings.salawatRemind === undefined){ appSettings.salawatRemind = !ref.checked; saveSettings(); } ui(); });
     var fr = $("fridayRemindToggle"); if (fr) fr.addEventListener("change", ui);
+    window.__salawatUi = ui;
     ui();
   })();
 
@@ -13237,7 +13239,7 @@ const EVENING_ADHKAR = [
       clearTimeout(msc.resumeT);
       msc.resumeT = setTimeout(function go(){
         if (Date.now() - (msc.moved || 0) < 200){ msc.resumeT = setTimeout(go, 150); return; }   // the pages are still running from the push of the finger
-        msc.held = false; mscGlide();
+        msc.held = false; if (msc.on) mscGlide(); else mscFill();
       }, 700);
     };
     msc.box.addEventListener("touchstart", hold, { passive: true });
@@ -13258,29 +13260,62 @@ const EVENING_ADHKAR = [
     for (var i = 0; i < secs.length; i++){ if (secs[i].offsetTop <= y) found = secs[i]; else break; }
     return found;
   }
+  // The ayah in front of the eye stays where it is, whatever is drawn again around it. (With a bigger text size a page is as
+  // long as its words, and it got shorter by a few lines when its own font came in: the reading moved up or down by that much.)
+  function mscEye(){
+    var b = msc.box.getBoundingClientRect(), y = b.top + msc.box.clientHeight * 0.3, secs = msc.inn.children, sec = secs[0], r, best = null;
+    for (var i = 0; i < secs.length; i++){ if (secs[i].getBoundingClientRect().top <= y) sec = secs[i]; else break; }
+    if (!sec) return null;
+    [].forEach.call(sec.querySelectorAll(".ayah-num[data-ayah]"), function(n){ var t = n.getBoundingClientRect().top; if (!best || Math.abs(t - y) < Math.abs(best.top - y)) best = { top: t, q: '.ayah-num[data-surah="' + n.getAttribute("data-surah") + '"][data-ayah="' + n.getAttribute("data-ayah") + '"]' }; });
+    r = sec.getBoundingClientRect();
+    return { sec: sec, top: best ? best.top : y, q: best && best.q, y: y, f: r.height ? (y - r.top) / r.height : 0 };
+  }
+  function mscEyeKeep(k){
+    if (!k) return;
+    var n = k.q && k.sec.querySelector(k.q), r = k.sec.getBoundingClientRect(), d = n ? n.getBoundingClientRect().top - k.top : r.top + r.height * k.f - k.y;
+    if (Math.abs(d) < 1) return;
+    var want = msc.box.scrollTop + d;
+    if (want < 0) msc.inn.style.paddingTop = (msc.pad = (msc.pad || 0) - want) + "px";   // the first page got shorter: nothing above it to scroll back to
+    msc.box.scrollTop = Math.max(0, want);
+  }
+  // Is page p's own font in? A page drawn before its font has another length and changes under the eye when it comes: so a page
+  // that is not on the screen yet waits for it (three seconds at most: with no internet the words come in the phone's own font).
+  var mscSince = {};
+  function mscFontIn(p){
+    if (mushafStyle() === "red" || qcfReady(p)){ delete mscSince[p]; return true; }
+    qcfPages(p).forEach(function(x){ qcfLoad(x); });
+    if (!mscSince[p]) mscSince[p] = Date.now();
+    return Date.now() - mscSince[p] > 3000;
+  }
+  function mscFillSoon(ms){ clearTimeout(msc.fillT); msc.fillT = setTimeout(function(){ if (msc.el && !msc.el.hidden) mscFill(); }, ms); }
   // keep pages ready below, drop pages far above (the scroll position is kept), swap in the page fonts once loaded
   function mscFill(){
     var box = msc.box;
     // one page at a time (drawing three at the press of the button froze the phone for a moment)
     if (msc.lastPg < 604 && box.scrollTop + box.clientHeight * 2.5 > box.scrollHeight){
-      msc.lastPg++; mscAppend(msc.lastPg);
-      clearTimeout(msc.fillT); msc.fillT = setTimeout(function(){ if (msc.el && !msc.el.hidden) mscFill(); }, 60);
+      if (mscFontIn(msc.lastPg + 1)){ msc.lastPg++; mscAppend(msc.lastPg); mscFillSoon(60); } else mscFillSoon(120);
     }
     var kids = msc.inn.children;
     // Pages far from the eye are only emptied; each keeps its place and its height, so nothing above ever moves. (They
     // used to be taken out and the scroll position corrected: the browser corrected it too, and the reading jumped a
     // whole page back — or a page ahead, when a finger was moving the pages at that moment.)
-    var top = box.scrollTop, scr = box.clientHeight;
+    var top = box.scrollTop, scr = box.clientHeight, eye = null, look = function(){ if (!eye) eye = mscEye(); };
     [].forEach.call(kids, function(sec){
       var a = sec.offsetTop, z = a + sec.offsetHeight, far = z < top - scr * 3 || a > top + scr * 4, empty = sec.classList.contains("msc-off");
       if (far && !empty){ sec.style.height = sec.getBoundingClientRect().height + "px"; sec.classList.add("msc-off"); sec.firstChild.innerHTML = ""; }
-      else if (empty && z > top - scr * 2 && a < top + scr * 3){ sec.classList.remove("msc-off"); mscRender(sec); sec.style.height = ""; }
+      else if (empty && z > top - scr * 2 && a < top + scr * 3){
+        if (!(z > top && a < top + scr) && !mscFontIn(+sec.getAttribute("data-p"))){ mscFillSoon(120); return; }
+        look();
+        // under a finger a page never gets shorter than the place it had; it takes its own length once the finger is away
+        if (msc.held && sec.style.height){ sec.style.minHeight = sec.style.height; sec.classList.add("msc-min"); }
+        sec.classList.remove("msc-off"); mscRender(sec); sec.style.height = "";
+      }
     });
-    [].forEach.call(box.querySelectorAll(".msc-fb:not(.msc-off)"), function(sec){
-      if (!qcfReady(+sec.getAttribute("data-p"))) return;
-      var above = sec.offsetTop + sec.offsetHeight <= box.scrollTop, h = sec.offsetHeight; if (above && msc.held) return;
-      mscRender(sec); if (above && sec.offsetHeight !== h) box.scrollTop += sec.offsetHeight - h;
-    });
+    if (!msc.held){
+      [].forEach.call(box.querySelectorAll(".msc-min"), function(sec){ var z = sec.offsetTop + sec.offsetHeight; if (z > top - 60 && z < top + scr + 120) return; /* (its end is on the screen: the space would close before the eye) */ look(); sec.style.minHeight = ""; sec.classList.remove("msc-min"); });
+      [].forEach.call(box.querySelectorAll(".msc-fb:not(.msc-off)"), function(sec){ if (qcfReady(+sec.getAttribute("data-p"))){ look(); mscRender(sec); } });
+    }
+    mscEyeKeep(eye);
     var sec = mscTopSection(), p = sec ? +sec.getAttribute("data-p") : msc.cur;
     if (p !== msc.cur){ msc.cur = p; mscUi(); saveJSON(STORE_MUSHAF_PAGE, p); }
   }
@@ -13337,7 +13372,7 @@ const EVENING_ADHKAR = [
     msc.el.hidden = false; document.body.classList.add("msc-open");
     // every page exactly as big as the mushaf page itself (same lines, same font)
     msc.H = document.getElementById("mushafViewport").clientHeight || box.clientHeight;
-    msc.inn.innerHTML = ""; msc.frac = 0;
+    msc.inn.innerHTML = ""; msc.frac = msc.pad = 0; msc.inn.style.paddingTop = "";
     msc.cur = msc.lastPg = mushafPageNum;
     mscAppend(mushafPageNum);
     box.scrollTop = 0;
@@ -14888,13 +14923,16 @@ const EVENING_ADHKAR = [
     // only the coming hour and a half is made silent (and again every hour while it plays): the whole week used to be, and it
     // stayed silent when the app was closed in the middle of a recitation
     var QUIET_MS = 90 * 60000, quietT = null, nativeSalawat = !!WN.scheduleSalawat;
+    // how often on Friday is inside the phone app: it says so itself from v2.2.1 on; an older one has 20 minutes
+    function fridayEvery(m){ FRIDAY_EVERY_MIN = m; if (window.__salawatUi) window.__salawatUi(); }
+    if (!nativeSalawat) fridayEvery(20);
     function salawatChannel(w){ return !salawatVoiceOn() ? "wirdi_dhikr" : quietSalawat && w.getTime() < Date.now() + QUIET_MS ? "wirdi_salawat_quiet" : "wirdi_salawat"; }
     // the phone app that says it by itself (SalawatReceiver): it only needs the choices
     function salawatHandOver(allowed){
       if (!nativeSalawat) return;
       var say = SALAWAT_SAY.map(function(d){ return { title: "📿 " + d.title, body: d.say + " — «" + d.text + "»" }; });
-      WN.scheduleSalawat({ cfg: { on: !!(allowed && salawatOn()), every: salawatEvery(), from: salawatFrom(), to: salawatTo(), friday: fridayOn() && salawatFridayMore(), voice: salawatVoiceOn(), loud: appSettings.salawatLoud === true, skip: duaRemindOn() ? DUA_HOURS.map(function(h){ return h * 60; }) : [], say: say } })
-        .then(function(r){ if (typeof diag === "function") diag("native: next salawat " + (r && r.next ? new Date(r.next).toLocaleString() : "none")); }).catch(function(){});
+      WN.scheduleSalawat({ cfg: { on: !!(allowed && salawatOn()), every: salawatEvery(), from: salawatFrom(), to: salawatTo(), friday: fridayOn() && salawatFridayMore(), fridayEvery: 7, voice: salawatVoiceOn(), loud: appSettings.salawatLoud === true, skip: duaRemindOn() ? DUA_HOURS.map(function(h){ return h * 60; }) : [], say: say } })
+        .then(function(r){ fridayEvery((r && r.friday) || 20); if (typeof diag === "function") diag("native: next salawat " + (r && r.next ? new Date(r.next).toLocaleString() : "none")); }).catch(function(){});
     }
     // ---- build every notification for the next days, replacing what was scheduled before ----
     // one at a time: a change made while the list is being written runs it once more at the end
@@ -14949,7 +14987,7 @@ const EVENING_ADHKAR = [
               fridayNotes(day.date, day.t).forEach(function(n, k){
                 if (n.at.getTime() > now) list.push({ id: 7000 + di * 10 + k, title: n.title, body: n.body, channelId: n.salawat && WN.fullScreenStatus ? salawatChannel(n.at) : "wirdi_reminders", smallIcon: ic, ongoing: !!n.kahf, autoCancel: true, schedule: { at: n.at, allowWhileIdle: true } });
               });
-              // Friday: the salah upon the Prophet ﷺ every 20 minutes, said aloud (friday.js fridaySalawatTimes)
+              // Friday: the salah upon the Prophet ﷺ again and again, said aloud (friday.js fridaySalawatTimes)
               if (fridayOn() && !nativeSalawat) fridaySalawatTimes(day.date, day.t).forEach(function(w, k){ var dk = FRIDAY_SALAWAT[k % FRIDAY_SALAWAT.length]; add(8000 + di * 100 + k, w, "📿 " + dk.title, dk.say + " — «" + dk.text + "»", WN.fullScreenStatus ? salawatChannel(w) : "wirdi_dhikr"); });
               // dua for Amira Hamed twice a day (DUA_HOURS); a dhikr / salah upon the Prophet ﷺ every other hour 08:00–22:00 (first 3 days)
               for (var h = 8; h <= 22; h++){
