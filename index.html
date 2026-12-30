@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QdfZWp+3t+2ngbLbZyz22Dr7uMkA9xS6k4VSXY6S3Tg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-d0W24PVZViH//9QDFxsG+pK2UAaGkg7sMwpdIb/gpN8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -8256,7 +8256,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "295652f7b93d", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "052fe8650510", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -12873,6 +12873,7 @@ const EVENING_ADHKAR = [
     }
     do { b.lines.shift().style.display = ""; void b.pg.offsetHeight; } while (b.lines.length && performance.now() - t0 < slice);   // line by line
     if (!b.lines.length){
+      if (!b.pg.querySelector(".ml-tj")) mlNet(b.pg);
       b.pg.setAttribute("data-ok", "1"); mlB = null;
       if (mlWant && mlWant.p === b.p){ mlWant.done(); return; }   // (adopted: it asks for its neighbours itself)
     }
@@ -13026,10 +13027,16 @@ const EVENING_ADHKAR = [
       }
       if (r.style.fontSize !== want) r.style.fontSize = want;
     });
-    // the safety net: a line that still runs past the page (a font that was not in yet) is narrowed on the page
-    var over = [];
-    text.forEach(function(r){ var sw = r.scrollWidth; if (sw > r.clientWidth + 1) over.push([r, sw]); });
-    over.forEach(function(o){ o[0].style.fontSize = ((parseFloat(o[0].style.fontSize) || f / mlTz) * o[0].clientWidth * 0.985 / o[1]).toFixed(2) + "px"; });
+    mlNet(content);
+  }
+  // the safety net: a line that still runs past the page (a font that was not in yet, a line a little wider than its
+  // letters add up to) is narrowed on the page. A page drawn ahead is sized while its lines are hidden (no width to
+  // read), so mlStep calls this again once they are all there: otherwise the line shrank in front of the reader, after the turn.
+  function mlNet(content){
+    if (content.classList.contains("ml-flow")) return;
+    var over = [], base = parseFloat(content.style.fontSize) || 0;
+    content.querySelectorAll(".ml:not(.ml-head):not(.ml-basm)").forEach(function(r){ var sw = r.scrollWidth, cw = r.clientWidth; if (cw && sw > cw + 1) over.push([r, sw, cw]); });
+    over.forEach(function(o){ var fs = parseFloat(o[0].style.fontSize) || base; if (fs) o[0].style.fontSize = (fs * o[2] * 0.985 / o[1]).toFixed(2) + "px"; });
   }
   // the look of the mushaf: settings select + the three buttons in the mushaf tools sheet
   var ML_STYLE_NAMES = { red: "الخط التقيل بتشكيل أحمر", tajweed: "مصحف التجويد", plain: "مصحف المدينة" };
