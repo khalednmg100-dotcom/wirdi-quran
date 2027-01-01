@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-q4P3Q5rvSkxnVcLBMJhxNMYRiYqioA+4tUZA/Zh1aJs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bK7Cy+nFrmAJICFons/G/Y1m0cF3jUAX309rSW8mS0s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1100,23 +1100,29 @@
   .rm-home-kh b{display:block; font-size:.9rem;} .rm-home-kh small{color:var(--ink-soft); font-size:.74rem;}
   .rm-home-kh i{margin-inline-start:auto; font-style:normal; color:var(--ink-soft); font-size:1.2rem;}
   .rm-home-acts{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
-  .rm-home-acts:has(> :nth-child(2):last-child){grid-template-columns:1fr 1fr;}
+  .rm-home-acts:has(> :nth-child(2):last-child){grid-template-columns:1fr 1fr;} .rm-home-acts:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr);}
   .rm-home-acts button{background:none; border:0; border-inline-start:1px solid var(--paper-3); padding:10px 2px; font:inherit; font-size:.76rem; font-weight:700; color:var(--ink); cursor:pointer;}
   .rm-home-acts button:first-child{border-inline-start:0;}
   .rm-tabs{display:flex; gap:6px; margin-bottom:12px; overflow-x:auto;}
   .rm-tabs button{flex:1; min-width:70px; padding:9px 6px; border-radius:12px; border:1px solid var(--paper-3); background:var(--paper-2); color:var(--ink); font:inherit; font-weight:700; font-size:.84rem; cursor:pointer;}
   .rm-tabs button.on{background:var(--gold); border-color:var(--gold); color:#1a1300;}
-  .rm-times{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;}
-  .rm-times small{display:block; color:var(--ink-soft); font-size:.72rem;} .rm-times b{font-size:1rem;}
-  .rm-times .rm-count{grid-column:1/-1; justify-content:center; padding-top:8px; border-top:1px dashed var(--paper-3);}
-  .rm-checks{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
-  .rm-chk{display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 4px; border-radius:12px; border:1px solid var(--paper-3); background:none; color:var(--ink); font:inherit; font-size:.78rem; cursor:pointer;}
-  .rm-chk span{font-size:1.3rem; filter:grayscale(1); opacity:.6;}
-  .rm-chk.on{background:var(--gold-tint); border-color:var(--gold); font-weight:800;}
-  .rm-chk.on span{filter:none; opacity:1;}
-  .rm-cal{display:grid; grid-template-columns:repeat(10,1fr); gap:4px; margin-top:12px;}
-  .rm-cd{aspect-ratio:1; display:grid; place-items:center; border-radius:8px; font-size:.66rem; color:var(--ink); background:color-mix(in srgb, var(--gold) calc(var(--f) * 85%), var(--paper-3));}
-  .rm-cd.fut{opacity:.45; background:var(--paper-3);} .rm-cd.now{outline:2px solid var(--gold);}
+  /* «إمساكيتي» */
+  .im-list{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .im-it{display:flex; align-items:center; gap:10px; min-height:54px; padding:8px 12px; border:0; border-radius:16px; background:var(--paper); color:var(--ink); font:inherit; font-size:.9rem; font-weight:700; text-align:start; line-height:1.35; cursor:pointer; transition:background .2s;}
+  .im-it i{flex:none; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; border:2px solid color-mix(in srgb, var(--ink-soft) 45%, transparent); color:transparent; transition:background .2s, border-color .2s;}
+  .im-it svg{width:17px; height:17px;} .im-it:active{transform:scale(.98);}
+  .im-it.on{background:color-mix(in srgb, var(--teal) 13%, var(--paper));} .im-it.on i{background:var(--teal); border-color:var(--teal); color:var(--paper);}
+  .im-sum{margin-top:10px; text-align:center; font-size:.82rem; font-weight:700; color:var(--ink-soft);} .im-sum.full{color:var(--teal-deep); font-size:.92rem;}
+  .im-home{padding:14px 14px 12px; border-bottom:1px solid var(--paper-3);}
+  .im-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:12px;} .im-head b{font-size:1.08rem;} .im-head small{color:var(--ink-soft); font-size:.8rem;}
+  .im-times{display:flex; justify-content:space-around; gap:10px; margin-bottom:14px; font-size:.86rem; color:var(--ink-soft);} .im-times b{color:var(--ink); font-size:1.02rem; margin-inline-start:4px;}
+  .im-month{display:grid; grid-template-columns:repeat(6,1fr); gap:8px;}
+  .im-d{aspect-ratio:1; display:grid; place-items:center; width:100%; max-width:60px; margin:0 auto; padding:0; border:0; border-radius:50%; background:conic-gradient(var(--teal) var(--f), color-mix(in srgb, var(--ink-soft) 20%, transparent) 0); color:var(--ink); font:inherit; cursor:pointer;}
+  .im-d span{display:grid; place-items:center; width:calc(100% - 9px); height:calc(100% - 9px); border-radius:50%; background:var(--paper-2); font-size:.92rem; font-weight:700;}
+  .im-d.full span{background:transparent; color:var(--paper);} .im-d.sel{box-shadow:0 0 0 2px var(--paper-2), 0 0 0 4px var(--gold);} .im-d:disabled{opacity:.45; cursor:default;}
+  .im-tb summary{font-weight:800; cursor:pointer; min-height:32px; display:flex; align-items:center;} .im-note{font-size:.78rem; color:var(--ink-soft); margin:4px 0 8px;}
+  .im-tb table{width:100%; border-collapse:collapse; text-align:center; font-size:.88rem;} .im-tb th{font-size:.74rem; color:var(--ink-soft); padding:6px 2px;} .im-tb td{padding:7px 2px; border-top:1px solid var(--paper-3);}
+  .im-tb td small{display:block; font-size:.7rem; color:var(--ink-soft);} .im-tb .now td{background:var(--gold-tint); font-weight:800;}
   .rm-dua-t{font-weight:800; color:var(--gold); font-size:.84rem; margin-bottom:6px;}
   .rm-dua-x{line-height:1.9; font-size:.98rem;}
   .rm-dua-x.quran, .rm-kh-dua .quran{font-family:"KFGQPC Hafs","Scheherazade New","Amiri Quran",serif; font-size:1.15rem; line-height:2;}
@@ -8280,7 +8286,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "a46d743eed6e", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "d37915e406e3", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -11158,12 +11164,81 @@ const EVENING_ADHKAR = [
     }
   })();
 
+  // ---------------- «إمساكيتي»: six things a day in Ramadan, ticked with one tap ----------------
+  // On the home from the 1st of Ramadan by itself (rmState, ramadan.js) and gone after the month; the whole month
+  // (a circle for each day that fills with what was done) and the times of the month are in «رمضان».
+  // (loaded before ramadan.js: the home card is drawn while that file is starting)
+  // Storage: wirdi4-rm-day-<hijri year> = { day: { fast, pray, wird, taraweeh, sunnah, hadith: true } }
+  var IM_ITEMS = [["fast", "صمت النهارده"], ["pray", "الصلاة في وقتها"], ["wird", "قرأت وردي"], ["taraweeh", "صلّيت التراويح"], ["sunnah", "طبّقت سنة"], ["hadith", "حفظت حديث"]];
+  var IM_TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function imAll(st){ var a = loadJSON(rmDayKey(st), {}); return a && typeof a === "object" ? a : {}; }
+  function imCount(x){ return x ? IM_ITEMS.filter(function(c){ return x[c[0]]; }).length : 0; }
+  function imSet(st, day, k, v){   // returns true when this tick completed the day
+    var all = imAll(st), was = imCount(all[day]); all[day] = all[day] || {}; all[day][k] = v; saveJSON(rmDayKey(st), all);
+    return was < IM_ITEMS.length && imCount(all[day]) === IM_ITEMS.length;
+  }
+  function imAuto(k){ var st = rmState(); if (st.phase !== "ramadan" || (imAll(st)[st.day] || {})[k]) return; imSet(st, st.day, k, true); }   // the wird read in the mushaf ticks itself
+  function imChecks(st, day){
+    var x = imAll(st)[day] || {}, n = imCount(x), full = n === IM_ITEMS.length;
+    return '<div class="im-list">' + IM_ITEMS.map(function(c){
+      var on = !!x[c[0]], t = c[0] === "fast" && day !== st.day ? "صمت اليوم" : c[1];
+      return '<button type="button" class="im-it' + (on ? " on" : "") + '" data-im="' + c[0] + '" data-imd="' + day + '" aria-pressed="' + on + '"><i>' + IM_TICK + '</i><span>' + t + '</span></button>';
+    }).join("") + '</div><div class="im-sum' + (full ? " full" : "") + '">' + (full ? "ما شاء الله، يوم كامل 🤍" : n ? rmNum(n) + " من " + rmNum(IM_ITEMS.length) : "دوس على اللي عملته") + '</div>';
+  }
+  function imTap(b){   // a tap on one of the six
+    var st = rmState(), day = +b.getAttribute("data-imd"), k = b.getAttribute("data-im");
+    if (!(day >= 1) || (st.phase === "ramadan" && day > st.day)) return;
+    if (imSet(st, day, k, !b.classList.contains("on"))) showToast("ما شاء الله، يوم كامل — تقبّل الله منك 🤍");
+    rmHomeRender(); if (rm.el && !rm.el.hidden) rmRender();
+  }
+  function imDate(st, d){ return new Date(st.start.getFullYear(), st.start.getMonth(), st.start.getDate() + d - 1, 12); }
+  function imDayName(st, d){ return imDate(st, d).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }); }
+  function imMonth(st){   // the page: one day, then the month
+    var now = st.phase === "eid" ? st.days : st.day, sel = Math.max(1, Math.min(now, rm.sel || now)), all = imAll(st), t = rmFastTimes(imDate(st, sel)), done = 0, h = "";
+    for (var d = 1; d <= st.days; d++){
+      var n = imCount(all[d]), fut = d > now; if (n === IM_ITEMS.length) done++;
+      h += '<button type="button" class="im-d' + (n === IM_ITEMS.length ? " full" : "") + (d === sel ? " sel" : "") + '" data-imday="' + d + '"' + (fut ? " disabled" : "") + ' style="--f:' + Math.round(n / IM_ITEMS.length * 100) + '%" aria-label="اليوم ' + rmNum(d) + '، ' + rmNum(n) + ' من ' + rmNum(IM_ITEMS.length) + '"><span>' + rmNum(d) + '</span></button>';
+    }
+    return '<div class="hf-card im-card"><div class="im-head"><b>' + (sel === st.day && st.phase === "ramadan" ? "إمساكية النهارده" : "اليوم " + rmNum(sel)) + '</b><small>' + imDayName(st, sel) + '</small></div>' +
+      (t ? '<div class="im-times"><span>الإمساك <b>' + to12h(t.imsak) + '</b></span><span>الإفطار <b>' + to12h(t.iftar) + '</b></span></div>' : "") + imChecks(st, sel) + '</div>' +
+      '<div class="hf-card"><div class="im-head"><b>الشهر كله</b><small>' + (done ? "كمّلت " + rmDays(done) : "دوس على أي يوم فات تعدّله") + '</small></div><div class="im-month">' + h + '</div></div>';
+  }
+  // ---- the times of the whole month, for the chosen place ----
+  function imRows(st){
+    var out = [];
+    for (var d = 1; d <= st.days; d++){ var t = rmFastTimes(imDate(st, d)); if (t) out.push({ d: d, n: imDate(st, d).toLocaleDateString("ar-EG", { weekday: "long" }), g: imDate(st, d).toLocaleDateString("ar-EG", { day: "numeric", month: "long" }), i: imHm(t.imsak), f: imHm(t.fajr), m: imHm(t.iftar) }); }
+    return out;
+  }
+  function imHm(hm){ return to12h(hm).split(" ")[0]; }
+  function imTimes(st){
+    if (!st.start || !st.days) return "";
+    return '<details class="hf-card im-tb"' + (rm.tb ? " open" : "") + '><summary>🕰️ مواعيد الشهر كله</summary><div class="im-note">📍 ' + ptEsc(ptLoc().name || "القاهرة") + ' — أول يوم حسب رؤية الهلال</div><table><thead><tr><th>رمضان</th><th>اليوم</th><th>الإمساك</th><th>الفجر</th><th>المغرب</th></tr></thead><tbody>' +
+      imRows(st).map(function(r){ return '<tr' + (st.phase === "ramadan" && r.d === st.day ? ' class="now"' : "") + '><td><b>' + rmNum(r.d) + '</b></td><td>' + r.n + '<small>' + r.g + '</small></td><td>' + r.i + '</td><td>' + r.f + '</td><td>' + r.m + '</td></tr>'; }).join("") +
+      '</tbody></table><button type="button" class="btn primary block" data-imshare style="margin-top:12px">📤 شارك الإمساكية</button></details>';
+  }
+  function imShare(){
+    var st = rmState(), rows = imRows(st), place = ptLoc().name || "القاهرة"; if (!rows.length) return;
+    var txt = "🌙 إمساكية رمضان — " + place + "\n\n" + rows.map(function(r){ return rmNum(r.d) + ") " + r.n + " " + r.g + ": الإمساك " + r.i + " • الفجر " + r.f + " • المغرب " + r.m; }).join("\n") + "\n\nأول يوم حسب رؤية الهلال";
+    shareSheet(txt, { kicker: "🌙 إمساكية رمضان — " + place, foot: "رمضان كريم 🌙", h: 110 + rows.length * 38 + 84, paint: function(g, X, Y, W, H, th, F){
+      var ink = th.ink || "#2A2015", cols = [[.075, "رمضان"], [.33, "اليوم"], [.585, "الإمساك"], [.745, "الفجر"], [.905, "المغرب"]], at = function(f){ return X + W - W * f; };
+      g.fillStyle = th.gold; cols.forEach(function(c){ g.font = "700 30px " + F.ui; g.fillText(c[1], at(c[0]), Y + 68); });
+      rows.forEach(function(r, i){
+        var y = Y + 100 + i * 38, my = y + 20;
+        if (i % 2 === 0){ shRound(g, X + 30, y, W - 60, 38, 10); g.fillStyle = th.gold; g.globalAlpha = .12; g.fill(); g.globalAlpha = 1; }
+        g.fillStyle = th.gold; g.font = "700 30px " + F.ui; g.fillText(rmNum(r.d), at(.075), my);
+        g.fillStyle = ink; shFit(g, r.n + " " + r.g, at(.33), my, W * .34, 27, "400", F.ui);
+        g.font = "700 29px " + F.ui; g.fillText(r.i, at(.585), my); g.fillText(r.f, at(.745), my); g.fillText(r.m, at(.905), my);
+      });
+      g.fillStyle = ink; g.globalAlpha = .65; g.font = "400 26px " + F.ui; g.fillText("أول يوم حسب رؤية الهلال", X + W / 2, Y + H - 46); g.globalAlpha = 1;
+    } });
+  }
+
   // ---------------- Ramadan: its own look, the day's fast, duas, preparations, a daily check and the khatm plan ----------------
   // Everything switches on by itself from the Hijri date (Umm al-Qura calendar on the phone, moved a day by the
   // control panel's config.json — remote.js — or by the user, since Egypt may start a day apart):
   //   before   (the rest of the year): «باقي X يوم على رمضان» + the preparations and the khatm plan to set up;
   //   ramadan  (day 1…29/30): the lanterns on the home screen, the day number, imsak / iftar with the time left,
-  //            today's check (fast, prayers, taraweeh, wird, sadaqah) and the khatm wird of the day;
+  //            today's imsakiya (imsakiya.js) and the khatm wird of the day;
   //   eid      (1–3 Shawwal): «عيد مبارك», the takbir and a greeting to share.
   // The khatm plan works all year: 1 to 10 khatmas over the days you choose (30 by default), each day's wird from
   // page … to page …, split over the five prayers if you like; the pages read are counted from the mushaf itself
@@ -11299,7 +11374,6 @@ const EVENING_ADHKAR = [
     ["last10", "✨", "خطة العشر الأواخر", "قيام الليل، الاعتكاف لو تقدر، ودعاء «اللهم إنك عفو تحب العفو فاعف عني»."],
     ["health", "🥗", "سحور صحي ونوم كفاية", "أخّر السحور، واشرب مية كفاية بين الفطار والسحور، ونام بدري علشان الفجر."]
   ];
-  var RM_DAILY = [["fast", "🌙", "صمت"], ["pray", "🕌", "الصلوات الخمس"], ["taraweeh", "✨", "التراويح"], ["wird", "📖", "ورد القرآن"], ["adhkar", "📿", "الأذكار"], ["sadaqah", "💝", "صدقة"]];
   // the khatm dua: Quran and authentic duas (no fixed khatm dua is reported from the Prophet ﷺ)
   var KHATM_NOTE = "لم يثبت عن النبي ﷺ دعاء مخصوص لختم القرآن، والدعاء عند الختم مستحب؛ وكان أنس بن مالك رضي الله عنه إذا ختم القرآن جمع أهله وولده فدعا لهم (الدارمي ٣٥١٧). وهذه أدعية من القرآن والسنة:";
   function khatmDuaList(){
@@ -11389,7 +11463,7 @@ const EVENING_ADHKAR = [
     if (doneK > Math.floor(before / 604)){
       khatm.done = khatm.done || []; khatm.done.push(rmYmd(rmNow())); khatmSave();
       setTimeout(function(){ khatmDuaSheet(doneK); }, 400);
-    } else if (khatm.read >= khatmToday().b && before < khatmToday().b) showToast("ما شاء الله — خلّصت ورد الختمة النهارده 🤍");
+    } else if (khatm.read >= khatmToday().b && before < khatmToday().b){ imAuto("wird"); showToast("ما شاء الله — خلّصت ورد الختمة النهارده 🤍"); }
   }
   function khatmGo(){   // open the mushaf at the plan's next page
     if (!khatm) return;
@@ -11417,14 +11491,15 @@ const EVENING_ADHKAR = [
     rm.el = main;
     return main;
   }
-  function rmOpen(tab){ rmBuild(); if (tab) rm.tab = tab; showView("ramadan"); rmRender(); }
+  function rmOpen(tab){ rmBuild(); rm.sel = 0; if (tab) rm.tab = tab; showView("ramadan"); rmRender(); }
   function rmPrepKey(st){ return "wirdi4-rm-prep-" + (st.y || "x"); }
   function rmDayKey(st){ return "wirdi4-rm-day-" + (st.y || "x"); }
-  function rmFastTimes(){   // imsak (Fajr − 10 min, as in Egypt's timetables) and iftar (Maghrib) today
-    if (typeof prayerTimesToday === "undefined" || !prayerTimesToday) return null;
-    var f = hmToMin(prayerTimesToday.Fajr), m = hmToMin(prayerTimesToday.Maghrib);
+  function rmFastTimes(date){   // imsak (Fajr − 10 min, as in Egypt's timetables) and iftar (Maghrib): today's, or a day's
+    var pt = date ? ptCompute(date, ptLoc()) : typeof prayerTimesToday === "undefined" ? null : prayerTimesToday;
+    if (!pt || !ptValid(pt)) return null;
+    var f = hmToMin(pt.Fajr), m = hmToMin(pt.Maghrib);
     var im = f - 10, hm = function(x){ return ("0" + Math.floor(x / 60)).slice(-2) + ":" + ("0" + x % 60).slice(-2); };
-    return { imsak: hm(im), fajr: prayerTimesToday.Fajr, iftar: prayerTimesToday.Maghrib, imMin: im, fMin: f, mMin: m };
+    return { imsak: hm(im), fajr: pt.Fajr, iftar: pt.Maghrib, imMin: im, fMin: f, mMin: m };
   }
   function rmLeftText(min){ var h = Math.floor(min / 60), m = min % 60; return (h ? rmNum(h) + " س " : "") + rmNum(m) + " د"; }
   function rmCountdown(){
@@ -11445,20 +11520,13 @@ const EVENING_ADHKAR = [
     var box = rm.el.querySelector("#rmBody"), st = rmState(), h = "";
     if (rm.tab === "today"){
       h += rmHeroHtml(st, true);
-      if (st.phase === "ramadan"){
-        var t = rmFastTimes();
-        if (t) h += '<div class="hf-card rm-times"><div><small>الإمساك</small><b>' + to12h(t.imsak) + '</b></div><div><small>الفجر</small><b>' + to12h(t.fajr) + '</b></div><div><small>الإفطار (المغرب)</small><b>' + to12h(t.iftar) + '</b></div>' + rmCountdown() + '</div>';
-        var dd = loadJSON(rmDayKey(st), {}), today = dd[st.day] || {};
-        h += '<div class="hf-card"><div class="hf-label">✅ يومك — اليوم ' + rmNum(st.day) + '</div><div class="rm-checks">' +
-          RM_DAILY.map(function(c){ return '<button type="button" class="rm-chk' + (today[c[0]] ? ' on' : '') + '" data-rmday="' + c[0] + '"><span>' + c[1] + '</span>' + c[2] + '</button>'; }).join("") + '</div>' +
-          '<div class="rm-cal">' + Array.apply(null, Array(st.days)).map(function(_, i){
-            var dx = dd[i + 1] || {}, c = RM_DAILY.filter(function(x){ return dx[x[0]]; }).length;
-            return '<span class="rm-cd' + (i + 1 === st.day ? ' now' : '') + (i + 1 > st.day ? ' fut' : '') + '" style="--f:' + (c / RM_DAILY.length).toFixed(2) + '">' + rmNum(i + 1) + '</span>';
-          }).join("") + '</div></div>';
+      if (st.phase === "ramadan" || st.phase === "eid"){
+        h += imMonth(st);   // (imsakiya.js)
       }
       if (khatm) h += khatmTodayHtml(); else h += '<div class="hf-card"><div class="hf-label">📗 خطة الختمة</div><div class="hf-meta">ختمة ولا أكتر في رمضان؟ اختار وإحنا نقسّم لك ورد كل يوم.</div><button type="button" class="btn primary block" data-rm="khatmTab" style="margin-top:10px">ابدأ خطة الختمة</button></div>';
       var v = RM_VIRTUES[(st.day > 0 ? st.day : new Date().getDate()) % RM_VIRTUES.length];
-      h += rmDuaCard("🌿 " + v[0], v[1], v[2]);
+      h += rmDuaCard("📜 حديث اليوم", v[1], v[2]);
+      h += imTimes(st);
     } else if (rm.tab === "khatm"){
       h += khatmHtml();
     } else if (rm.tab === "duas"){
@@ -11586,10 +11654,9 @@ const EVENING_ADHKAR = [
   function rmClick(e){
     var b = e.target.closest("button"); if (!b) return;
     var st = rmState();
-    if (b.hasAttribute("data-rmday")){
-      var dd = loadJSON(rmDayKey(st), {}), k = b.getAttribute("data-rmday"); dd[st.day] = dd[st.day] || {};
-      dd[st.day][k] = !dd[st.day][k]; saveJSON(rmDayKey(st), dd); rmRender(); return;
-    }
+    if (b.hasAttribute("data-im")){ imTap(b); return; }
+    if (b.hasAttribute("data-imday")){ rm.sel = +b.getAttribute("data-imday"); rmRender(); rm.el.querySelector(".im-card").scrollIntoView({ block: "nearest" }); return; }
+    if (b.hasAttribute("data-imshare")){ imShare(); return; }
     if (b.hasAttribute("data-rmprep")){
       var pr = loadJSON(rmPrepKey(st), {}), p = b.getAttribute("data-rmprep"); pr[p] = !pr[p]; saveJSON(rmPrepKey(st), pr); rmRender(); return;
     }
@@ -11688,6 +11755,7 @@ const EVENING_ADHKAR = [
     if (!card){
       card = document.createElement("div"); card.id = "rmHomeCard"; card.className = "rm-home";
       card.addEventListener("click", function(e){
+        var im = e.target.closest("[data-im]"); if (im){ imTap(im); return; }
         var b = e.target.closest("[data-rmh]"); if (!b) return;
         var a = b.getAttribute("data-rmh");
         if (a === "share"){
@@ -11709,13 +11777,14 @@ const EVENING_ADHKAR = [
     if (st.phase === "ramadan"){
       var t = rmFastTimes();
       if (t) h += '<div class="rm-home-times"><span>الإمساك <b>' + to12h(t.imsak) + '</b></span><span>الإفطار <b>' + to12h(t.iftar) + '</b></span>' + rmCountdown() + '</div>';
+      h += '<div class="im-home">' + imChecks(st, st.day) + '</div>';   // «إمساكيتي» (imsakiya.js)
     }
     if (khatm && khatm.read < khatmTotal() && khatmDayIdx() >= 1){
       var td = khatmToday(), left = td.b - td.a;
       h += '<button type="button" class="rm-home-kh" data-rmh="go"><span>📗</span><span><b>' + (left ? "ورد الختمة: " + rmPages(left) : "✓ خلّصت ورد الختمة النهارده") + '</b><small>' + (left ? "من " + khatmWhere(td.a) : "تقدر تكمّل وتسبق بكرة") + '</small></span><i>‹</i></button>';
     }
-    if (st.phase) h += '<div class="rm-home-acts">' + (st.phase === "eid" ? '<button type="button" data-rmh="duas">🤲 الأدعية</button><button type="button" data-rmh="khatm">📗 الختمة</button>' :
-      '<button type="button" data-rmh="today">🌙 يومي</button><button type="button" data-rmh="khatm">📗 الختمة</button><button type="button" data-rmh="duas">🤲 الأدعية</button><button type="button" data-rmh="prep">✅ التجهيزات</button>') + '</div>';
+    if (st.phase) h += '<div class="rm-home-acts">' + [["today", "🌙 يومي"], ["khatm", "📗 الختمة"], ["duas", "🤲 الأدعية"], ["prep", "✅ التجهيزات"]].filter(function(x){ return st.phase === "before" || (x[0] !== "prep" && (x[0] !== "today" || st.phase === "ramadan")); })
+      .map(function(x){ return '<button type="button" data-rmh="' + x[0] + '">' + (x[0] === "today" && st.phase === "ramadan" ? "🗓️ الشهر كله" : x[1]) + '</button>'; }).join("") + '</div>';
     card.innerHTML = h;
   }
   (function(){
@@ -13983,7 +14052,7 @@ const EVENING_ADHKAR = [
     var t = kmToday(), was = km.p.charAt(page - 1) === "1";
     if (t.p.indexOf(page) === -1){
       t.p.push(page);
-      if (t.p.length === km.goal) showToast("ما شاء الله — خلّصت ورد النهارده 🤍");
+      if (t.p.length === km.goal){ imAuto("wird"); showToast("ما شاء الله — خلّصت ورد النهارده 🤍"); }
     }
     km.p = km.p.slice(0, page - 1) + "1" + km.p.slice(page);
     if (!was && km.p.indexOf("0") === -1){
@@ -14824,6 +14893,7 @@ const EVENING_ADHKAR = [
   // ---------------- «الجديد في التطبيق»: once after an update, and any time from the settings ----------------
   var LN_NEWS = { id: 8, items: [
     ["📗", "شارك ختمتك", "صورة بورد كل يوم أو بالخطة كلها، وممكن تبعت صفحات الورد نفسها. من تبويب «الختمة»."],
+    ["🌙", "إمساكية رمضان", "علامات يومك ومواعيد الشهر. هتظهر لوحدها في الرئيسية أول يوم رمضان."],
     ["📤", "المشاركة بقت أسرع", "صور أجمل، ودوسة واحدة على «شارك»."],
     ["🕌", "أذان الفجر بصوت شيخك", "العفاسي وعبد الباسط والزهراني: الفجر بقى بصوتهم، بـ«الصلاة خير من النوم»."],
     ["🔇", "زرار الصوت يسكّت الأذان", "دوسة على زرار الصوت، فوق أو تحت، توقف الأذان و«صلِّ على محمد» على طول. (في نسخة التطبيق الجديدة)"]
