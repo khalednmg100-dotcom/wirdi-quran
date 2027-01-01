@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-d0W24PVZViH//9QDFxsG+pK2UAaGkg7sMwpdIb/gpN8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-q4P3Q5rvSkxnVcLBMJhxNMYRiYqioA+4tUZA/Zh1aJs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://verses.quran.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://media.way2quran.com https://archive.org https://*.archive.org https://cdn.mp3quran.net https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://suwaidan.com; connect-src 'self' https://www.mp3quran.net https://cdn.mp3quran.net https://api.quran.com https://api.aladhan.com https://fonts.googleapis.com https://fonts.gstatic.com https://everyayah.com https://verses.quran.com https://mirrors.quranicaudio.com https://server14.mp3quran.net https://audio.islamweb.net https://archive.org https://*.archive.org https://media.way2quran.com https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِرْدِي - حفظ القرآن الكريم والأذكار</title>
@@ -1028,9 +1028,6 @@
   .gift-foryou{margin-top:12px; padding:9px 12px; border-radius:14px; background:var(--gold-tint); color:var(--ink); font-weight:700; font-size:.92rem;}
 
   .sh-prev{max-height:22vh; overflow:auto; margin:6px 0 12px; padding:10px 12px; border-radius:14px; background:var(--paper-2); color:var(--ink-soft); font-size:.9rem; line-height:1.8; white-space:pre-line; text-align:right;}
-  .sh-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
-  .sh-app{display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 6px; border-radius:16px; border:1px solid var(--paper-3); background:var(--paper); color:var(--ink); font:inherit; cursor:pointer;}
-  .sh-app:active{transform:scale(.97);} .sh-ic{font-size:1.5rem; line-height:1.2;} .sh-app b{font-size:.9rem;} .sh-app small{font-size:.72rem; color:var(--ink-soft);}
 
   .gift-moods{margin-top:14px; padding-top:12px; border-top:1px dashed var(--paper-3);}
   .gift-mq{font-size:.82rem; font-weight:700; color:var(--ink-soft); margin-bottom:8px;}
@@ -1038,10 +1035,19 @@
   .gift-mood{border:1px solid var(--paper-3); background:var(--paper-2); color:var(--ink); border-radius:99px; padding:6px 12px; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer;}
   .gift-mood.on{background:var(--teal); border-color:var(--teal); color:#fff;}
   .gift-open{max-height:92vh; overflow-y:auto;}
-  .sh-img{display:flex; align-items:center; justify-content:center; min-height:200px; margin:6px auto 12px; max-width:260px; border-radius:16px; background:var(--paper-2); color:var(--ink-soft); font-size:.85rem; overflow:hidden;}
-  .sh-img img{display:block; width:100%; height:auto;}
-  .sh-main{width:100%; margin-bottom:8px;} .sh-save{width:100%;}
-  .sh-or{margin:14px 0 8px; font-size:.8rem; color:var(--ink-soft);}
+  .sh-img{display:grid; place-items:center; width:max-content; max-width:100%; min-width:150px; min-height:200px; margin:8px auto 12px; border-radius:18px; background:var(--paper-2); color:var(--ink-soft); font-size:.85rem; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.18);}
+  .sh-img canvas{display:block; height:min(46vh,430px); width:auto; max-width:100%;}
+  .sh-kh .sh-img{margin:6px auto 8px; min-height:160px;} .sh-kh .sh-img canvas{height:min(37vh,360px);}
+  .sh-main{width:100%; min-height:52px; font-size:1.1rem;}
+  .sh-acts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px;}
+  .sh-acts button{min-height:44px; border:1px solid var(--paper-3); border-radius:14px; background:var(--paper-2); color:var(--ink); font:inherit; font-size:min(.84rem,3.3vw); font-weight:700; white-space:nowrap; padding:0 2px; cursor:pointer;}
+  .sh-acts button:active{transform:scale(.97);} .sh-acts button:disabled{opacity:.5;}
+  .sh-pages{width:100%; margin-top:10px;}
+  .sh-seg{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; margin:8px 0; border-radius:14px; background:var(--paper-2);}
+  .sh-seg button{min-height:40px; border:0; border-radius:11px; background:none; color:var(--ink); font:inherit; font-weight:700; cursor:pointer;}
+  .sh-seg .on{background:var(--teal); color:#fff;}
+  .sh-nav{display:flex; align-items:center; justify-content:center; gap:14px;} .sh-nav[hidden]{display:none;} .sh-nav b{min-width:130px;}
+  .sh-nav button{width:44px; height:44px; border:0; border-radius:50%; background:var(--paper-2); color:var(--ink); font:inherit; font-size:1.5rem; line-height:1; cursor:pointer;} .sh-nav button:disabled{opacity:.3;}
 
   /* compact: the same width as the cards under it, about half the height it had */
   .mom-card{position:relative; margin:0 0 14px; padding:12px 14px 10px; border-radius:20px; text-align:center; overflow:hidden;
@@ -1173,7 +1179,7 @@
   .rc-x{position:absolute; top:8px; inset-inline-end:8px; width:26px; height:26px; border-radius:50%; border:0; background:var(--paper-3); color:inherit; font-size:.7rem; cursor:pointer;}
   .rm-behind{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding:8px 10px; border-radius:12px; background:var(--gold-tint); font-size:.8rem;}
   .ps-prev{display:grid; place-items:center; min-height:180px; margin:8px 0 12px; border-radius:14px; background:var(--paper-3); overflow:hidden; color:var(--ink-soft); font-size:.85rem;}
-  .ps-prev img{display:block; max-height:42vh; max-width:100%;}
+  .ps-prev canvas{display:block; height:42vh; width:auto; max-width:100%;}
   .ps-opts{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
   .ps-opt{display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 6px; border-radius:14px; border:1px solid var(--paper-3); background:var(--paper-2); color:var(--ink); font:inherit; cursor:pointer; text-align:center;}
   .ps-opt span{font-size:1.5rem;} .ps-opt b{font-size:.9rem;} .ps-opt small{font-size:.7rem; color:var(--ink-soft); line-height:1.5;}
@@ -1457,11 +1463,10 @@
   @keyframes wbIn{from{transform:translateY(100%);}} @keyframes wbPop{40%{transform:scale(1.07);}}
 
   /* ---- backgrounds of the share picture ---- */
-  .sh-bgt{font-size:.84rem; font-weight:800; margin:2px 0 6px;}
-  .sh-bgs{display:flex; gap:10px; overflow-x:auto; padding:4px 2px 12px; scrollbar-width:none;} .sh-bgs::-webkit-scrollbar{display:none;}
-  .sh-bgs > *{flex:none; border:0; background:none; padding:0; font:inherit; font-size:.7rem; color:var(--ink-soft); text-align:center; cursor:pointer;}
-  .sh-bgs i{position:relative; display:flex; align-items:center; justify-content:center; width:46px; height:62px; margin:0 auto 4px; border-radius:12px; overflow:hidden; border:1px solid var(--paper-3);} .sh-bgs u{width:28px; height:22px; border-radius:5px;}
-  .sh-bgs .on{color:var(--ink); font-weight:800;} .sh-bgs .on i{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--gold);}
+  .sh-bgs{display:flex; gap:12px; overflow-x:auto; padding:5px 5px 14px; scrollbar-width:none;} .sh-bgs::-webkit-scrollbar{display:none;}
+  .sh-bgs > *{flex:none; border:0; background:none; padding:0; margin:0; cursor:pointer;}
+  .sh-bgs i{position:relative; display:block; width:38px; height:38px; border-radius:50%; overflow:hidden; border:1px solid var(--paper-3);}
+  .sh-bgs .on i{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--gold);}
   .sh-col i{background:conic-gradient(#e74c3c,#f1c40f,#2ecc71,#3498db,#9b59b6,#e74c3c);} .sh-col input{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer;}
 
   /* ---- soft entrance: the cards rise one after the other when the home or one of its tabs opens ---- */
@@ -7864,11 +7869,6 @@ const EVENING_ADHKAR = [
   // open the phone's own share list (WhatsApp → «حالتي» or a chat, Facebook, Instagram…). The words alone can still
   // go as text from the same sheet.
   var SH_LINE = "صدقة جارية لأميرة حامد عبد الفتاح — حفظها الله";
-  var SH_APPS = [
-    ["wa", "🟢", "واتساب", "كلام بس"],
-    ["tg", "✈️", "تليجرام", "كلام بس"],
-    ["copy", "📋", "نسخ", "الكلام"],
-  ];
   function shIsApp(){ var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); }
   function shWN(){ var C = window.Capacitor; return C && C.Plugins && C.Plugins.WirdiNative; }
   function shOpen(url){
@@ -7918,6 +7918,7 @@ const EVENING_ADHKAR = [
   ];
   function shPick(){ var v = loadJSON("wirdi4-share-bg", "app"); return typeof v === "string" ? v : "app"; }
   function shShade(hex, k){ return "#" + [1, 3, 5].map(function(i){ var v = parseInt(hex.substr(i, 2), 16); v = Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); return ("0" + v.toString(16)).slice(-2); }).join(""); }
+  function shLight(hex){ return /^#[0-9a-f]{6}$/i.test(hex) ? [1, 3, 5].reduce(function(a, i, k){ return a + parseInt(hex.substr(i, 2), 16) * [.299, .587, .114][k]; }, 0) : 0; }
   function shTheme(id){
     id = id || shPick();
     var app = [shVar("--teal-deep", "#094B41"), shVar("--teal", "#0E6E5F")], t;
@@ -7925,7 +7926,8 @@ const EVENING_ADHKAR = [
       var l = [1, 3, 5].reduce(function(a, i, k){ return a + parseInt(id.substr(i, 2), 16) * [.299, .587, .114][k]; }, 0);
       t = { c: [id, shShade(id, l > 150 ? .25 : -.3)], d: "light", on: l > 150 ? "#2A2015" : "#fff" };
     } else t = SH_BG.filter(function(x){ return x.id === id; })[0] || SH_BG[0];
-    return { id: id, c: t.c || app, d: t.d, card: t.card, ink: t.ink, gold: t.gold || "#A9822A", on: t.on || "#fff" };
+    // (Athar's own colour is a light pink in the dark look: the writing on it turns dark there)
+    return { id: id, c: t.c || app, d: t.d, card: t.card, ink: t.ink, gold: t.gold || "#A9822A", on: t.on || (!t.c && shLight(app[1]) > 150 ? "#3A1A33" : "#fff") };
   }
   var SH_DECOR = {
     light: function(g, W, H){
@@ -7969,98 +7971,120 @@ const EVENING_ADHKAR = [
       });
     }
   };
-  var shIcon = null;
+  var shIcon = null, shReady = null;
+  var SH_F = { q: '"KFGQPC Hafs","Amiri Quran","Amiri",serif', am: '"Amiri","Traditional Arabic",serif', ui: '"Tajawal","Segoe UI",Tahoma,sans-serif' };
+  function shLoad(){   // the fonts and the icon, once
+    if (shReady) return shReady;
+    var fonts = ["700 60px Amiri", "400 60px Amiri", "700 40px Tajawal", "400 40px Tajawal", "60px 'KFGQPC Hafs'"].map(function(f){ return document.fonts && document.fonts.load ? document.fonts.load(f, "بسم الله").catch(function(){}) : null; });
+    return (shReady = Promise.all(fonts.concat([new Promise(function(res){ var im = new Image(); im.onload = function(){ shIcon = im; res(); }; im.onerror = function(){ shReady = null; res(); }; im.src = "icon-192.png"; })])));
+  }
+  // one line, made smaller until it fits the width
+  function shFit(g, t, x, y, maxW, size, weight, fam){ for (; size > 16; size -= 2){ g.font = weight + " " + size + "px " + fam; if (g.measureText(t).width <= maxW) break; } g.fillText(t, x, y); }
+  // the eight-pointed star between two lines
+  function shStar(g, x, y, r, gold){
+    g.save(); g.fillStyle = gold; g.translate(x, y); g.fillRect(-170, -1.5, 130, 3); g.fillRect(40, -1.5, 130, 3);
+    g.fillRect(-r, -r, r * 2, r * 2); g.rotate(Math.PI / 4); g.fillRect(-r, -r, r * 2, r * 2); g.restore();
+  }
+  // o = { kicker, body, ref, quran, foot } (words), or { kicker, foot, h, paint(g, x, y, w, h, theme, fonts) } (a card that draws itself)
   function shDraw(o){
-    var QF = '"KFGQPC Hafs","Amiri Quran","Amiri",serif', AF = '"Amiri","Traditional Arabic",serif', UF = '"Tajawal","Segoe UI",Tahoma,sans-serif';
-    var fonts = ["700 60px Amiri", "400 60px Amiri", "700 40px Tajawal", "60px 'KFGQPC Hafs'"].map(function(f){ return document.fonts && document.fonts.load ? document.fonts.load(f, "بسم الله").catch(function(){}) : null; });
-    var icon = shIcon ? Promise.resolve(shIcon) : new Promise(function(res){ var im = new Image(); im.onload = function(){ shIcon = im; res(im); }; im.onerror = function(){ res(null); }; im.src = "icon-192.png"; });
-    return Promise.all(fonts.concat([icon])).then(function(r){
-      var ic = r[r.length - 1], W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
+    return shLoad().then(function(){
+      var W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
       var g = c.getContext("2d"); g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle";
       var th = shTheme(), gold = th.gold, on = th.on;
       var bg = g.createLinearGradient(0, 0, W * 0.4, H); th.c.forEach(function(x, i){ bg.addColorStop(i / (th.c.length - 1), x); }); g.fillStyle = bg; g.fillRect(0, 0, W, H);
       g.save(); (SH_DECOR[th.d] || SH_DECOR.light)(g, W, H, th); g.restore();
-      // the words: the biggest size that fits the card
-      var cardX = 80, cardW = W - 160, padX = 70, maxTextH = 1020, size = o.quran ? 66 : 62, lines, lh, fam = o.quran ? QF : AF;
-      for (; size >= 30; size -= 2){ g.font = (o.quran ? "400 " : "700 ") + size + "px " + fam; lines = shWrap(g, o.body, cardW - padX * 2); lh = size * (o.quran ? 1.95 : 1.75); if (lines.length * lh <= maxTextH) break; }
-      var refH = o.ref ? 80 : 0, kickH = o.kicker ? 96 : 0, textH = lines.length * lh, cardH = textH + 140 + refH;
-      var top = Math.max(240, (H - 420 - cardH - kickH - (o.foot ? 120 : 0)) / 2 + 40);
-      if (o.kicker){
-        g.font = "700 40px " + UF; var kw = Math.min(W - 160, g.measureText(o.kicker).width + 80);
-        shRound(g, (W - kw) / 2, top, kw, 74, 37); g.fillStyle = on === "#fff" ? "rgba(255,255,255,.18)" : "rgba(0,0,0,.08)"; g.fill();
-        g.fillStyle = on; g.fillText(o.kicker, W / 2, top + 39); top += kickH;
+      var X = 64, CW = W - 128, kickH = o.kicker ? 116 : 0, foot = [], footH = 0, area0 = 150, area1 = H - 250;
+      if (o.foot){ g.font = "700 48px " + SH_F.am; foot = shWrap(g, o.foot, W - 200).slice(0, 2); footH = 50 + foot.length * 66; }
+      var room = area1 - area0 - kickH - footH, lines, lh, size, fam = o.quran ? SH_F.q : SH_F.am, cardH = o.h;
+      if (!o.paint){   // the words: the biggest size that fits the card
+        var extra = 170 + (o.ref ? 92 : 30);
+        for (size = o.quran ? 76 : 72; size >= 28; size -= 2){ g.font = (o.quran ? "400 " : "700 ") + size + "px " + fam; lines = shWrap(g, o.body, CW - 130); lh = size * (o.quran ? 1.95 : 1.72); if (lines.length * lh + extra <= room) break; }
+        cardH = lines.length * lh + extra;
       }
-      g.save(); g.shadowColor = "rgba(0,0,0,.25)"; g.shadowBlur = 50; g.shadowOffsetY = 18;
-      shRound(g, cardX, top, cardW, cardH, 48); g.fillStyle = th.card || "#FFFDF8"; g.fill(); g.restore();
-      g.save(); shRound(g, cardX + 16, top + 16, cardW - 32, cardH - 32, 36); g.globalAlpha = .45; g.strokeStyle = gold; g.lineWidth = 3; g.stroke(); g.restore();
-      g.fillStyle = gold; g.fillRect(W / 2 - 60, top + 42, 120, 6);
-      g.fillStyle = th.ink || "#2A2015"; g.font = (o.quran ? "400 " : "700 ") + size + "px " + fam;
-      lines.forEach(function(l, i){ g.fillText(l, W / 2, top + 80 + lh * i + lh / 2); });
-      if (o.ref){ g.font = "700 36px " + UF; g.fillStyle = gold; g.fillText(o.ref, W / 2, top + 80 + textH + 50); }
+      var top = area0 + Math.max(0, (room - cardH) / 2);
+      if (o.kicker){
+        g.font = "700 46px " + SH_F.ui; var kw = Math.min(W - 128, g.measureText(o.kicker).width + 90);
+        shRound(g, (W - kw) / 2, top, kw, 86, 43); g.fillStyle = on === "#fff" ? "rgba(255,255,255,.18)" : "rgba(0,0,0,.08)"; g.fill();
+        g.fillStyle = on; shFit(g, o.kicker, W / 2, top + 45, W - 190, 46, "700", SH_F.ui); top += kickH;
+      }
+      g.save(); g.shadowColor = "rgba(0,0,0,.28)"; g.shadowBlur = 60; g.shadowOffsetY = 20;
+      shRound(g, X, top, CW, cardH, 56); g.fillStyle = th.card || "#FFFDF8"; g.fill(); g.restore();
+      g.save(); shRound(g, X + 16, top + 16, CW - 32, cardH - 32, 42); g.globalAlpha = .4; g.strokeStyle = gold; g.lineWidth = 3; g.stroke(); g.restore();
+      if (o.paint){ g.save(); o.paint(g, X, top, CW, cardH, th, SH_F); g.restore(); }
+      else {
+        shStar(g, W / 2, top + 72, 13, gold);
+        g.fillStyle = th.ink || "#2A2015"; g.font = (o.quran ? "400 " : "700 ") + size + "px " + fam;
+        lines.forEach(function(l, i){ g.fillText(l, W / 2, top + 116 + lh * i + lh / 2); });
+        if (o.ref){ g.fillStyle = gold; shFit(g, o.ref, W / 2, top + cardH - 84, CW - 130, 40, "700", SH_F.ui); }
+      }
       top += cardH + 50;
-      if (o.foot){ g.font = "700 44px " + AF; g.fillStyle = on; shWrap(g, o.foot, W - 200).slice(0, 2).forEach(function(l, i){ g.fillText(l, W / 2, top + 30 + i * 62); }); }
-      // the app
-      var by = H - 210;
-      if (ic){ g.save(); shRound(g, W / 2 - 60, by - 190, 120, 120, 30); g.clip(); g.drawImage(ic, W / 2 - 60, by - 190, 120, 120); g.restore(); }
-      g.fillStyle = on; g.font = "700 72px " + AF; g.fillText(document.title.split(" - ")[0], W / 2, by + 10);
-      g.font = "400 34px " + UF; g.globalAlpha = .88; g.fillText(SH_LINE, W / 2, by + 85);
+      if (foot.length){ g.font = "700 48px " + SH_F.am; g.fillStyle = on; foot.forEach(function(l, i){ g.fillText(l, W / 2, top + 24 + i * 66); }); }
+      // the app: its icon beside its name, the sadaqah line under them
+      var name = document.title.split(" - ")[0], by = H - 170;
+      g.font = "700 66px " + SH_F.am; var nw = g.measureText(name).width, iw = shIcon ? 96 : 0, full = nw + (iw ? iw + 24 : 0), rx = (W + full) / 2;
+      if (shIcon){ g.save(); shRound(g, rx - iw, by - 48, iw, iw, 24); g.clip(); g.drawImage(shIcon, rx - iw, by - 48, iw, iw); g.restore(); }
+      g.fillStyle = on; g.fillText(name, rx - full + nw / 2, by);
+      g.globalAlpha = .88; shFit(g, SH_LINE, W / 2, by + 88, W - 128, 34, "400", SH_F.ui); g.globalAlpha = 1;
       return c;
     });
   }
-  function shBlob(c){ return new Promise(function(res){ c.toBlob(function(b){ res(b); }, "image/png"); }); }
 
-  // ---- the sheet: the picture first, the words as text below ----
-  function shareSheet(txt, card){
-    card = card || shParse(txt);
-    var btns = SH_APPS.map(function(a){ return '<button type="button" class="sh-app" data-sh="' + a[0] + '"><span class="sh-ic">' + a[1] + '</span><b>' + a[2] + '</b><small>' + a[3] + '</small></button>'; }).join("");
-    var s = ptSheet('<h3>📤 شارك</h3><div class="sh-img"><span>بتتعمل الصورة…</span></div>' +
-      '<div class="sh-bgt">🎨 غيّر الخلفية</div><div class="sh-bgs">' + SH_BG.map(function(b){ var t = shTheme(b.id); return '<button type="button" data-bg="' + b.id + '"><i style="background:linear-gradient(160deg,' + t.c.join(",") + ')"><u style="background:' + (t.card || "#FFFDF8") + '"></u></i>' + b.n + '</button>'; }).join("") +
-      '<label class="sh-col"><i><input type="color" value="#7a4fb5" aria-label="اختار لون الخلفية"></i>لونك</label></div>' +
-      '<button type="button" class="btn primary sh-main" data-sh="img" disabled>' + (card.link ? "📤 شارك التطبيق ومعاه اللينك" : "📤 شارك الصورة — حالة أو رسالة") + '</button>' +
-      '<button type="button" class="btn ghost sh-save" data-sh="save" disabled>⬇ حفظ الصورة</button>' +
-      '<div class="sh-or">أو ابعت الكلام بس</div><div class="sh-grid">' + btns + '</div>');
+  // ---- the sheet: the picture, its colours, one big button ----
+  // opt = { title, top, more }: html above the picture / under the big button. Returns { el, set(txt, card) }.
+  function shareSheet(txt, card, opt){
+    opt = opt || {};
+    var s = ptSheet('<h3>' + (opt.title || "📤 شارك") + '</h3>' + (opt.top || "") + '<div class="sh-img"><span>لحظة…</span></div>' +
+      '<div class="sh-bgs">' + SH_BG.map(function(b){ return '<button type="button" data-bg="' + b.id + '" aria-label="خلفية ' + b.n + '"><i style="background:linear-gradient(160deg,' + shTheme(b.id).c.join(",") + ')"></i></button>'; }).join("") +
+      '<label class="sh-col"><i><input type="color" value="#7a4fb5" aria-label="اختار لون الخلفية"></i></label></div>' +
+      '<button type="button" class="btn primary sh-main" data-sh="img" disabled>📤 شارك</button>' + (opt.more || "") +
+      '<div class="sh-acts"><button type="button" data-sh="save" disabled>⬇ احفظ الصورة</button><button type="button" data-sh="copy">📋 انسخ الكلام</button><button type="button" data-sh="wa">💬 واتساب كلام</button></div>');
     s.classList.add("sh-sheet");
-    var canvas = null, turn = 0, strip = s.querySelector(".sh-bgs"), col = s.querySelector(".sh-col input");
+    var canvas = null, file = null, turn = 0, strip = s.querySelector(".sh-bgs"), col = s.querySelector(".sh-col input"), btns = s.querySelectorAll('[data-sh="img"], [data-sh="save"]');
     function draw(){
       var my = ++turn, id = shPick(), own = id.charAt(0) === "#";
       strip.querySelectorAll("[data-bg]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-bg") === id); });
       strip.querySelector(".sh-col").classList.toggle("on", own); if (own) col.value = id;
       shDraw(card).then(function(c){
         if (my !== turn) return;
-        canvas = c;
-        var box = s.querySelector(".sh-img"); if (!box) return;
-        box.innerHTML = ""; var im = new Image(); im.src = c.toDataURL("image/jpeg", 0.8); im.alt = "صورة المشاركة"; box.appendChild(im);
-        s.querySelectorAll(".sh-main, .sh-save").forEach(function(b){ b.disabled = false; });
-      }, function(){ var box = s.querySelector(".sh-img"); if (box) box.textContent = "تعذر عمل الصورة — ابعت الكلام بس"; });
+        canvas = c; file = null;
+        var box = s.querySelector(".sh-img"); box.innerHTML = ""; c.setAttribute("role", "img"); c.setAttribute("aria-label", "صورة المشاركة"); box.appendChild(c);
+        btns.forEach(function(b){ b.disabled = false; });
+        // the file is made while the person looks at it, so the tap opens the share list at once
+        setTimeout(function(){ if (my === turn && s.isConnected) psBlob(c).then(function(b){ if (my === turn) file = b; }); }, 60);
+      }).catch(function(){ if (my !== turn) return; btns.forEach(function(b){ b.disabled = true; }); s.querySelector(".sh-img").textContent = "تعذر عمل الصورة — ابعت الكلام بس"; });
     }
-    strip.addEventListener("click", function(e){ var b = e.target.closest("[data-bg]"); if (b){ saveJSON("wirdi4-share-bg", b.getAttribute("data-bg")); draw(); } });
-    var ct = 0; col.addEventListener("input", function(){ clearTimeout(ct); ct = setTimeout(function(){ saveJSON("wirdi4-share-bg", col.value); draw(); }, 120); });
-    draw();
+    function pick(v){ saveJSON("wirdi4-share-bg", v); draw(); }
+    strip.addEventListener("click", function(e){ var b = e.target.closest("[data-bg]"); if (b) pick(b.getAttribute("data-bg")); });
+    var ct = 0; col.addEventListener("input", function(){ clearTimeout(ct); ct = setTimeout(function(){ pick(col.value); }, 120); });
     s.addEventListener("click", function(e){
       var b = e.target.closest("[data-sh]"); if (!b) return;
-      var k = b.getAttribute("data-sh"), t = encodeURIComponent(txt);
-      if (k === "img" || k === "save"){ if (canvas) shPicture(canvas, k === "save", card.link ? txt : ""); return; }
-      if (k === "wa") shOpen("https://api.whatsapp.com/send?text=" + t);
-      else if (k === "tg") shOpen("https://t.me/share/url?url=" + t);   // the words only — no web address
-      else if (k === "copy") shCopy(txt, "اتنسخ ✓");
-      ptSheetClose();
+      var k = b.getAttribute("data-sh");
+      if (k === "save"){ if (canvas) shSave(canvas); return; }
+      if (k === "img"){ if (canvas) shPicture(canvas, file, card.link ? txt : ""); return; }
+      if (k === "copy"){ shCopy(txt, "اتنسخ ✓"); return; }
+      shOpen("https://api.whatsapp.com/send?text=" + encodeURIComponent(txt)); ptSheetClose();
     });
+    function set(t, c){ txt = t; card = c || shParse(t); draw(); }
+    if (txt) set(txt, card);
+    return { el: s, set: set };
   }
-  function shPicture(c, save, txt){
-    var WN = shWN(), name = "share-" + Date.now() + ".png";
-    // the phone app with the native share (new version)
-    if (WN && WN.shareImage){
-      var data = c.toDataURL("image/png").split(",")[1];
-      (save ? WN.saveImage({ data: data }) : WN.shareImage({ data: data, text: txt || "" })).then(function(){ if (save) showToast("اتحفظت في الصور ✓"); }, function(){ showToast("تعذر — جرّب تاني"); });
+  function shBlob(c){ return new Promise(function(res){ c.toBlob(function(b){ res(b); }, "image/png"); }); }
+  function shPicture(c, ready, txt){
+    var WN = shWN();
+    if (WN && WN.shareImage && !WN.shareFiles){   // an older phone app: PNG only
+      WN.shareImage({ data: c.toDataURL("image/png").split(",")[1], text: txt || "" }).catch(function(){ showToast("تعذر — جرّب تاني"); });
       return;
     }
+    if (ready) psShareFiles([{ blob: ready, name: "share.jpg" }], txt);
+    else psBlob(c).then(function(b){ psShareFiles([{ blob: b, name: "share.jpg" }], txt); });
+  }
+  function shSave(c){
+    var WN = shWN();
+    if (WN && WN.saveImage){ WN.saveImage({ data: c.toDataURL("image/png").split(",")[1] }).then(function(){ showToast("اتحفظت في الصور ✓"); }, function(){ showToast("تعذر الحفظ — جرّب تاني"); }); return; }
+    if (shIsApp()){ showToast("حفظ الصورة محتاج النسخة الجديدة من التطبيق 🤍"); return; }
     shBlob(c).then(function(blob){
-      var file = new File([blob], name, { type: "image/png" });
-      if (!save && navigator.canShare && navigator.canShare({ files: [file] })){ navigator.share(txt ? { files: [file], text: txt } : { files: [file] }).catch(function(){}); return; }
-      if (shIsApp()){ showToast("مشاركة الصورة محتاجة النسخة الجديدة من التطبيق 🤍"); return; }
-      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-      showToast(save ? "اتحفظت ✓" : "الجهاز ده مش بيشارك صور — اتحفظت، ابعتها من الصور");
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "share-" + Date.now() + ".png"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); showToast("اتحفظت ✓");
     });
   }
 
@@ -8256,7 +8280,7 @@ const EVENING_ADHKAR = [
   setInterval(function(){ ptRefresh(); checkPrayerReminders(); }, 30000);
   // Android keeps the app alive in the background, so a new deploy only shows after a real restart:
   // on coming back, ask the site for its build stamp and reload if it is newer (never mid-recitation)
-  var WIRDI_BUILD = "052fe8650510", verChecked = 0, verTouched = false;
+  var WIRDI_BUILD = "a46d743eed6e", verChecked = 0, verTouched = false;
   document.addEventListener("pointerdown", function(){ verTouched = true; }, { capture: true, once: true });
   function wirdiAudioBusy(){
     var list = [].slice.call(document.querySelectorAll("audio"));
@@ -11506,7 +11530,7 @@ const EVENING_ADHKAR = [
     var tot = khatmTotal(), pct = Math.round(khatm.read / tot * 100);
     if (khatm.read >= tot) return '<div class="hf-card rm-khatm"><div class="hf-label">📗 خطة الختمة</div><div class="rm-done">🎉 ختمت ' + (khatm.n === 1 ? "الختمة" : rmNum(khatm.n) + " ختمات") + ' — تقبّل الله منك</div><button type="button" class="btn ghost block" data-rm="dua">دعاء الختم</button><button type="button" class="btn ghost block" data-rm="khatmTab" style="margin-top:8px">خطة جديدة</button></div>';
     var d = khatmDayIdx();
-    if (d < 1) return '<div class="hf-card rm-khatm"><div class="hf-label">📗 خطة الختمة</div><div class="hf-meta">الخطة هتبدأ ' + rmParse(khatm.start).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }) + ' — ' + rmPages(Math.round(tot / khatm.days)) + ' في اليوم</div><button type="button" class="btn ghost block" data-rm="khatmTab" style="margin-top:10px">تفاصيل الخطة</button></div>';
+    if (d < 1) return '<div class="hf-card rm-khatm"><div class="hf-label">📗 خطة الختمة</div><div class="hf-meta">الخطة هتبدأ ' + rmParse(khatm.start).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }) + ' — ' + rmPages(Math.round(tot / khatm.days)) + ' في اليوم</div><button type="button" class="btn ghost block" data-rm="khatmTab" style="margin-top:10px">تفاصيل الخطة</button><button type="button" class="btn ghost block" data-rm="sharePlan" style="margin-top:8px">📤 شارك الخطة</button></div>';
     var t = khatmToday(), left = t.b - t.a;
     var h = '<div class="hf-card rm-khatm"><div class="rm-kh-top"><div class="hf-label">📗 ورد الختمة — اليوم ' + rmNum(Math.min(d, khatm.days)) + '</div><span class="rm-pct">' + rmNum(pct) + '٪</span></div>' +
       '<div class="bar"><div class="fill" style="width:' + pct + '%"></div></div>';
@@ -11518,7 +11542,7 @@ const EVENING_ADHKAR = [
       if (khatm.split && left >= 5) h += '<div class="rm-split">' + khatmSplit(t.a, t.b).map(function(s){ var done = khatm.read >= s[2]; return '<div class="' + (done ? 'on' : '') + '"><small>' + s[0] + '</small><b>' + (s[2] > s[1] ? rmPages(s[2] - s[1]) : "—") + '</b><i>ص ' + rmNum(khatmPage(s[1])) + '</i></div>'; }).join("") + '</div>';
     }
     h += '<div class="rm-kh-acts"><button type="button" class="btn primary" data-rm="go">📖 ' + (khatm.read ? "كمّل القراءة" : "ابدأ القراءة") + '</button>' +
-      (left ? '<button type="button" class="btn ghost" data-rm="doneToday">✓ قرأت ورد النهارده</button>' : '') + '<button type="button" class="btn ghost" data-rm="setPage">✏️ وصلت لصفحة…</button></div></div>';
+      (left ? '<button type="button" class="btn ghost" data-rm="doneToday">✓ قرأت ورد النهارده</button>' : '') + '<button type="button" class="btn ghost" data-rm="setPage">✏️ وصلت لصفحة…</button><button type="button" class="btn ghost" data-rm="shareDay">📤 شارك ورد اليوم</button></div></div>';
     return h;
   }
   function khatmHtml(){
@@ -11527,7 +11551,7 @@ const EVENING_ADHKAR = [
       h += khatmTodayHtml();
       // the whole plan, day by day
       var tot = khatmTotal(), d0 = khatmDayIdx(), per0 = khatm.rb ? Math.round((tot - khatm.rb.read) / (khatm.days - khatm.rb.d + 1)) : Math.round(tot / khatm.days);
-      h += '<div class="hf-card"><div class="hf-label">🗓️ الخطة كاملة — ' + (khatm.n === 1 ? "ختمة واحدة" : rmNum(khatm.n) + " ختمات") + ' في ' + rmDays(khatm.days) + '</div><div class="hf-meta">' + rmPages(per0) + ' في اليوم (' + khatmJuzLabel(per0) + ')' + (khatm.split ? ' • مقسّمة على الصلوات الخمس' : '') + '</div><div class="rm-plan">';
+      h += '<div class="hf-card"><div class="hf-label">🗓️ الخطة كاملة — ' + (khatm.n === 1 ? "ختمة واحدة" : rmNum(khatm.n) + " ختمات") + ' في ' + rmDays(khatm.days) + '</div><div class="hf-meta">' + rmPages(per0) + ' في اليوم (' + khatmJuzLabel(per0) + ')' + (khatm.split ? ' • مقسّمة على الصلوات الخمس' : '') + '</div><button type="button" class="btn primary block" data-rm="sharePlan" style="margin-top:10px">📤 شارك الخطة</button><div class="rm-plan">';
       for (var d = 1; d <= khatm.days; d++){
         var a = khatmUpTo(d - 1), b = khatmUpTo(d), done = khatm.read >= b, cls = done ? " on" : (d === d0 ? " now" : "");
         if (b <= a){ h += '<div class="rm-pd on"><span class="rm-pdn">' + rmNum(d) + '</span><span class="rm-pdt">—</span><span class="rm-pdc"></span></div>'; continue; }
@@ -11584,6 +11608,8 @@ const EVENING_ADHKAR = [
     else if (a === "rebalance"){ khatmRebalance(); rmRender(); rmHomeRender(); showToast("اتوزّعت على باقي الأيام 🤍"); if (window.__wirdiReschedule) window.__wirdiReschedule(); }
     else if (a === "doneToday"){ var t = khatmToday(); khatmAdd(t.b - t.a); rmRender(); rmHomeRender(); }
     else if (a === "setPage") khatmSetPage();
+    else if (a === "shareDay") khatmShare("day");
+    else if (a === "sharePlan") khatmShare("plan");   // (khatmashare.js)
     else if (a === "dua") khatmDuaSheet(0);
     else if (a === "edit"){ rm.editing = true; rm.form = null; rmRender(); }
     else if (a === "cancel"){ rm.editing = false; rm.form = null; rmRender(); }
@@ -12181,7 +12207,14 @@ const EVENING_ADHKAR = [
   }
   function psJuzPages(j){ var out = []; MUSHAF_PAGES.forEach(function(pg){ if (pg.j === j) out.push(pg.p); }); return out; }
   function psB64(blob){ return new Promise(function(res, rej){ var fr = new FileReader(); fr.onload = function(){ res(String(fr.result).split(",")[1]); }; fr.onerror = rej; fr.readAsDataURL(blob); }); }
-  function psBlob(c, type){ return new Promise(function(res){ c.toBlob(res, type || "image/jpeg", 0.92); }); }
+  // (not toBlob: the browser leaves it for a quiet moment, up to a second for each picture)
+  function psBlob(c, type){
+    return new Promise(function(res){
+      var u = c.toDataURL(type || "image/jpeg", 0.92), b = atob(u.slice(u.indexOf(",") + 1)), n = b.length, a = new Uint8Array(n);
+      for (var i = 0; i < n; i++) a[i] = b.charCodeAt(i);
+      res(new Blob([a], { type: u.slice(5, u.indexOf(";")) }));
+    });
+  }
   // hand files to the phone: the app's share list (new version: several files / a video), the browser's, or save them
   function psShareFiles(files, text){
     var WN = shWN();
@@ -12192,7 +12225,7 @@ const EVENING_ADHKAR = [
     if (files.length === 1 && WN && WN.shareImage && /^image/.test(files[0].blob.type))
       return psB64(files[0].blob).then(function(d){ return WN.shareImage({ data: d, text: "" }); });
     var fs = files.map(function(f){ return new File([f.blob], f.name, { type: f.blob.type }); });
-    if (navigator.canShare && navigator.canShare({ files: fs })) return navigator.share({ files: fs }).catch(function(){});
+    if (navigator.canShare && navigator.canShare({ files: fs })) return navigator.share(text ? { files: fs, text: text } : { files: fs }).catch(function(){});
     if (WN && WN.saveImage && files.every(function(f){ return /^image/.test(f.blob.type); })){
       return files.reduce(function(pr, f){ return pr.then(function(){ return psB64(f.blob).then(function(d){ return WN.saveImage({ data: d }); }); }); }, Promise.resolve())
         .then(function(){ showToast("اتحفظت " + (files.length > 1 ? toArabicIndic(files.length) + " صور" : "الصورة") + " في الصور ✓ — ابعتها من هناك"); });
@@ -12217,7 +12250,7 @@ const EVENING_ADHKAR = [
     var tj = psTajweed();
     psFonts([p], tj).then(function(){
       var box = s.querySelector(".ps-prev"); if (!box) return;
-      var im = new Image(); im.alt = "صورة الصفحة"; im.src = psPageCanvas(p, tj).toDataURL("image/jpeg", 0.7); box.innerHTML = ""; box.appendChild(im);
+      box.innerHTML = ""; box.appendChild(psPageCanvas(p, tj));
     }, function(){ var box = s.querySelector(".ps-prev"); if (box) box.textContent = "محتاج إنترنت أول مرة علشان خط المصحف"; });
     s.addEventListener("click", function(e){
       var b = e.target.closest("[data-ps]"); if (!b) return;
@@ -13995,6 +14028,7 @@ const EVENING_ADHKAR = [
           '<label>صفحات اليوم <select id="kmGoal">' + [1, 2, 4, 5, 10, 20].map(function(x){ return '<option value="' + x + '"' + (x === km.goal ? " selected" : "") + '>' + toArabicIndic(x) + '</option>'; }).join("") + '</select></label></div>' +
           '<div class="bar"><div class="fill" style="width:' + Math.min(100, Math.round(t / km.goal * 100)) + '%"></div></div>' +
           '<button type="button" class="btn primary block km-go" data-km="go"><b>' + (n || at > 1 ? "كمّل القراءة" : "ابدأ القراءة") + '</b><small>سورة ' + surahName(pg.r[0][0]) + ' • صفحة ' + toArabicIndic(at) + '</small></button>' +
+          '<button type="button" class="btn ghost block" data-km="share" style="margin-top:8px">📤 شارك ورد النهارده</button>' +
           '<div class="km-hint">الصفحة بتتحسب لوحدها بعد ١٢ ثانية قراءة' + (n ? '<br><button type="button" data-km="new">ختمة جديدة</button>' : "") + '</div>';
       }
       h += '</div>';
@@ -14019,6 +14053,7 @@ const EVENING_ADHKAR = [
         var a = b.getAttribute("data-km");
         if (a === "go") openMushaf(lastPage(), "home");
         else if (a === "dua") khatmDuaSheet(0);
+        else if (a === "share") khatmShare("day");
         else if (a === "new" && (km.p.indexOf("0") === -1 || confirm("تبدأ ختمة جديدة؟ النجوم هترجع فاضية من الأول."))){
           km.p = new Array(605).join("0"); km.day = null; kmSave(); saveJSON(STORE_MUSHAF_PAGE, 1); mushafPageNum = 1; draw();
         }
@@ -14032,6 +14067,147 @@ const EVENING_ADHKAR = [
     new MutationObserver(window.kmRender).observe(home, { attributes: true, attributeFilter: ["hidden", "data-tab"] });
     draw();
   })();
+
+  // ---------------- Share the khatm: the whole plan in one picture, or one day's wird (and its pages) ----------------
+  // «ورد اليوم»  a picture of one day: from where to where, and its share after each prayer. ‹ › moves between the days.
+  // «الخطة كلها» a picture of the whole plan, day by day. Both follow the plan, never what the person is behind with.
+  // Without a plan the day's wird is the pages of «صفحات اليوم» from where the reading stopped.
+  function khsPg(i){ return khatmPage(i); }
+  function khsDate(d, o){ var s = khatm && rmParse(khatm.start); return s ? new Date(s.getFullYear(), s.getMonth(), s.getDate() + d - 1).toLocaleDateString("ar-EG", o || { weekday: "long", day: "numeric", month: "long" }) : ""; }
+  function khsN(n){ return n === 1 ? "ختمة" : n === 2 ? "ختمتين" : rmNum(n) + " ختمات"; }
+  function khsDay(d){   // { d, a, b }: pages [a, b) of day d of the plan
+    if (khatm) return { d: d, of: khatm.days, a: khatmUpTo(d - 1), b: khatmUpTo(d), date: khsDate(d), split: !!khatm.split };
+    var a = Math.max(0, Math.min(603, (+loadJSON(STORE_MUSHAF_PAGE, 1) || 1) - 1));
+    return { d: 0, of: 0, a: a, b: Math.min(604, a + km.goal), date: new Date().toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }), split: false };
+  }
+  function khsEnds(x){   // the first and the last ayah of the day
+    var p = khsPg(x.a), q = khsPg(x.b - 1), r = MUSHAF_PAGES[p - 1].r[0], l = MUSHAF_PAGES[q - 1].r, e = l[l.length - 1];
+    return { from: { s: surahName(r[0]), a: r[1], p: p }, to: { s: surahName(e[0]), a: e[2], p: q }, j1: MUSHAF_PAGES[p - 1].j, j2: MUSHAF_PAGES[q - 1].j };
+  }
+  function khsJuz(e){ return e.j1 === e.j2 ? "الجزء " + rmNum(e.j1) : "الجزء " + rmNum(e.j1) + " و" + rmNum(e.j2); }
+  function khsJuzFull(x, e){ return e.j1 === e.j2 || e.j2 === e.j1 + 1 ? khsJuz(e) : "من الجزء " + rmNum(e.j1) + " إلى " + rmNum(e.j2); }
+  function khsRange(a, b){ var p = khsPg(a), q = khsPg(b - 1); return "ص " + rmNum(p) + (q !== p ? " – " + rmNum(q) : ""); }
+
+  function khsDayCard(x){
+    var e = khsEnds(x), n = x.b - x.a, parts = x.split && n >= 5 ? khatmSplit(x.a, x.b) : null, many = khatm && khatm.n > 1;
+    var k1 = khatmNo(x.a), k2 = khatmNo(x.b - 1), over = k1 !== k2;   // a day that ends one khatma and starts the next
+    var info = rmPages(n) + (over ? " • من الختمة " + rmNum(k1) + " إلى " + rmNum(k2) : " • " + khsJuzFull(x, e) + (many ? " • الختمة " + rmNum(k1) + " من " + rmNum(khatm.n) : ""));
+    var txt = "📗 ورد " + (x.d ? "اليوم " + rmNum(x.d) + " من " + rmNum(x.of) : "النهارده") + " — " + x.date + "\n\n" +
+      "من: سورة " + e.from.s + " آية " + rmNum(e.from.a) + " (ص " + rmNum(e.from.p) + ")\nإلى: سورة " + e.to.s + " آية " + rmNum(e.to.a) + " (ص " + rmNum(e.to.p) + ")\n" + info +
+      (parts ? "\n\n" + parts.map(function(s){ return "• " + s[0] + ": " + khsRange(s[1], s[2]); }).join("\n") : "") + "\n\nاقرأ معانا 🤍";
+    return { txt: txt, card: { kicker: "📗 ختمة القرآن", foot: !x.d || x.d === khatmDayIdx() ? "اقرأ معانا ورد النهارده 🤍" : "اقرأ معانا 🤍", h: parts ? 1130 : 850, paint: function(g, X, Y, W, H, th, F){
+      var cx = X + W / 2, y = Y + 60, ink = th.ink || "#2A2015", R = 150;
+      // the day in a ring that fills along the plan
+      g.lineWidth = 20; g.lineCap = "round"; g.strokeStyle = th.gold; g.globalAlpha = .2; g.beginPath(); g.arc(cx, y + R, R, 0, 7); g.stroke(); g.globalAlpha = 1;
+      g.beginPath(); g.arc(cx, y + R, R, -Math.PI / 2, -Math.PI / 2 - Math.PI * 2 * (x.d ? x.d / x.of : 1), true); g.stroke();
+      g.fillStyle = ink;
+      if (x.d){
+        g.font = "700 36px " + F.ui; g.fillText("اليوم", cx, y + R - 74);
+        g.font = "700 124px " + F.ui; g.fillText(rmNum(x.d), cx, y + R + 12);
+        g.font = "700 34px " + F.ui; g.fillStyle = th.gold; g.fillText("من " + rmNum(x.of), cx, y + R + 94);
+      } else { g.font = "700 104px " + F.ui; g.fillText(rmNum(n), cx, y + R - 12); g.font = "700 36px " + F.ui; g.fillStyle = th.gold; g.fillText(n > 2 && n < 11 ? "صفحات" : "صفحة", cx, y + R + 74); }
+      y += R * 2 + 62;
+      g.fillStyle = ink; g.font = "700 42px " + F.ui; g.fillText(x.date, cx, y);
+      y += 62;
+      // from … to
+      var bw = (W - 120 - 30) / 2;
+      [[over ? "من — الختمة " + rmNum(k1) : "من", e.from, X + W - 60 - bw], [over ? "إلى — الختمة " + rmNum(k2) : "إلى", e.to, X + 60]].forEach(function(t){
+        shRound(g, t[2], y, bw, 250, 34); g.fillStyle = th.gold; g.globalAlpha = .13; g.fill(); g.globalAlpha = 1;
+        var mx = t[2] + bw / 2;
+        g.fillStyle = th.gold; g.font = "700 34px " + F.ui; g.fillText(t[0], mx, y + 44);
+        g.fillStyle = ink; shFit(g, "سورة " + t[1].s, mx, y + 120, bw - 40, 62, "700", F.am);
+        g.font = "700 34px " + F.ui; g.fillText("آية " + rmNum(t[1].a) + " • صفحة " + rmNum(t[1].p), mx, y + 200);
+      });
+      y += 250 + 56;
+      g.fillStyle = ink; shFit(g, info, cx, y, W - 120, 40, "700", F.ui);
+      if (!parts) return;
+      y += 62;
+      g.globalAlpha = .35; g.fillStyle = th.gold; g.fillRect(X + 90, y, W - 180, 2); g.globalAlpha = 1;
+      g.fillStyle = ink; g.globalAlpha = .7; g.font = "400 32px " + F.ui; g.fillText("صفحات بعد كل صلاة", cx, y + 48); g.globalAlpha = 1;
+      var w5 = (W - 100) / 5;
+      parts.forEach(function(s, k){
+        var mx = X + W - 50 - w5 * (k + .5);
+        g.fillStyle = th.gold; g.font = "700 36px " + F.ui; g.fillText(s[0], mx, y + 116);
+        g.fillStyle = ink; shFit(g, khsRange(s[1], s[2]).slice(2), mx, y + 174, w5 - 18, 40, "700", F.ui);
+      });
+    } } };
+  }
+
+  function khsPlanCard(){
+    var D = khatm.days, per = khatm.rb ? Math.round((khatmTotal() - khatm.rb.read) / (D - khatm.rb.d + 1)) : Math.round(khatmTotal() / D), rows = [];
+    for (var d = 1; d <= D; d++){ var x = khsDay(d); if (x.b > x.a) rows.push({ d: d, r: khsRange(x.a, x.b), e: khsEnds(x), k: khatmNo(x.a) !== khatmNo(x.b - 1) ? "ختمة " + rmNum(khatmNo(x.a)) + " ← " + rmNum(khatmNo(x.b - 1)) : "" }); }   // (a day with nothing due is left out)
+    var title = khsN(khatm.n) + " في " + rmDays(D), sub = rmPages(per) + " في اليوم", when = "من " + khsDate(1) + " إلى " + khsDate(D, { day: "numeric", month: "long" });
+    var txt = "📗 خطة " + title + "\n" + sub + "\n" + when + "\n\n" + rows.map(function(r){ return rmNum(r.d) + ") " + r.r + " — " + (r.k ? r.k + " — " : "") + (r.e.from.s === r.e.to.s ? r.e.from.s : r.e.from.s + " ← " + r.e.to.s); }).join("\n") + "\n\nاختم معانا 🤍";
+    var L = rows.length, cols = L <= 10 ? 1 : L <= 32 ? 2 : 3, per1 = Math.ceil(L / cols), rh = cols === 1 ? Math.min(120, 980 / per1) : Math.min(84, 980 / per1);
+    return { txt: txt, card: { kicker: "📗 خطة ختمة القرآن", foot: "اختم معانا 🤍", h: 232 + rh * per1 + 40, paint: function(g, X, Y, W, H, th, F){
+      var cx = X + W / 2, ink = th.ink || "#2A2015", y = Y + 82;
+      g.fillStyle = ink; shFit(g, title, cx, y, W - 140, 66, "700", F.am);
+      g.fillStyle = th.gold; g.font = "700 38px " + F.ui; g.fillText(sub, cx, y + 66);
+      g.fillStyle = ink; shFit(g, when, cx, y + 114, W - 120, 32, "400", F.ui);
+      y = Y + 232;
+      var cw = (W - 80) / cols;
+      rows.forEach(function(r, i){
+        var c = Math.floor(i / per1), k = i % per1, right = X + W - 40 - cw * c, top = y + k * rh, my = top + rh / 2, br = Math.min(28, rh * .38);
+        if (k % 2 === 0){ shRound(g, right - cw + 8, top + 2, cw - 16, rh - 4, 18); g.fillStyle = th.gold; g.globalAlpha = .1; g.fill(); g.globalAlpha = 1; }
+        g.beginPath(); g.arc(right - 24 - br, my, br, 0, 7); g.fillStyle = th.gold; g.fill();
+        g.fillStyle = th.card ? th.card : "#FFFDF8"; g.font = "700 " + Math.round(br * 1.15) + "px " + F.ui; g.fillText(rmNum(r.d), right - 24 - br, my + 2);
+        g.fillStyle = ink; g.textAlign = "right";
+        var tx = right - 24 - br * 2 - 18, left = right - cw + 26;
+        var jz = "ج " + rmNum(r.e.j1) + (r.e.j2 !== r.e.j1 ? " – " + rmNum(r.e.j2) : "");
+        var side = r.k ? r.k : cols === 1 ? (r.e.from.s === r.e.to.s ? r.e.from.s : r.e.from.s + " ← " + r.e.to.s) : jz;
+        var fs = cols === 3 ? 24 : 32;
+        g.font = "700 " + fs + "px " + F.ui; g.fillText(r.r, tx, my + 2); var used = g.measureText(r.r).width;
+        g.textAlign = "left"; g.globalAlpha = .72; shFit(g, side, left, my + 2, tx - used - 20 - left, cols === 1 ? 32 : fs - 6, "400", F.ui); g.globalAlpha = 1;
+        g.textAlign = "center";
+      });
+    } } };
+  }
+
+  function khatmShare(what){
+    var D = khatm ? khatm.days : 0, d = khatm ? Math.max(1, Math.min(D, khatmDayIdx())) : 0, mode = khatm && what === "plan" ? "plan" : "day";
+    var top = (khatm ? '<div class="sh-seg"><button type="button" data-khs="day">ورد اليوم</button><button type="button" data-khs="plan">الخطة كلها</button></div>' +
+      '<div class="sh-nav"><button type="button" data-khs="prev" aria-label="اليوم اللي قبله">‹</button><b></b><button type="button" data-khs="next" aria-label="اليوم اللي بعده">›</button></div>' : "");
+    var S = shareSheet("", null, { title: "📤 شارك الختمة", top: top, more: '<button type="button" class="btn ghost sh-pages" data-khs="pages"></button>' });
+    var el = S.el; el.classList.add("sh-kh"); var pg = el.querySelector(".sh-pages"), nav = el.querySelector(".sh-nav"), ready = null, job = 0;
+    function step(k){ var i = d; do i += k; while (i >= 1 && i <= D && khsDay(i).b <= khsDay(i).a); return i >= 1 && i <= D ? i : 0; }
+    function draw(){
+      var x = khsDay(d); job++; ready = null; pg.disabled = false;
+      if (khatm && x.b <= x.a){ d = step(1) || step(-1) || d; x = khsDay(d); }
+      var c = mode === "plan" ? khsPlanCard() : khsDayCard(x), n = x.b - x.a;
+      el.querySelectorAll(".sh-seg button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-khs") === mode); });
+      if (nav){
+        nav.hidden = mode === "plan"; nav.querySelector("b").textContent = "اليوم " + rmNum(d) + (d === khatmDayIdx() ? " — النهارده" : "");
+        nav.querySelector('[data-khs="prev"]').disabled = !step(-1); nav.querySelector('[data-khs="next"]').disabled = !step(1);
+      }
+      pg.hidden = mode === "plan" || n > 30; pg.textContent = "📖 ابعت صفحات الورد نفسها (" + rmPages(n) + ")";
+      S.set(c.txt, c.card);
+    }
+    function pages(){
+      if (ready){ psShareFiles(ready); return; }
+      var x = khsDay(d), my = ++job, list = [], out = [], tj = psTajweed();
+      for (var i = x.a; i < x.b; i++) list.push(khsPg(i));
+      pg.disabled = true; pg.textContent = "⏳ بتتجهز…";
+      psFonts(list, tj).then(function(){
+        return list.reduce(function(pr, p, i){ return pr.then(function(){
+          if (my !== job || !el.isConnected) throw 0;   // the sheet was closed, or another day chosen
+          pg.textContent = "⏳ صفحة " + rmNum(i + 1) + " من " + rmNum(list.length);
+          return psBlob(psPageCanvas(p, tj)).then(function(b){ out.push({ blob: b, name: "page-" + p + ".jpg" }); });
+        }); }, Promise.resolve());
+      }).then(function(){
+        if (my !== job || !el.isConnected) return;
+        ready = out; pg.disabled = false; pg.textContent = "✓ الصفحات جاهزة — ابعتها";
+        if (shIsApp()) psShareFiles(ready);   // a browser opens its share list only right after a tap: one more tap there
+      }).catch(function(){ if (my !== job || !el.isConnected) return; pg.disabled = false; pg.textContent = "📖 جرّب تاني"; showToast("تعذر تجهيز الصفحات — اتأكد من الإنترنت"); });
+    }
+    el.addEventListener("click", function(e){
+      var b = e.target.closest("[data-khs]"); if (!b) return;
+      var k = b.getAttribute("data-khs");
+      if (k === "pages"){ pages(); return; }
+      if (k === "day" || k === "plan") mode = k; else d = step(k === "next" ? 1 : -1) || d;
+      draw();
+    });
+    draw();
+  }
 
   // ---------------- the lists of the surahs and the juzs: plain rows, a gold star with the number, the mushaf's own script ----------------
   // A juz shows its first ayah, its surah and its page, and opens there; the small figure at its side (how much of it
@@ -14646,11 +14822,13 @@ const EVENING_ADHKAR = [
   })();
 
   // ---------------- «الجديد في التطبيق»: once after an update, and any time from the settings ----------------
-  var LN_NEWS = { id: 7, items: [
+  var LN_NEWS = { id: 8, items: [
+    ["📗", "شارك ختمتك", "صورة بورد كل يوم أو بالخطة كلها، وممكن تبعت صفحات الورد نفسها. من تبويب «الختمة»."],
+    ["📤", "المشاركة بقت أسرع", "صور أجمل، ودوسة واحدة على «شارك»."],
     ["🕌", "أذان الفجر بصوت شيخك", "العفاسي وعبد الباسط والزهراني: الفجر بقى بصوتهم، بـ«الصلاة خير من النوم»."],
-    ["🔇", "زرار الصوت يسكّت الأذان", "دوسة على زرار الصوت، فوق أو تحت، توقف الأذان و«صلِّ على محمد» على طول. (في نسخة التطبيق الجديدة)"],
-    ["⚙️", "إعدادات أبسط", "كل حاجة في مجموعات واضحة، والزيادة اتشالت."]
+    ["🔇", "زرار الصوت يسكّت الأذان", "دوسة على زرار الصوت، فوق أو تحت، توقف الأذان و«صلِّ على محمد» على طول. (في نسخة التطبيق الجديدة)"]
   ], old: [
+    ["⚙️", "إعدادات أبسط", "كل حاجة في مجموعات واضحة، والزيادة اتشالت."],
     ["📜", "مكتبة الأحاديث", "أكتر من ٣٥٠٠ حديث، كل واحد بشرحه ودرجته ومعاني كلماته."],
     ["🧠", "خطة حفظ وامتحانات", "احفظ كل يوم حديث، وراجعه في ميعاده، وامتحن نفسك: مين الراوي؟ مين أخرجه؟"],
     ["📖", "تفسير بشكل جديد", "شاشة لكل آية: التفسير، وسبب النزول، ومعاني الكلمات."],
